@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vocabulary Practice · Sets 41–50</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --bg-elev: #FFFFFF;
+    --bg-subtle: #F3EFE6;
+    --ink: #1F242D;
+    --ink-2: #525B6C;
+    --ink-3: #838B9B;
+    --border: #E5DEC9;
+    --border-strong: #D2C8AE;
+    --accent: #B83A2D;
+    --accent-soft: #F9ECEA;
+    --accent-ink: #8E281E;
+    --indigo: #2B4C7E;
+    --indigo-soft: #EBF0F7;
+    --ok: #256D47;
+    --ok-soft: #EAF5EF;
+    --ok-border: #A9D4BC;
+    --bad: #B83A2D;
+    --bad-soft: #FBECEB;
+    --bad-border: #E8B1AC;
+    --shadow-sm: 0 1px 2px rgba(31, 36, 45, 0.04);
+    --shadow-md: 0 6px 20px rgba(31, 36, 45, 0.06);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+
+  .jp { font-family: 'Noto Sans JP', sans-serif; }
+  .serif-jp { font-family: 'Shippori Mincho', 'Noto Sans JP', serif; }
+
+  /* Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 3px 10px rgba(184, 58, 45, 0.25);
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn:hover { background: var(--bg-subtle); border-color: #BFB393; }
+  .btn:active { transform: translateY(1px); }
+  .btn.active {
+    background: var(--indigo);
+    color: #fff;
+    border-color: var(--indigo);
+  }
+  .btn.danger {
+    color: var(--accent-ink);
+    border-color: #E2BEBA;
+    background: #FFF9F8;
+  }
+  .btn.danger:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  /* Set Navigation Strip */
+  .set-nav-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 20px 12px;
+    border-top: 1px solid rgba(229, 222, 201, 0.65);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .set-tabs {
+    display: flex;
+    gap: 8px;
+    min-width: max-content;
+  }
+  .set-tab {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--ink-2);
+    border-radius: 10px;
+    padding: 7px 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 116px;
+  }
+  .set-tab:hover {
+    border-color: var(--border-strong);
+    background: #FFFDF9;
+  }
+  .set-tab.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(184, 58, 45, 0.1);
+  }
+  .set-tab-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .set-tab.active .set-tab-top { color: var(--accent-ink); }
+  .set-tab-level {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--bg-subtle);
+    color: var(--ink-2);
+  }
+  .set-tab.active .set-tab-level {
+    background: var(--accent);
+    color: #fff;
+  }
+  .set-tab-sub {
+    font-size: 11px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .set-tab-prog {
+    height: 3px;
+    background: #E8E1CF;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 3px;
+  }
+  .set-tab-prog > i {
+    display: block;
+    height: 100%;
+    background: var(--ok);
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+
+  /* Main Layout */
+  main.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 20px 64px;
+  }
+
+  /* Hero Summary Card */
+  .hero-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 18px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .hero-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .hero-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(84px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .stat-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .stat-val {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .stat-val.ok { color: var(--ok); }
+  .stat-val.bad { color: var(--bad); }
+
+  .progress-track {
+    margin-top: 14px;
+    height: 8px;
+    background: var(--bg-subtle);
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--indigo), var(--ok));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Filter & Section Bar */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .pill:hover { background: var(--bg-subtle); }
+  .pill.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .search-box {
+    position: relative;
+    min-width: 220px;
+    flex: 1;
+    max-width: 310px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 7px 12px 7px 32px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-elev);
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-box input:focus {
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 3px rgba(43, 76, 126, 0.12);
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-3);
+    font-size: 13px;
+    pointer-events: none;
+  }
+
+  /* Section Divider */
+  .section-banner {
+    margin: 22px 0 12px;
+    padding: 10px 14px;
+    background: var(--bg-subtle);
+    border-left: 4px solid var(--indigo);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .section-banner h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .section-banner span {
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  /* Question Card */
+  .q-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .q-card.answered-ok {
+    border-color: var(--ok-border);
+    background: linear-gradient(to bottom right, #FFFFFF, #F7FCF9);
+  }
+  .q-card.answered-bad {
+    border-color: var(--bad-border);
+    background: linear-gradient(to bottom right, #FFFFFF, #FFF9F8);
+  }
+
+  .q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .q-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .q-badge {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: var(--ink);
+  }
+  .q-status {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .q-status.ok { background: var(--ok-soft); color: var(--ok); }
+  .q-status.bad { background: var(--bad-soft); color: var(--bad); }
+  .q-status.study { background: var(--indigo-soft); color: var(--indigo); }
+
+  .q-prompt {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.65;
+  }
+  .q-jp {
+    font-size: 16px;
+    color: var(--ink-2);
+    background: #FAF8F3;
+    border: 1px solid #EDE6D6;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 6px;
+    line-height: 1.75;
+  }
+
+  /* Dynamic Blank Slot */
+  .blank-slot {
+    display: inline-block;
+    min-width: 4.5em;
+    padding: 0 8px;
+    margin: 0 2px;
+    text-align: center;
+    border-bottom: 2px solid var(--indigo);
+    background: var(--indigo-soft);
+    color: var(--indigo);
+    font-weight: 700;
+    border-radius: 5px 5px 2px 2px;
+    letter-spacing: 0.03em;
+    transition: all 0.18s ease;
+  }
+  .blank-slot.filled-ok {
+    background: var(--ok-soft);
+    border-bottom-color: var(--ok);
+    color: var(--ok);
+  }
+  .blank-slot.filled-bad {
+    background: var(--bad-soft);
+    border-bottom-color: var(--bad);
+    color: var(--bad);
+  }
+  .blank-slot.filled-study {
+    background: var(--indigo-soft);
+    border-bottom-color: var(--indigo);
+    color: var(--indigo);
+  }
+
+  /* Options Grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .options-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 640px) {
+    .options-grid, .options-grid.cols-3 {
+      grid-template-columns: 1fr;
+    }
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .opt-btn {
+    appearance: none;
+    text-align: left;
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    border-radius: 9px;
+    padding: 9px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--indigo);
+    background: #F8FAFD;
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-key {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+    flex-shrink: 0;
+    text-transform: uppercase;
+  }
+  .opt-text {
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  .opt-btn.correct {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: #15472D;
+    font-weight: 700;
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+  .opt-btn.wrong {
+    border-color: var(--bad);
+    background: var(--bad-soft);
+    color: #7D2118;
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+  }
+  .opt-btn.study-reveal {
+    border-color: var(--indigo);
+    background: var(--indigo-soft);
+    color: #1B365D;
+    font-weight: 700;
+  }
+  .opt-btn.study-reveal .opt-key {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #fff;
+  }
+
+  /* Explanation Note */
+  .q-note {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--ok);
+    font-size: 13px;
+    color: var(--ink-2);
+    display: none;
+  }
+  .q-note.visible { display: block; }
+  .q-note.bad-note { border-left-color: var(--bad); }
+  .q-note.study-note { border-left-color: var(--indigo); }
+  .q-note strong { color: var(--ink); }
+
+  /* Footer Nav */
+  .bottom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 50;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--bg-elev);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--ink-2);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge jp">語彙</div>
+      <div>
+        <div class="brand-title">Vocabulary Practice · Sets 41–50</div>
+        <div class="brand-sub">JLPT N3 &amp; Foundation Drills · 444 Interactive Questions</div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <button id="studyModeBtn" class="btn" type="button" title="Toggle Study Mode to reveal answers and notes">
+        <span>📖</span> <span id="studyModeLabel">Study Mode: Off</span>
+      </button>
+      <button id="resetSetBtn" class="btn danger" type="button" title="Clear progress and reshuffle choices for current set">
+        <span>↻</span> Reset &amp; Reshuffle Set
+      </button>
+    </div>
+  </div>
+
+  <div class="set-nav-wrap">
+    <div id="setTabs" class="set-tabs" role="tablist" aria-label="Practice Sets 41 to 50"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero-card" aria-live="polite">
+    <div class="hero-top">
+      <div>
+        <div class="hero-kicker" id="heroKicker">SET 41 · N3</div>
+        <h1 class="hero-title" id="heroTitle">N3 Vocab Practice 33</h1>
+        <p class="hero-desc" id="heroDesc">Sections 37–39 (Questions 1661–1680, 1721–1740, 1741–1760)</p>
+      </div>
+      <div style="text-align:right; font-size:12px; color:var(--ink-2);">
+        <div>Overall 41–50 Progress</div>
+        <div style="font-weight:700; font-size:15px; color:var(--ink);" id="globalProgressText">0 / 444 answered</div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Questions</div>
+        <div class="stat-val" id="statTotal">60</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Answered</div>
+        <div class="stat-val" id="statAnswered">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Correct</div>
+        <div class="stat-val ok" id="statCorrect">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Accuracy</div>
+        <div class="stat-val" id="statAccuracy">—</div>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" data-filter="all" type="button">All Questions</button>
+      <button class="pill" data-filter="unanswered" type="button">Unanswered</button>
+      <button class="pill" data-filter="wrong" type="button">Incorrect</button>
+      <button class="pill" data-filter="correct" type="button">Correct</button>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="search" placeholder="Filter English, kana, or #..." aria-label="Search questions" />
+    </div>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="bottom-nav">
+    <button id="prevSetBtn" class="btn" type="button">← Previous Set</button>
+    <span style="font-size:12.5px; color:var(--ink-2); font-weight:600;" id="bottomSetIndicator">Set 41 of 50</span>
+    <button id="nextSetBtn" class="btn" type="button">Next Set →</button>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'vocab_practice_41_50_v1';
+
+  // Helper to construct concise question objects cleanly:
+  // [id, section, en, jp, choicesArray, correctOriginalIndex, note]
+  function buildSet(meta, rawList) {
+    return {
+      ...meta,
+      questions: rawList.map(([num, sec, en, jp, choices, ansIdx, note]) => ({
+        uid: `${meta.id}_${num}`,
+        num,
+        section: sec,
+        en,
+        jp,
+        choices,
+        ansIdx,
+        note
+      }))
+    };
+  }
+
+  const SETS = [
+    // =========================================================================
+    // SET 41: N3 VOCAB PRACTICE 33 (60 questions)
+    // =========================================================================
+    buildSet({
+      id: 41,
+      hash: 'practice-41',
+      title: 'N3 Vocab Practice 33',
+      shortTitle: 'N3 Practice 33',
+      level: 'N3',
+      subtitle: 'Section 37 (1661–1680), Section 38 (1721–1740), Section 39 (1741–1760) · 60 Questions'
+    }, [
+      [1661, 'Section 37 (1661–1680)', 'I bought a ________.', '(________ をかいました)', ['もうふ', 'もうしわけ', 'もうしこむ', 'メンバー'], 0, 'もうふ (毛布) means "blanket," fitting "I bought a blanket."'],
+      [1662, 'Section 37 (1661–1680)', 'The fire ________.', '(ひが ________ えます)', ['もえる', 'もうふ', 'もうしわけ', 'もうしこむ'], 0, 'もえる (燃える) means "to burn," matching 火が燃えます ("The fire burns").'],
+      [1663, 'Section 37 (1661–1680)', 'My ________ is to learn Japanese.', '(わたしの ________ はにほんごをまなぶことです)', ['もくてき', 'もえる', 'もうふ', 'もうしわけ'], 0, 'もくてき (目的) means "purpose / objective."'],
+      [1664, 'Section 37 (1661–1680)', 'My ________ is to become a doctor.', '(わたしの ________ はいしゃになることです)', ['もくひょう', 'もくてき', 'もえる', 'もうふ'], 0, 'もくひょう (目標) means "goal / target."'],
+      [1665, 'Section 37 (1661–1680)', 'Today is ________.', '(きょうは ________ です)', ['もくよう', 'もくひょう', 'もくてき', 'もえる'], 0, 'もくよう (木曜) means "Thursday."'],
+      [1666, 'Section 37 (1661–1680)', 'I study ________.', '(わたしは ________ をべんきょうしています)', ['もじ', 'もくよう', 'もくひょう', 'もくてき'], 0, 'もじ (文字) means "character / letter / script."'],
+      [1667, 'Section 37 (1661–1680)', 'I study ________.', '(わたしは ________ をべんきょうしています)', ['もんじ', 'もじ', 'もくよう', 'もくひょう'], 0, 'もんじ (文字) is the alternate reading of 文字 ("character / script").'],
+      [1668, 'Section 37 (1661–1680)', '________ I can\'t go.', '(________ いけません)', ['もしも', 'もんじ', 'もじ', 'もくよう'], 0, 'もしも means "if / in case."'],
+      [1669, 'Section 37 (1661–1680)', 'I ________ the box.', '(はこを ________ げました)', ['もちあげる', 'もしも', 'もんじ', 'もじ'], 0, 'もちあげる (持ち上げる) means "to lift up."'],
+      [1670, 'Section 37 (1661–1680)', 'I ________ a computer.', '(コンピューターを ________ います)', ['もちいる', 'もちあげる', 'もしも', 'もんじ'], 0, 'もちいる (用いる) means "to use / employ."'],
+      [1671, 'Section 37 (1661–1680)', '________, I will help you.', '(________、あなたをたすけます)', ['もちろん', 'もちいる', 'もちあげる', 'もしも'], 0, 'もちろん means "of course / certainly."'],
+      [1672, 'Section 37 (1661–1680)', 'This is ________ important.', '(これは ________ たいせつです)', ['もっとも', 'もちろん', 'もちいる', 'もちあげる'], 0, 'もっとも (最も) means "most / extremely."'],
+      [1673, 'Section 37 (1661–1680)', 'This is ________ right.', '(これは ________ です)', ['もっとも', 'もちろん', 'もちいる', 'もちあげる'], 0, 'もっとも (尤も) here means "reasonable / right / natural."'],
+      [1674, 'Section 37 (1661–1680)', 'This is the ________ of the problem.', '(これがもんだいの ________ です)', ['もと', 'もっとも', 'もちろん', 'もちいる'], 0, 'もと (元/本) means "origin / root / source" of the problem.'],
+      [1675, 'Section 37 (1661–1680)', 'This is the ________ of my argument.', '(これがわたしのろんの ________ です)', ['もと', 'もちいる', 'もちあげる', 'もしも'], 0, 'もと (基/元) means "basis / foundation" of an argument.'],
+      [1676, 'Section 37 (1661–1680)', 'This is ________ quality.', '(これは ________ のしつです)', ['もと', 'もちいる', 'もちあげる', 'もしも'], 0, 'もと (元) means "original" quality.'],
+      [1677, 'Section 37 (1661–1680)', 'Please ________ this to its original state.', '(これをげんじょうに ________ してください)', ['もどす', 'もと', 'もちいる', 'もちあげる'], 0, 'もどす (戻す) means "to return / restore" something to its original state.'],
+      [1678, 'Section 37 (1661–1680)', 'This decision ________ on facts.', '(このけっていはじじつに ________ いています)', ['もとづく', 'もどす', 'もと', 'もちいる'], 0, 'もとづく (基づく) means "to be based on."'],
+      [1679, 'Section 37 (1661–1680)', 'I ________ peace.', '(へいわを ________ めます)', ['もとめる', 'もとづく', 'もどす', 'もと'], 0, 'もとめる (求める) means "to seek / wish for / demand."'],
+      [1680, 'Section 37 (1661–1680)', 'There is a ________ here.', '(ここに ________ がいます)', ['もの', 'もとめる', 'もとづく', 'もどす'], 0, 'もの (者) means "person" (used in humble/formal contexts).'],
+
+      [1721, 'Section 38 (1721–1740)', 'I heard a ________.', '(________ がきこえました)', ['ものおと', 'もの', 'もとめる', 'もとづく'], 0, 'ものおと (物音) means "sound / noise."'],
+      [1722, 'Section 38 (1721–1740)', 'I read a ________.', '(________ をよみました)', ['ものがたり', 'ものおと', 'もの', 'もとめる'], 0, 'ものがたり (物語) means "story / tale."'],
+      [1723, 'Section 38 (1721–1740)', 'I think about ________.', '(________ をかんがえます)', ['ものごと', 'ものがたり', 'ものおと', 'もの'], 0, 'ものごと (物事) means "things / matters / affairs."'],
+      [1724, 'Section 38 (1721–1740)', 'I like the ________ on this fabric.', '(このぬのの ________ がすきです)', ['もよう', 'ものごと', 'ものがたり', 'ものおと'], 0, 'もよう (模様) means "pattern / design."'],
+      [1725, 'Section 38 (1721–1740)', 'I ________ a gift from my friend.', '(ともだちからぷれぜんとを ________ らいました)', ['もらう', 'もよう', 'ものごと', 'ものがたり'], 0, 'もらう means "to receive."'],
+      [1726, 'Section 38 (1721–1740)', 'I have a ________.', '(________ があります)', ['もんく', 'もらう', 'もよう', 'ものごと'], 0, 'もんく (文句) means "complaint."'],
+      [1727, 'Section 38 (1721–1740)', '________, I will succeed.', '(________、せいこうします)', ['やがて', 'もんく', 'もらう', 'もよう'], 0, 'やがて means "before long / eventually / soon."'],
+      [1728, 'Section 38 (1721–1740)', 'I have a ________ in this company.', '(このかいしゃに ________ があります)', ['やく', 'やがて', 'もんく', 'もらう'], 0, 'やく (役) means "role / post / position."'],
+      [1729, 'Section 38 (1721–1740)', '________ 100 people came.', '(________ 100にんがきました)', ['やく', 'やがて', 'もんく', 'もらう'], 0, 'やく (約) means "approximately / about."'],
+      [1730, 'Section 38 (1721–1740)', 'I understand the ________.', '(________ がわかります)', ['やく', 'やがて', 'もんく', 'もらう'], 0, 'やく (訳) means "translation / meaning."'],
+      [1731, 'Section 38 (1721–1740)', 'This is my ________ in this project.', '(これがこのプロジェクトでのわたしの ________ です)', ['やくわり', 'やく', 'やがて', 'もんく'], 0, 'やくわり (役割) means "part / role / duty."'],
+      [1732, 'Section 38 (1721–1740)', 'I pay ________ every month.', '(まいげつ ________ をはらいます)', ['やちん', 'やくわり', 'やく', 'やがて'], 0, 'やちん (家賃) means "rent."'],
+      [1733, 'Section 38 (1721–1740)', 'This is a ________.', '(これは ________ です)', ['やっかい', 'やちん', 'やくわり', 'やく'], 0, 'やっかい (厄介) means "trouble / burden / nuisance."'],
+      [1734, 'Section 38 (1721–1740)', 'I stayed at a ________.', '(わたしは ________ にとまりました)', ['やど', 'やっかい', 'やちん', 'やくわり'], 0, 'やど (宿) means "inn / lodging."'],
+      [1735, 'Section 38 (1721–1740)', 'I ________ employees.', '(こいんを ________ います)', ['やとう', 'やど', 'やっかい', 'やちん'], 0, 'やとう (雇う) means "to hire / employ."'],
+      [1736, 'Section 38 (1721–1740)', 'The ________ of the house is red.', '(いえの ________ はあかいです)', ['やね', 'やとう', 'やど', 'やっかい'], 0, 'やね (屋根) means "roof."'],
+      [1737, 'Section 38 (1721–1740)', '________, it\'s true.', '(________、ほんとうです)', ['やはり', 'やね', 'やとう', 'やど'], 0, 'やはり means "as expected / still / after all."'],
+      [1738, 'Section 38 (1721–1740)', 'I will ________ the rules.', '(きそくを ________ ります)', ['やぶる', 'やはり', 'やね', 'やとう'], 0, 'やぶる (破る) means "to break / violate" rules.'],
+      [1739, 'Section 38 (1721–1740)', 'I will ________ from my job.', '(しごとを ________ めます)', ['やめる', 'やぶる', 'やはり', 'やね'], 0, 'やめる (辞める) means "to quit / resign."'],
+      [1740, 'Section 38 (1721–1740)', 'I am ________ tired.', '(________ つかれました)', ['やや', 'やめる', 'やぶる', 'やはり'], 0, 'やや means "slightly / a little / somewhat."'],
+
+      [1741, 'Section 39 (1741–1760)', 'This is the ________ way.', '(これが ________ のほうほうです)', ['ゆいいつ', 'やや', 'やめる', 'やぶる'], 0, 'ゆいいつ (唯一) means "only / sole / unique."'],
+      [1742, 'Section 39 (1741–1760)', 'I need ________.', '(________ がひつようです)', ['ゆうき', 'ゆいいつ', 'やや', 'やめる'], 0, 'ゆうき (勇気) means "courage / bravery."'],
+      [1743, 'Section 39 (1741–1760)', 'This ticket is ________.', '(このきっぷは ________ です)', ['ゆうこう', 'ゆうき', 'ゆいいつ', 'やや'], 0, 'ゆうこう (有効) means "valid / effective."'],
+      [1744, 'Section 39 (1741–1760)', 'She is ________ in math.', '(かのじょはすうがくが ________ です)', ['ゆうしゅう', 'ゆうこう', 'ゆうき', 'ゆいいつ'], 0, 'ゆうしゅう (優秀) means "excellent / superior."'],
+      [1745, 'Section 39 (1741–1760)', 'She won the ________.', '(かのじょは ________ しました)', ['ゆうしょう', 'ゆうしゅう', 'ゆうこう', 'ゆうき'], 0, 'ゆうしょう (優勝) means "championship / overall victory."'],
+      [1746, 'Section 39 (1741–1760)', 'I value ________.', '(わたしは ________ をだいじにしています)', ['ゆうじょう', 'ゆうしょう', 'ゆうしゅう', 'ゆうこう'], 0, 'ゆうじょう (友情) means "friendship."'],
+      [1747, 'Section 39 (1741–1760)', 'He is my ________.', '(かれはわたしの ________ です)', ['ゆうじん', 'ゆうじょう', 'ゆうしょう', 'ゆうしゅう'], 0, 'ゆうじん (友人) means "friend."'],
+      [1748, 'Section 39 (1741–1760)', 'She is ________.', '(かのじょは ________ です)', ['ゆうのう', 'ゆうじん', 'ゆうじょう', 'ゆうしょう'], 0, 'ゆうのう (有能) means "capable / talented / competent."'],
+      [1749, 'Section 39 (1741–1760)', 'I go to the ________ office.', '(________ きょくにいきます)', ['ゆうびん', 'ゆうのう', 'ゆうじん', 'ゆうじょう'], 0, 'ゆうびん (郵便) means "mail / postal" (ゆうびんきょく = post office).'],
+      [1750, 'Section 39 (1741–1760)', 'I went to a party last ________.', '(________ パーティーにいきました)', ['ゆうべ', 'ゆうびん', 'ゆうのう', 'ゆうじん'], 0, 'ゆうべ (夕べ) means "last night / evening."'],
+      [1751, 'Section 39 (1741–1760)', 'She has a good sense of ________.', '(かのじょはいい ________ をもっています)', ['ユーモア', 'ゆうべ', 'ゆうびん', 'ゆうのう'], 0, 'ユーモア means "humor."'],
+      [1752, 'Section 39 (1741–1760)', 'This is ________ for me.', '(これはわたしに ________ です)', ['ゆうり', 'ユーモア', 'ゆうべ', 'ゆうびん'], 0, 'ゆうり (有利) means "advantageous / favorable."'],
+      [1753, 'Section 39 (1741–1760)', 'I sat on the ________.', '(________ にすわりました)', ['ゆか', 'ゆうり', 'ユーモア', 'ゆうべ'], 0, 'ゆか (床) means "floor."'],
+      [1754, 'Section 39 (1741–1760)', 'This is ________.', '(これは ________ です)', ['ゆかい', 'ゆか', 'ゆうり', 'ユーモア'], 0, 'ゆかい (愉快) means "pleasant / enjoyable / delightful."'],
+      [1755, 'Section 39 (1741–1760)', 'Japan ________ cars.', '(にほんはくるまを ________ します)', ['ゆしゅつ', 'ゆかい', 'ゆか', 'ゆうり'], 0, 'ゆしゅつ (輸出) means "export."'],
+      [1756, 'Section 39 (1741–1760)', 'I ________ my seat to the old lady.', '(ろうじょにせきを ________ りました)', ['ゆずる', 'ゆしゅつ', 'ゆかい', 'ゆか'], 0, 'ゆずる (譲る) means "to give up / yield / hand over."'],
+      [1757, 'Section 39 (1741–1760)', 'Japan is ________ in resources.', '(にほんはしげんが ________ かです)', ['ゆたか', 'ゆずる', 'ゆしゅつ', 'ゆかい'], 0, 'ゆたか (豊か) means "abundant / rich / plentiful."'],
+      [1758, 'Section 39 (1741–1760)', 'I want to live ________.', '(________ くらしたいです)', ['ゆっくり', 'ゆたか', 'ゆずる', 'ゆしゅつ'], 0, 'ゆっくり means "slowly / at ease / comfortably."'],
+      [1759, 'Section 39 (1741–1760)', 'Japan ________ oil.', '(にほんはせきゆを ________ します)', ['ゆにゅう', 'ゆっくり', 'ゆたか', 'ゆずる'], 0, 'ゆにゅう (輸入) means "import."'],
+      [1760, 'Section 39 (1741–1760)', 'Please ________ me to go.', '(わたしがいくことを ________ してください)', ['ゆるす', 'ゆにゅう', 'ゆっくり', 'ゆたか'], 0, 'ゆるす (許す) means "to permit / allow / forgive."']
+    ]),
+
+    // =========================================================================
+    // SET 42: N3 VOCAB PRACTICE 32 (60 questions)
+    // =========================================================================
+    buildSet({
+      id: 42,
+      hash: 'practice-42',
+      title: 'N3 Vocab Practice 32',
+      shortTitle: 'N3 Practice 32',
+      level: 'N3',
+      subtitle: 'Section 34 (1601–1620), Section 35 (1621–1640), Section 36 (1641–1660) · 60 Questions'
+    }, [
+      [1601, 'Section 34 (1601–1620)', 'I will ________ you to my party.', '(パーティーにあなたを ________ きます)', ['まねく', 'まね', 'まなぶ', 'まつり'], 0, 'まねく (招く) means "to invite."'],
+      [1602, 'Section 34 (1601–1620)', 'I love my ________.', '(わたしは ________ がだいすきです)', ['ママ', 'まねく', 'まね', 'まなぶ'], 0, 'ママ means "Mom / Mama."'],
+      [1603, 'Section 34 (1601–1620)', 'I eat ________.', '(わたしは ________ をたべます)', ['まめ', 'ママ', 'まねく', 'まね'], 0, 'まめ (豆) means "beans / peas."'],
+      [1604, 'Section 34 (1601–1620)', 'I ________ my children.', '(こどもを ________ ります)', ['まもる', 'まめ', 'ママ', 'まねく'], 0, 'まもる (守る) means "to protect / guard."'],
+      [1605, 'Section 34 (1601–1620)', 'The moon is ________.', '(つきは ________ いです)', ['まる', 'まもる', 'まめ', 'ママ'], 0, 'まる (丸) means "round / circle."'],
+      [1606, 'Section 34 (1601–1620)', 'I have 100 ________.', '(100 ________ をもっています)', ['まる', 'まもる', 'まめ', 'ママ'], 0, 'まる (丸) is also used colloquially for "yen" or round counters.'],
+      [1607, 'Section 34 (1601–1620)', 'The ball is ________.', '(ボールは ________ いです)', ['まるい', 'まる', 'まもる', 'まめ'], 0, 'まるい (丸い) is the i-adjective meaning "round / spherical."'],
+      [1608, 'Section 34 (1601–1620)', 'This is ________ beautiful.', '(これは ________ うつくしいです)', ['まるで', 'まるい', 'まる', 'まもる'], 0, 'まるで means "as if / just like / completely."'],
+      [1609, 'Section 34 (1601–1620)', 'I ________ the wheel.', '(ハンドルを ________ します)', ['まわす', 'まるで', 'まるい', 'まる'], 0, 'まわす (回す) means "to turn / rotate."'],
+      [1610, 'Section 34 (1601–1620)', 'The ________ of the earth is vast.', '(ちきゅうの ________ はひろいです)', ['まわり', 'まわす', 'まるで', 'まるい'], 0, 'まわり (周り) means "surroundings / circumference."'],
+      [1611, 'Section 34 (1601–1620)', '________ I am late.', '(________ おくれるかもしれません)', ['まんいち', 'まわり', 'まわす', 'まるで'], 0, 'まんいち (万一) means "by any chance / in case."'],
+      [1612, 'Section 34 (1601–1620)', 'I feel ________.', '(________ をかんじます)', ['まんぞく', 'まんいち', 'まわり', 'まわす'], 0, 'まんぞく (満足) means "satisfaction."'],
+      [1613, 'Section 34 (1601–1620)', 'I hurt my ________.', '(________ をいためました)', ['み', 'まんぞく', 'まんいち', 'まわり'], 0, 'み (身) means "body / oneself."'],
+      [1614, 'Section 34 (1601–1620)', 'I eat ________.', '(わたしは ________ をたべます)', ['み', 'まんぞく', 'まんいち', 'まわり'], 0, 'み (実) means "fruit / nut / flesh (of fruit or fish)."'],
+      [1615, 'Section 34 (1601–1620)', 'I went to see someone off.', '(________ にいきました)', ['みおくり', 'み', 'まんぞく', 'まんいち'], 0, 'みおくり (見送り) means "seeing someone off."'],
+      [1616, 'Section 34 (1601–1620)', 'He is my ________.', '(かれはわたしの ________ です)', ['みかた', 'みおくり', 'み', 'まんぞく'], 0, 'みかた (味方) means "ally / supporter / friend."'],
+      [1617, 'Section 34 (1601–1620)', 'The view is ________.', '(けしきは ________ です)', ['みごと', 'みかた', 'みおくり', 'み'], 0, 'みごと (見事) means "splendid / magnificent."'],
+      [1618, 'Section 34 (1601–1620)', 'I made a ________.', '(________ をしました)', ['ミス', 'みごと', 'みかた', 'みおくり'], 0, 'ミス means "mistake / error."'],
+      [1619, 'Section 34 (1601–1620)', 'The glass is ________ of water.', '(グラスがみずで ________ ちています)', ['みちる', 'ミス', 'みごと', 'みかた'], 0, 'みちる (満ちる) means "to be filled with / become full."'],
+      [1620, 'Section 34 (1601–1620)', 'This is a ________.', '(これは ________ です)', ['みつ', 'みちる', 'ミス', 'みごと'], 0, 'みつ (蜜) means "honey / nectar."'],
+
+      [1621, 'Section 35 (1621–1640)', 'I ________ your hard work.', '(あなたのどりょくを ________ めます)', ['みとめる', 'みつ', 'みちる', 'ミス'], 0, 'みとめる (認める) means "to recognize / acknowledge / approve."'],
+      [1622, 'Section 35 (1621–1640)', '________ came to the party.', '(________ がパーティーにきました)', ['みんな', 'みとめる', 'みつ', 'みちる'], 0, 'みんな means "everyone / all."'],
+      [1623, 'Section 35 (1621–1640)', 'I visited my sick friend (________).', '(びょうきのともだちに ________ にいきました)', ['みまい', 'みんな', 'みとめる', 'みつ'], 0, 'みまい (見舞い) means "visiting someone who is ill."'],
+      [1624, 'Section 35 (1621–1640)', 'I bought a ________.', '(________ をかいました)', ['みやげ', 'みまい', 'みんな', 'みとめる'], 0, 'みやげ (土産) means "souvenir / gift."'],
+      [1625, 'Section 35 (1621–1640)', 'I visited the ________.', '(________ をほうもんしました)', ['みやこ', 'みやげ', 'みまい', 'みんな'], 0, 'みやこ (都) means "capital / metropolis."'],
+      [1626, 'Section 35 (1621–1640)', 'This is ________.', '(これは ________ です)', ['みよう', 'みやこ', 'みやげ', 'みまい'], 0, 'みよう (見様) means "way of looking / appearance."'],
+      [1627, 'Section 35 (1621–1640)', 'The day after tomorrow is ________.', '(あさっては ________ です)', ['みようごにち', 'みよう', 'みやこ', 'みやげ'], 0, 'みようごにち (明後日) is the formal reading for "the day after tomorrow."'],
+      [1628, 'Section 35 (1621–1640)', 'I think about the ________.', '(わたしは ________ をかんがえます)', ['みらい', 'みようごにち', 'みよう', 'みやこ'], 0, 'みらい (未来) means "future."'],
+      [1629, 'Section 35 (1621–1640)', 'She has great ________.', '(かのじょはおおいな ________ をもっています)', ['みりょく', 'みらい', 'みようごにち', 'みよう'], 0, 'みりょく (魅力) means "charm / attraction / appeal."'],
+      [1630, 'Section 35 (1621–1640)', 'I ________ TV.', '(テレビを ________ ます)', ['みる', 'みりょく', 'みらい', 'みようごにち'], 0, 'みる (見る) means "to watch / look at."'],
+      [1631, 'Section 35 (1621–1640)', 'I drink ________.', '(わたしは ________ をのみます)', ['ミルク', 'みる', 'みりょく', 'みらい'], 0, 'ミルク means "milk."'],
+      [1632, 'Section 35 (1621–1640)', 'This is ________.', '(これは ________ です)', ['む', 'ミルク', 'みる', 'みりょく'], 0, 'む (無) means "nothing / zero / void."'],
+      [1633, 'Section 35 (1621–1640)', 'The house is ________ the park.', '(いえはこうえんの ________ です)', ['むかい', 'む', 'ミルク', 'みる'], 0, 'むかい (向かい) means "across from / opposite."'],
+      [1634, 'Section 35 (1621–1640)', 'I went to ________.', '(________ にいきました)', ['むかえ', 'むかい', 'む', 'ミルク'], 0, 'むかえ (迎え) means "picking someone up / meeting someone."'],
+      [1635, 'Section 35 (1621–1640)', 'Please ________ me.', '(わたしを ________ いてください)', ['むく', 'むかえ', 'むかい', 'む'], 0, 'むく (向く) means "to face / turn toward."'],
+      [1636, 'Section 35 (1621–1640)', 'Please ________ the camera.', '(カメラを ________ けてください)', ['むける', 'むく', 'むかえ', 'むかい'], 0, 'むける (向ける) means "to point / aim / turn (something) toward."'],
+      [1637, 'Section 35 (1621–1640)', 'I ________ your opinion.', '(あなたのいけんを ________ します)', ['むし', 'むける', 'むく', 'むかえ'], 0, 'むし (無視) means "ignoring / disregarding."'],
+      [1638, 'Section 35 (1621–1640)', 'I have a ________.', '(________ があります)', ['むしば', 'むし', 'むける', 'むく'], 0, 'むしば (虫歯) means "cavity / decayed tooth."'],
+      [1639, 'Section 35 (1621–1640)', '________, I will stay home.', '(________、うちにいます)', ['むしろ', 'むしば', 'むし', 'むける'], 0, 'むしろ means "rather / instead."'],
+      [1640, 'Section 35 (1621–1640)', 'I ________ this knot.', '(このむすびを ________ びます)', ['むすぶ', 'むしろ', 'むしば', 'むし'], 0, 'むすぶ (結ぶ) means "to tie / fasten."'],
+
+      [1641, 'Section 36 (1641–1660)', 'That\'s ________.', '(それは ________ です)', ['むだ', 'むすぶ', 'むしろ', 'むしば'], 0, 'むだ (無駄) means "wasteful / useless / futile."'],
+      [1642, 'Section 36 (1641–1660)', 'I am ________ about this book.', '(このほんに ________ ちゅうです)', ['むちゅう', 'むだ', 'むすぶ', 'むしろ'], 0, 'むちゅう (夢中) means "absorbed in / crazy about."'],
+      [1643, 'Section 36 (1641–1660)', 'My ________ hurts.', '(________ がいたいです)', ['むね', 'むちゅう', 'むだ', 'むすぶ'], 0, 'むね (胸) means "chest / heart."'],
+      [1644, 'Section 36 (1641–1660)', 'This is ________.', '(これは ________ です)', ['むりょう', 'むね', 'むちゅう', 'むだ'], 0, 'むりょう (無料) means "free of charge."'],
+      [1645, 'Section 36 (1641–1660)', 'The plant is growing a ________.', '(しょくぶつが ________ をだしています)', ['め', 'むりょう', 'むね', 'むちゅう'], 0, 'め (芽) means "bud / sprout."'],
+      [1646, 'Section 36 (1641–1660)', 'This is ________.', '(これは ________ です)', ['めいかく', 'め', 'むりょう', 'むね'], 0, 'めいかく (明確) means "clear / precise / definite."'],
+      [1647, 'Section 36 (1641–1660)', 'The general ________ his troops.', '(しきかんがぶたいに ________ じました)', ['めいじる', 'めいかく', 'め', 'むりょう'], 0, 'めいじる (命じる) means "to order / command."'],
+      [1648, 'Section 36 (1641–1660)', 'He is a ________.', '(かれは ________ です)', ['めいじん', 'めいじる', 'めいかく', 'め'], 0, 'めいじん (名人) means "master / expert."'],
+      [1649, 'Section 36 (1641–1660)', 'I received a ________.', '(________ をうけました)', ['めいれい', 'めいじん', 'めいじる', 'めいかく'], 0, 'めいれい (命令) means "order / command."'],
+      [1650, 'Section 36 (1641–1660)', 'I don\'t want to cause ________.', '(________ をかけたいです)', ['めいわく', 'めいれい', 'めいじん', 'めいじる'], 0, 'めいわく (迷惑) means "trouble / annoyance / inconvenience."'],
+      [1651, 'Section 36 (1641–1660)', 'I eat ________.', '(わたしは ________ をたべます)', ['めし', 'めいわく', 'めいれい', 'めいじん'], 0, 'めし (飯) means "meal / cooked rice."'],
+      [1652, 'Section 36 (1641–1660)', 'I ________ go to the movies.', '(________ えいがにいきません)', ['めったに', 'めし', 'めいわく', 'めいれい'], 0, 'めったに (with negative) means "rarely / seldom."'],
+      [1653, 'Section 36 (1641–1660)', 'I wrote a ________.', '(________ をかきました)', ['メモ', 'めったに', 'めし', 'めいわく'], 0, 'メモ means "memo / note."'],
+      [1654, 'Section 36 (1641–1660)', 'I need to show my ________.', '(________ をみせなければなりません)', ['めん', 'メモ', 'めったに', 'めし'], 0, 'めん (面) means "face / mask / side / aspect."'],
+      [1655, 'Section 36 (1641–1660)', 'I need ________.', '(________ がひつようです)', ['めん', 'めん', 'メモ', 'めったに'], 0, 'めん (綿) means "cotton."'],
+      [1656, 'Section 36 (1641–1660)', 'I have a ________.', '(________ をもっています)', ['めんきょ', 'めん', 'メモ', 'めったに'], 0, 'めんきょ (免許) means "license / permit."'],
+      [1657, 'Section 36 (1641–1660)', 'This is ________.', '(これは ________ です)', ['めんどう', 'めんきょ', 'めん', 'メモ'], 0, 'めんどう (面倒) means "troublesome / bothersome."'],
+      [1658, 'Section 36 (1641–1660)', 'I am a ________ of this club.', '(わたしはこのクラブの ________ です)', ['メンバー', 'めんどう', 'めんきょ', 'めん'], 0, 'メンバー means "member."'],
+      [1659, 'Section 36 (1641–1660)', 'I will ________ for the job.', '(そのしごとに ________ しこみます)', ['もうしこむ', 'メンバー', 'めんどう', 'めんきょ'], 0, 'もうしこむ (申し込む) means "to apply for."'],
+      [1660, 'Section 36 (1641–1660)', 'I have an ________.', '(________ があります)', ['もうしわけ', 'もうしこむ', 'メンバー', 'めんどう'], 0, 'もうしわけ (申し訳) means "apology / excuse."']
+    ]),
+
+    // =========================================================================
+    // SET 43: N3 VOCAB PRACTICE 31 (60 questions)
+    // =========================================================================
+    buildSet({
+      id: 43,
+      hash: 'practice-43',
+      title: 'N3 Vocab Practice 31',
+      shortTitle: 'N3 Practice 31',
+      level: 'N3',
+      subtitle: 'Section 31 (1501–1520), Section 32 (1521–1540), Section 33 (1581–1600) · 60 Questions'
+    }, [
+      [1501, 'Section 31 (1501–1520)', 'I need to build a ________.', '(________ をたてなければなりません)', ['へい', 'ぶんや', 'ぶんめい', 'ぶんせき'], 0, 'へい (塀) means "wall / fence."'],
+      [1502, 'Section 31 (1501–1520)', 'I need to calculate the ________.', '(________ をけいさんしなければなりません)', ['へいきん', 'へい', 'ぶんや', 'ぶんめい'], 0, 'へいきん (平均) means "average."'],
+      [1503, 'Section 31 (1501–1520)', 'I want ________.', '(________ がほしいです)', ['へいわ', 'へいきん', 'へい', 'ぶんや'], 0, 'へいわ (平和) means "peace."'],
+      [1504, 'Section 31 (1501–1520)', 'I don\'t ________ want it.', '(________ ほしくないです)', ['べつに', 'へいわ', 'へいきん', 'へい'], 0, 'べつに (別に) with negative means "not particularly."'],
+      [1505, 'Section 31 (1501–1520)', 'I need to ________ my expenses.', '(けいひを ________ さなければなりません)', ['へらす', 'べつに', 'へいわ', 'へいきん'], 0, 'へらす (減らす) means "to reduce / decrease" (transitive).'],
+      [1506, 'Section 31 (1501–1520)', 'The number of students ________.', '(がくせいのすうが ________ ります)', ['へる', 'へらす', 'べつに', 'へいわ'], 0, 'へる (減る) means "to decrease / diminish" (intransitive).'],
+      [1507, 'Section 31 (1501–1520)', 'I need a ________.', '(________ がひつようです)', ['ベルト', 'へる', 'へらす', 'べつに'], 0, 'ベルト means "belt."'],
+      [1508, 'Section 31 (1501–1520)', 'This is a ________.', '(これは ________ です)', ['へんか', 'ベルト', 'へる', 'へらす'], 0, 'へんか (変化) means "change / alteration."'],
+      [1509, 'Section 31 (1501–1520)', 'I need ________.', '(________ がひつようです)', ['ペンキ', 'へんか', 'ベルト', 'へる'], 0, 'ペンキ means "paint."'],
+      [1510, 'Section 31 (1501–1520)', 'I need to ________ more.', '(もっと ________ しなければなりません)', ['べんきょう', 'ペンキ', 'へんか', 'ベルト'], 0, 'べんきょう (勉強) means "study."'],
+      [1511, 'Section 31 (1501–1520)', 'I need to make a ________.', '(________ をしなければなりません)', ['へんこう', 'べんきょう', 'ペンキ', 'へんか'], 0, 'へんこう (変更) means "change / modification."'],
+      [1512, 'Section 31 (1501–1520)', 'I sat on a ________.', '(________ にすわりました)', ['ベンチ', 'へんこう', 'べんきょう', 'ペンキ'], 0, 'ベンチ means "bench."'],
+      [1513, 'Section 31 (1501–1520)', 'I feel ________ in my work.', '(しごとに ________ をもっています)', ['ほこり', 'ベンチ', 'へんこう', 'べんきょう'], 0, 'ほこり (誇り) means "pride."'],
+      [1514, 'Section 31 (1501–1520)', 'There is ________ on the shelf.', '(たなに ________ があります)', ['ほこり', 'べんきょう', 'ペンキ', 'へんこう'], 0, 'ほこり (埃) means "dust."'],
+      [1515, 'Section 31 (1501–1520)', 'I need ________.', '(________ がひつようです)', ['ほしょう', 'ほこり', 'ベンチ', 'へんこう'], 0, 'ほしょう (保証/保障) means "guarantee / security."'],
+      [1516, 'Section 31 (1501–1520)', 'I need to ________ this data.', '(このデータを ________ しなければなりません)', ['ほぞん', 'ほしょう', 'ほこり', 'ベンチ'], 0, 'ほぞん (保存) means "save / preserve / store."'],
+      [1517, 'Section 31 (1501–1520)', 'I have a ________.', '(________ をもっています)', ['ほど', 'ほぞん', 'ほしょう', 'ほこり'], 0, 'ほど (程) means "degree / extent / limit."'],
+      [1518, 'Section 31 (1501–1520)', 'I walk on the ________.', '(________ をあるきます)', ['ほどう', 'ほど', 'ほぞん', 'ほしょう'], 0, 'ほどう (歩道) means "sidewalk / footpath."'],
+      [1519, 'Section 31 (1501–1520)', 'I pray to ________.', '(わたしは ________ にいのります)', ['ほとけ', 'ほどう', 'ほど', 'ほぞん'], 0, 'ほとけ (仏) means "Buddha."'],
+      [1520, 'Section 31 (1501–1520)', 'I broke a ________.', '(________ をおりました)', ['ほね', 'ほとけ', 'ほどう', 'ほど'], 0, 'ほね (骨) means "bone."'],
+
+      [1521, 'Section 32 (1521–1540)', 'The ________ of the fire is bright.', '(ひの ________ はあかるいです)', ['ほのお', 'ほね', 'ほとけ', 'ほどう'], 0, 'ほのお (炎) means "flame / blaze."'],
+      [1522, 'Section 32 (1521–1540)', 'I touched my ________.', '(________ にさわりました)', ['ほほ', 'ほのお', 'ほね', 'ほとけ'], 0, 'ほほ (頬) means "cheek."'],
+      [1523, 'Section 32 (1521–1540)', 'I touched my ________.', '(________ にさわりました)', ['ほお', 'ほほ', 'ほのお', 'ほね'], 0, 'ほお (頬) is the alternate reading for "cheek."'],
+      [1524, 'Section 32 (1521–1540)', '________ 100 people came.', '(________ 100にんがきました)', ['ほぼ', 'ほお', 'ほほ', 'ほのお'], 0, 'ほぼ means "almost / nearly."'],
+      [1525, 'Section 32 (1521–1540)', 'I ________ at her.', '(かのじょに ________ えみました)', ['ほほえむ', 'ほぼ', 'ほお', 'ほほ'], 0, 'ほほえむ (微笑む) means "to smile."'],
+      [1526, 'Section 32 (1521–1540)', 'I ________ her work.', '(かのじょのしごとを ________ めました)', ['ほめる', 'ほほえむ', 'ほぼ', 'ほお'], 0, 'ほめる (褒める) means "to praise / compliment."'],
+      [1527, 'Section 32 (1521–1540)', 'I crossed the ________.', '(________ をわたしました)', ['ほり', 'ほめる', 'ほほえむ', 'ほぼ'], 0, 'ほり (堀) means "moat / canal / ditch."'],
+      [1528, 'Section 32 (1521–1540)', 'This is the ________.', '(これが ________ です)', ['ほんと', 'ほり', 'ほめる', 'ほほえむ'], 0, 'ほんと (本当) is the conversational form of "truth / reality."'],
+      [1529, 'Section 32 (1521–1540)', 'This is the ________.', '(これが ________ です)', ['ほんとう', 'ほんと', 'ほり', 'ほめる'], 0, 'ほんとう (本当) means "truth / reality."'],
+      [1530, 'Section 32 (1521–1540)', 'He is the person himself (________).', '(かれは ________ です)', ['ほんにん', 'ほんとう', 'ほんと', 'ほり'], 0, 'ほんにん (本人) means "the person himself/herself."'],
+      [1531, 'Section 32 (1521–1540)', 'This is a ________.', '(これは ________ です)', ['ほんもの', 'ほんにん', 'ほんとう', 'ほんと'], 0, 'ほんもの (本物) means "genuine article / the real thing."'],
+      [1532, 'Section 32 (1521–1540)', 'He is ________.', '(かれは ________ です)', ['ぼんやり', 'ほんもの', 'ほんにん', 'ほんとう'], 0, 'ぼんやり means "absent-minded / vague / dimly."'],
+      [1533, 'Section 32 (1521–1540)', 'I have ________.', '(________ があります)', ['ま', 'ぼんやり', 'ほんもの', 'ほんにん'], 0, 'ま (間) means "space / room / pause / interval."'],
+      [1534, 'Section 32 (1521–1540)', '________, let\'s go.', '(________、いきましょう)', ['まあ', 'ま', 'ぼんやり', 'ほんもの'], 0, 'まあ means "well / anyway / come on."'],
+      [1535, 'Section 32 (1521–1540)', 'I went to the ________.', '(________ にいきました)', ['マーケット', 'まあ', 'ま', 'ぼんやり'], 0, 'マーケット means "market."'],
+      [1536, 'Section 32 (1521–1540)', 'I need a ________.', '(________ がひつようです)', ['マイク', 'マーケット', 'まあ', 'ま'], 0, 'マイク means "microphone."'],
+      [1537, 'Section 32 (1521–1540)', 'I lost my child.', '(________ になりました)', ['まいご', 'マイク', 'マーケット', 'まあ'], 0, 'まいご (迷子) means "lost child."'],
+      [1538, 'Section 32 (1521–1540)', 'I ________ this task to you.', '(このしごとをあなたに ________ せます)', ['まかせる', 'まいご', 'マイク', 'マーケット'], 0, 'まかせる (任せる) means "to entrust / leave to."'],
+      [1539, 'Section 32 (1521–1540)', 'I need to ________.', '(________ をしなければなりません)', ['まく', 'まかせる', 'まいご', 'マイク'], 0, 'まく (巻く/蒔く/撒く) means "to wind / sow / sprinkle."'],
+      [1540, 'Section 32 (1521–1540)', 'I don\'t like to ________.', '(________ がすきじゃないです)', ['まけ', 'まく', 'まかせる', 'まいご'], 0, 'まけ (負け) means "defeat / loss."'],
+
+      [1581, 'Section 33 (1581–1600)', 'I am a ________.', '(わたしは ________ です)', ['まご', 'まけ', 'まく', 'まかせる'], 0, 'まご (孫) means "grandchild."'],
+      [1582, 'Section 33 (1581–1600)', '________! I can\'t believe it.', '(________！しんじられない)', ['まさか', 'まご', 'まけ', 'まく'], 0, 'まさか means "no way! / by no means / unbelievable."'],
+      [1583, 'Section 33 (1581–1600)', 'This is ________ what I wanted.', '(これはわたしのほしかったもの ________ です)', ['まさに', 'まさか', 'まご', 'まけ'], 0, 'まさに (正に) means "precisely / exactly / surely."'],
+      [1584, 'Section 33 (1581–1600)', 'I am ________.', '(わたしは ________ です)', ['まじめ', 'まさに', 'まさか', 'まご'], 0, 'まじめ (真面目) means "serious / earnest / diligent."'],
+      [1585, 'Section 33 (1581–1600)', 'The number ________.', '(かずが ________ します)', ['ます', 'まじめ', 'まさに', 'まさか'], 0, 'ます (増す) means "to increase / grow."'],
+      [1586, 'Section 33 (1581–1600)', '________, let\'s eat.', '(________、たべましょう)', ['まず', 'ます', 'まじめ', 'まさに'], 0, 'まず (先ず) means "first of all."'],
+      [1587, 'Section 33 (1581–1600)', 'I am ________.', '(わたしは ________ です)', ['まずしい', 'まず', 'ます', 'まじめ'], 0, 'まずしい (貧しい) means "poor / needy."'],
+      [1588, 'Section 33 (1581–1600)', 'He is the ________ of the restaurant.', '(かれはレストランの ________ です)', ['マスター', 'まずしい', 'まず', 'ます'], 0, 'マスター means "owner / proprietor / master."'],
+      [1589, 'Section 33 (1581–1600)', 'It\'s getting ________ cold.', '(________ さむくなっています)', ['ますます', 'マスター', 'まずしい', 'まず'], 0, 'ますます (益々) means "increasingly / more and more."'],
+      [1590, 'Section 33 (1581–1600)', 'I want to go ________.', '(________ いきたいです)', ['また', 'ますます', 'マスター', 'まずしい'], 0, 'また means "again."'],
+      [1591, 'Section 33 (1581–1600)', 'I am ________ studying.', '(________ べんきょうしています)', ['まだ', 'また', 'ますます', 'マスター'], 0, 'まだ means "still / yet."'],
+      [1592, 'Section 33 (1581–1600)', 'I walked down the ________.', '(________ をあるきました)', ['まち', 'まだ', 'また', 'ますます'], 0, 'まち (町/街) means "town / street."'],
+      [1593, 'Section 33 (1581–1600)', 'I made a ________.', '(________ をしました)', ['まちがい', 'まち', 'まだ', 'また'], 0, 'まちがい (間違い) means "mistake / error."'],
+      [1594, 'Section 33 (1581–1600)', 'I saw a ________ tree.', '(________ のきをみました)', ['まつ', 'まちがい', 'まち', 'まだ'], 0, 'まつ (松) means "pine tree."'],
+      [1595, 'Section 33 (1581–1600)', 'The sky is ________ red.', '(そらが ________ かです)', ['まっか', 'まつ', 'まちがい', 'まち'], 0, 'まっか (真っ赤) means "bright red / deep red."'],
+      [1596, 'Section 33 (1581–1600)', 'Go ________.', '(________ いってください)', ['まっすぐ', 'まっか', 'まつ', 'まちがい'], 0, 'まっすぐ (真っ直ぐ) means "straight ahead."'],
+      [1597, 'Section 33 (1581–1600)', 'I ________ agree.', '(わたしは ________ どういします)', ['まったく', 'まっすぐ', 'まっか', 'まつ'], 0, 'まったく (全く) means "completely / entirely."'],
+      [1598, 'Section 33 (1581–1600)', 'I went to a ________.', '(わたしは ________ にいきました)', ['まつり', 'まったく', 'まっすぐ', 'まっか'], 0, 'まつり (祭り) means "festival."'],
+      [1599, 'Section 33 (1581–1600)', 'I want to ________ more.', '(もっと ________ びたいです)', ['まなぶ', 'まつり', 'まったく', 'まっすぐ'], 0, 'まなぶ (学ぶ) means "to learn / study."'],
+      [1600, 'Section 33 (1581–1600)', 'Don\'t do ________.', '(________ をしないでください)', ['まね', 'まなぶ', 'まつり', 'まったく'], 0, 'まね (真似) means "imitation / mimicry."']
+    ]),
+
+    // =========================================================================
+    // SET 44: N5 VOCAB PRACTICE 11 (36 questions)
+    // =========================================================================
+    buildSet({
+      id: 44,
+      hash: 'practice-44',
+      title: 'N5 Vocab Practice 11',
+      shortTitle: 'N5 Practice 11',
+      level: 'N5',
+      subtitle: 'Part 1 (1–20) & Part 2 (601–616) · 36 Questions'
+    }, [
+      [1, 'Part 1 (1–20)', 'My both parents are kind.', '(________ は やさしいです。)', ['りょうり', 'りょうしん', 'れい'], 1, 'りょうしん (両親) means "both parents."'],
+      [2, 'Part 1 (1–20)', 'I like Japanese cuisine.', '(にほんの ________ が すきです。)', ['りょこう', 'りょうり', 'れいぞうこ'], 1, 'りょうり (料理) means "cuisine / cooking."'],
+      [3, 'Part 1 (1–20)', 'I go on travel.', '(________ に いきます。)', ['れんしゅうする', 'りょこう', 'レストラン'], 1, 'りょこう (旅行) means "travel / trip."'],
+      [4, 'Part 1 (1–20)', 'The answer is zero.', '(こたえは ________ です。)', ['れい', 'ろく', 'わるい'], 0, 'れい (零) means "zero."'],
+      [5, 'Part 1 (1–20)', 'The refrigerator is big.', '(________ は おおきいです。)', ['レコード', 'れいぞうこ', 'れい'], 1, 'れいぞうこ (冷蔵庫) means "refrigerator."'],
+      [6, 'Part 1 (1–20)', 'I listened to a record.', '(________ を ききました。)', ['レストラン', 'レコード', 'れいぞうこ'], 1, 'レコード means "record (vinyl)."'],
+      [7, 'Part 1 (1–20)', 'I ate at a restaurant.', '(________ で たべました。)', ['れんしゅうする', 'レストラン', 'ろうか'], 1, 'レストラン means "restaurant."'],
+      [8, 'Part 1 (1–20)', 'I will practice Japanese.', '(にほんごを ________。)', ['れんしゅうする', 'わかる', 'わたる'], 0, 'れんしゅうする (練習する) means "to practice."'],
+      [9, 'Part 1 (1–20)', 'The corridor is long.', '(________ は ながいです。)', ['ろうか', 'ろく', 'わかい'], 0, 'ろうか (廊下) means "corridor / hallway."'],
+      [10, 'Part 1 (1–20)', 'I ate six apples.', '(りんごを ________ たべました。)', ['ろく', 'れい', 'わるい'], 0, 'ろく (六) means "six."'],
+      [11, 'Part 1 (1–20)', 'I wear a business shirt.', '(________ を きます。)', ['ワイシャツ', 'レコード', 'れいぞうこ'], 0, 'ワイシャツ means "dress shirt / business shirt."'],
+      [12, 'Part 1 (1–20)', 'He is young.', '(かれは ________ です。)', ['わかい', 'わかる', 'わたす'], 0, 'わかい (若い) means "young."'],
+      [13, 'Part 1 (1–20)', 'I understand this.', '(これが ________。)', ['わかる', 'わすれる', 'わたる'], 0, 'わかる (分かる) means "to understand."'],
+      [14, 'Part 1 (1–20)', 'I forget my homework.', '(しゅくだいを ________。)', ['わすれる', 'わるい', 'わたし'], 0, 'わすれる (忘れる) means "to forget."'],
+      [15, 'Part 1 (1–20)', 'I, myself (humble), went.', '(________ が いきました。)', ['わたくし', 'わたし', 'わたる'], 0, 'わたくし (私) is the formal/humble pronoun for "I."'],
+      [16, 'Part 1 (1–20)', 'I am a student.', '(________ は がくせいです。)', ['わたし', 'わかい', 'れい'], 0, 'わたし (私) means "I / me."'],
+      [17, 'Part 1 (1–20)', 'I will hand over this book.', '(ほんを ________。)', ['わたす', 'わかる', 'れんしゅうする'], 0, 'わたす (渡す) means "to hand over / pass."'],
+      [18, 'Part 1 (1–20)', 'I will cross the bridge.', '(はしを ________。)', ['わたる', 'わたす', 'わるい'], 0, 'わたる (渡る) means "to cross (a bridge/road)."'],
+      [19, 'Part 1 (1–20)', 'This is bad food.', '(これは ________ たべものです。)', ['わるい', 'わかい', 'れい'], 0, 'わるい (悪い) means "bad."'],
+      [20, 'Part 1 (1–20)', 'A is better than B.', '(AはB ________ いいです。)', ['わかる', 'より', 'れいぞうこ'], 1, 'より is the comparison particle meaning "than."'],
+
+      [601, 'Part 2 (601–616)', 'I want to study Japanese ________.', '(にほんごの ________ をべんきょうしたいです)', ['れきし', 'れいぼう', 'るす', 'りょかん'], 0, 'れきし (歴史) means "history."'],
+      [602, 'Part 2 (601–616)', 'Please pay at the ________.', '(________ ではらってください)', ['レジ', 'れきし', 'れいぼう', 'るす'], 0, 'レジ means "cash register / checkout counter."'],
+      [603, 'Part 2 (601–616)', 'I need to write a ________.', '(________ をかかなければなりません)', ['レポート', 'レジ', 'れきし', 'れいぼう'], 0, 'レポート means "report / paper."'],
+      [604, 'Part 2 (601–616)', 'Please stay in ________ with me.', '(わたしと ________ をとってください)', ['れんらく', 'レポート', 'レジ', 'れきし'], 0, 'れんらく (連絡) means "contact / communication."'],
+      [605, 'Part 2 (601–616)', 'I use a ________ for writing.', '(かくのにかいしゃの ________ をつかいます)', ['ワープロ', 'れんらく', 'レポート', 'レジ'], 0, 'ワープロ means "word processor."'],
+      [606, 'Part 2 (601–616)', 'I will ________ the water.', '(みずを ________ します)', ['わかす', 'ワープロ', 'れんらく', 'レポート'], 0, 'わかす (沸かす) means "to boil (water)."'],
+      [607, 'Part 2 (601–616)', 'We must ________.', '(わたしたちは ________ れなければなりません)', ['わかれる', 'わかす', 'ワープロ', 'れんらく'], 0, 'わかれる (別れる) means "to part / separate."'],
+      [608, 'Part 2 (601–616)', 'The water ________.', '(みずが ________ きます)', ['わく', 'わかれる', 'わかす', 'ワープロ'], 0, 'わく (沸く) means "to boil / grow hot" (intransitive).'],
+      [609, 'Part 2 (601–616)', 'That\'s the ________ I\'m late.', '(それがわたしがおくれた ________ です)', ['わけ', 'わく', 'わかれる', 'わかす'], 0, 'わけ (訳) means "reason / cause."'],
+      [610, 'Part 2 (601–616)', 'I lost my ________.', '(________ をなくしました)', ['わすれもの', 'わけ', 'わく', 'わかれる'], 0, 'わすれもの (忘れ物) means "lost item / something left behind."'],
+      [611, 'Part 2 (601–616)', 'Everyone ________.', '(みんなが ________ いました)', ['わらう', 'わすれもの', 'わけ', 'わく'], 0, 'わらう (笑う) means "to laugh / smile."'],
+      [612, 'Part 2 (601–616)', 'The ________ of men to women is equal.', '(だんせいとじょせいの ________ はおなじです)', ['わりあい', 'わらう', 'わすれもの', 'わけ'], 0, 'わりあい (割合) means "ratio / proportion."'],
+      [613, 'Part 2 (601–616)', 'The glass ________.', '(グラスが ________ れました)', ['われる', 'わりあい', 'わらう', 'わすれもの'], 0, 'われる (割れる) means "to break / shatter."'],
+      [614, 'Part 2 (601–616)', 'I know a good ________ of swimming.', '(いい ________ をしっています)', ['およぎかた', 'われる', 'わりあい', 'わらう'], 0, 'およぎかた (泳ぎ方) means "way of swimming."'],
+      [615, 'Part 2 (601–616)', 'I\'m studying the ________.', '(わたしは ________ をべんきょうしています)', ['れきし', 'りょうほう', 'ゆめ', 'よてい'], 0, 'れきし (歴史) means "history."'],
+      [616, 'Part 2 (601–616)', 'I need to ________ the documents.', '(しょるいを ________ する)', ['チェック', 'けいかく', 'じゅんび', 'れんらく'], 0, 'チェック means "check / review."']
+    ]),
+
+    // =========================================================================
+    // SET 45: VOCAB PRACTICE 1 (Set 1 · Part 2: 1–28)
+    // Answer Key: B,C,A,C,B,A,C,C,A,B,C,C,B,B,A,B,D,B,A,B,C,B,C,D,C,B,C,B
+    // =========================================================================
+    buildSet({
+      id: 45,
+      hash: 'practice-45',
+      title: 'Vocab Practice 1 (Set 1 · Part 2)',
+      shortTitle: 'Set 1 · Part 2',
+      level: 'CORE',
+      subtitle: 'Guess the Japanese Word (Hiragana) · Questions 1–28'
+    }, [
+      [1, 'Set 1 – Part 2', 'Please read the next page.', '(________ の ページを よんでください。)', ['それで', 'つぎ', 'こども', 'きゅうり'], 1, 'つぎ (次) means "next."'],
+      [2, 'Set 1 – Part 2', 'The children are playing in the park.', '(こうえんで ________ が あそんでいます。)', ['いぬ', 'こども', 'こどもたち', 'きょうだいあい'], 2, 'こどもたち (子どもたち) means "children" (plural).'],
+      [3, 'Set 1 – Part 2', 'Please read this book.', '(この ほんを ________。)', ['よむ', 'きく', 'かく', 'すわる'], 0, 'よむ (読む) means "to read."'],
+      [4, 'Set 1 – Part 2', 'Please sit on the chair.', '(いすに ________。)', ['よむ', 'きく', 'すわる', 'かく'], 2, 'すわる (座る) means "to sit."'],
+      [5, 'Set 1 – Part 2', 'Please read the sentence.', '(ぶんを ________。)', ['えらんでください', 'よんでください', 'すわってください', 'ください'], 1, 'よんでください means "please read."'],
+      [6, 'Set 1 – Part 2', 'Please sit here.', '(ここに ________。)', ['すわってください', 'よんでください', 'かいてください', 'いってください'], 0, 'すわってください means "please sit."'],
+      [7, 'Set 1 – Part 2', 'The child is sleeping.', '(________ が ねています。)', ['いぬ', 'きゅうり', 'こども', 'わたし'], 2, 'こども (子ども) means "child."'],
+      [8, 'Set 1 – Part 2', 'I bought one cucumber.', '(きょう、________ を ひとつ かいました。)', ['いぬ', 'かに', 'きゅうり', 'こども'], 2, 'きゅうり means "cucumber."'],
+      [9, 'Set 1 – Part 2', 'Brotherhood is important in a family.', '(かぞくでは ________ が たいせつです。)', ['きょうだいあい', 'ゆうじょう', 'れんしゅう', 'こうぞう'], 0, 'きょうだいあい (兄弟愛) means "brotherly love / sibling affection."'],
+      [10, 'Set 1 – Part 2', 'Our friendship is very strong.', '(わたしたちの ________ は つよいです。)', ['きょうだいあい', 'ゆうじょう', 'もの', 'ぼいん'], 1, 'ゆうじょう (友情) means "friendship."'],
+      [11, 'Set 1 – Part 2', 'We need more practice before the test.', '(テストの まえに ________ が ひつようです。)', ['しいん', 'こうぞう', 'れんしゅう', 'おんせつ'], 2, 'れんしゅう (練習) means "practice."'],
+      [12, 'Set 1 – Part 2', 'Circle the object marker in the sentence.', '(ぶんの なかの ________ を みつけてください。)', ['そして', 'も', 'を', 'たち'], 2, 'を is the direct object particle in Japanese.'],
+      [13, 'Set 1 – Part 2', 'Eat first, and then study.', '(まず たべて ________ べんきょうしてください。)', ['も', 'そして', 'を', 'たち'], 1, 'そして means "and then."'],
+      [14, 'Set 1 – Part 2', 'I studied, and my friend went home.', '(わたしは べんきょうしました。________ ともだちは かえりました。)', ['これ', 'それで', 'つぎ', 'あれ'], 1, 'それで means "so / therefore / and so."'],
+      [15, 'Set 1 – Part 2', 'Please listen to the teacher.', '(せんせいの はなしを ________。)', ['きく', 'よむ', 'かく', 'すわる'], 0, 'きく (聞く) means "to listen."'],
+      [16, 'Set 1 – Part 2', 'Listen and repeat.', '(________ いってください。)', ['よんで', 'きいて', 'いって', 'かいて'], 1, 'きいて (聞いて) means "listen and..."'],
+      [17, 'Set 1 – Part 2', '"あ" is a vowel.', '("あ"は ________ です。)', ['しいん', 'おんせつ', 'こうぞう', 'ぼいん'], 3, 'ぼいん (母音) means "vowel."'],
+      [18, 'Set 1 – Part 2', 'Please select one answer.', '(こたえを ひとつ ________。)', ['よんでください', 'えらんでください', 'かいてください', 'いってください'], 1, 'えらんでください means "please select / choose."'],
+      [19, 'Set 1 – Part 2', 'Choose the correct answer.', '(________ こたえを えらんでください。)', ['てきせつな', 'つぎ', 'これ', 'あれ'], 0, 'てきせつな (適切な) means "appropriate / correct."'],
+      [20, 'Set 1 – Part 2', 'This thing is very heavy.', '(________ は おもいです。)', ['ゆうじょう', 'もの', 'こうぞう', 'れんしゅう'], 1, 'もの (物) means "thing / object."'],
+      [21, 'Set 1 – Part 2', 'This one is mine.', '(________ は わたしのです。)', ['あれ', 'つぎ', 'これ', 'もの'], 2, 'これ means "this one."'],
+      [22, 'Set 1 – Part 2', 'That one is expensive.', '(________ は たかいです。)', ['これ', 'あれ', 'もの', 'れんしゅう'], 1, 'あれ means "that one (over there)."'],
+      [23, 'Set 1 – Part 2', 'Please answer number one first.', '(________ を さきに こたえてください。)', ['さんばん', 'にばん', 'いちばん', 'つぎ'], 2, 'いちばん (一番) means "number one."'],
+      [24, 'Set 1 – Part 2', 'Please answer number two.', '(________ を こたえてください。)', ['いちばん', 'さんばん', 'つぎ', 'にばん'], 3, 'にばん (二番) means "number two."'],
+      [25, 'Set 1 – Part 2', 'Please write your name.', '(なまえを ________。)', ['きく', 'よむ', 'かく', 'すわる'], 2, 'かく (書く) means "to write."'],
+      [26, 'Set 1 – Part 2', 'Please write the answer.', '(こたえを ________。)', ['よんでください', 'かいてください', 'すわってください', 'ください'], 1, 'かいてください means "please write."'],
+      [27, 'Set 1 – Part 2', 'Brush your teeth every day.', '(________ を まいにち みがいてください。)', ['きゅうり', 'かに', 'は', 'いぬ'], 2, 'は (歯) means "teeth."'],
+      [28, 'Set 1 – Part 2', 'Please answer number three.', '(________ を こたえてください。)', ['にばん', 'さんばん', 'いちばん', 'つぎ'], 1, 'さんばん (三番) means "number three."']
+    ]),
+
+    // =========================================================================
+    // SET 46: VOCAB PRACTICE 8 (Set 4 · Part 2: 1–28)
+    // Answer Key: B,C,B,B,C,A,C,D,C,B,C,B,B,B,C,B,C,B,C,C,B,B,B,D,C,D,C,C
+    // =========================================================================
+    buildSet({
+      id: 46,
+      hash: 'practice-46',
+      title: 'Vocab Practice 8 (Set 4 · Part 2)',
+      shortTitle: 'Set 4 · Part 2',
+      level: 'CORE',
+      subtitle: 'Guess the Japanese Word (Hiragana/Katakana) · Questions 1–28'
+    }, [
+      [1, 'Set 4 – Part 2', 'That man (mister) is my neighbor.', '(________ は わたしの となりのひとです。)', ['パパ', 'おじさん', 'あに', 'おにいさん'], 1, 'おじさん means "uncle / middle-aged man / mister."'],
+      [2, 'Set 4 – Part 2', 'I drink a cup of coffee every morning.', '(まいあさ ________ を のみます。)', ['ジュース', 'ぎゅうにゅう', 'コーヒー', 'あめ'], 2, 'コーヒー means "coffee."'],
+      [3, 'Set 4 – Part 2', 'We go to the mountain to ski in winter.', '(ふゆに ________ を します。)', ['ヨガ', 'スキー', 'やきゅう', 'でんしゃ'], 1, 'スキー means "skiing."'],
+      [4, 'Set 4 – Part 2', 'The rabbit is eating a carrot.', '(________ が にんじんを たべています。)', ['きつね', 'うさぎ', 'しし', 'いぬ'], 1, 'うさぎ means "rabbit."'],
+      [5, 'Set 4 – Part 2', 'This tomato is very fresh.', '(この ________ は とても しんせんです。)', ['ぶどう', 'バナナ', 'トマト', 'きゅうり'], 2, 'トマト means "tomato."'],
+      [6, 'Set 4 – Part 2', 'We ordered one pizza.', '(________ を ひとつ ちゅうもんしました。)', ['ピザ', 'トマト', 'ジュース', 'ぶどう'], 0, 'ピザ means "pizza."'],
+      [7, 'Set 4 – Part 2', 'These grapes are sweet.', '(この ________ は あまいです。)', ['バナナ', 'トマト', 'ぶどう', 'きゅうり'], 2, 'ぶどう means "grapes."'],
+      [8, 'Set 4 – Part 2', 'I go to Tokyo by train.', '(とうきょうへ ________ で いきます。)', ['バス', 'ラジオ', 'ちず', 'でんしゃ'], 3, 'でんしゃ (電車) means "train."'],
+      [9, 'Set 4 – Part 2', 'She is wearing a blue skirt.', '(かのじょは あおい ________ を はいています。)', ['ぼうし', 'ベルト', 'スカート', 'くつ'], 2, 'スカート means "skirt."'],
+      [10, 'Set 4 – Part 2', 'There is blood on his hand.', '(かれの てに ________ が あります。)', ['あめ', 'ち', 'みず', 'ぎゅうにゅう'], 1, 'ち (血) means "blood."'],
+      [11, 'Set 4 – Part 2', 'It is raining today.', '(きょうは ________ が ふっています。)', ['たいよう', 'つき', 'あめ', 'ち'], 2, 'あめ (雨) means "rain."'],
+      [12, 'Set 4 – Part 2', 'Today is Monday. What day is tomorrow?', '(あしたは なに ________ ですか。)', ['げつようび', 'ようび', 'きんようび', 'どようび'], 1, 'なにようび (何曜日) means "what day of the week."'],
+      [13, 'Set 4 – Part 2', 'I have class on Monday.', '(________ に じゅぎょうが あります。)', ['かようび', 'げつようび', 'すいようび', 'もくようび'], 1, 'げつようび (月曜日) means "Monday."'],
+      [14, 'Set 4 – Part 2', 'The meeting is on Tuesday.', '(かいぎは ________ です。)', ['もくようび', 'かようび', 'きんようび', 'どようび'], 1, 'かようび (火曜日) means "Tuesday."'],
+      [15, 'Set 4 – Part 2', 'We study Japanese every Wednesday.', '(________ に にほんごを べんきょうします。)', ['げつようび', 'かようび', 'すいようび', 'きんようび'], 2, 'すいようび (水曜日) means "Wednesday."'],
+      [16, 'Set 4 – Part 2', 'The library is closed on Thursday.', '(としょかんは ________ に やすみです。)', ['すいようび', 'もくようび', 'きんようび', 'どようび'], 1, 'もくようび (木曜日) means "Thursday."'],
+      [17, 'Set 4 – Part 2', 'We have an exam on Friday.', '(________ に テストが あります。)', ['げつようび', 'もくようび', 'きんようび', 'どようび'], 2, 'きんようび (金曜日) means "Friday."'],
+      [18, 'Set 4 – Part 2', 'I visit my grandparents every Saturday.', '(________ に そふぼの いえへ いきます。)', ['きんようび', 'どようび', 'げつようび', 'すいようび'], 1, 'どようび (土曜日) means "Saturday."'],
+      [19, 'Set 4 – Part 2', 'This book has a double meaning.', '(この ほんには ________ の いみが あります。)', ['こうぞう', 'しいん', 'にじゅう', 'おんせつ'], 2, 'にじゅう (二重) means "double / dual."'],
+      [20, 'Set 4 – Part 2', 'My favorite sport is baseball.', '(わたしの すきな スポーツは ________ です。)', ['ヨガ', 'スキー', 'やきゅう', 'サッカー'], 2, 'やきゅう (野球) means "baseball."'],
+      [21, 'Set 4 – Part 2', 'She does yoga every morning.', '(かのじょは まいあさ ________ を します。)', ['やきゅう', 'ヨガ', 'スキー', 'ランニング'], 1, 'ヨガ means "yoga."'],
+      [22, 'Set 4 – Part 2', 'The fox is hiding behind the tree.', '(________ が きの うしろに かくれています。)', ['うさぎ', 'きつね', 'しし', 'いぬ'], 1, 'きつね means "fox."'],
+      [23, 'Set 4 – Part 2', 'The cook is making soup.', '(________ が スープを つくっています。)', ['かしゅ', 'りょうりし', 'がくせい', 'せんせい'], 1, 'りょうりし (料理師) means "cook / chef."'],
+      [24, 'Set 4 – Part 2', 'I drink milk every day.', '(まいにち ________ を のみます。)', ['コーヒー', 'ジュース', 'みず', 'ぎゅうにゅう'], 3, 'ぎゅうにゅう (牛乳) means "milk."'],
+      [25, 'Set 4 – Part 2', 'I put a stamp on the envelope.', '(ふうとうに ________ を はりました。)', ['きっぷ', 'ちず', 'きって', 'もじ'], 2, 'きって (切手) means "postage stamp."'],
+      [26, 'Set 4 – Part 2', 'Show me your train ticket.', '(でんしゃの ________ を みせてください。)', ['きって', 'ちず', 'スカート', 'きっぷ'], 3, 'きっぷ (切符) means "ticket."'],
+      [27, 'Set 4 – Part 2', 'Please give me some tissue.', '(________ を ください。)', ['ぎゅうにゅう', 'あめ', 'ティッシュ', 'ち'], 2, 'ティッシュ means "tissue."'],
+      [28, 'Set 4 – Part 2', 'I watch the evening news every day.', '(まいばん ________ を みます。)', ['ちず', 'ラジオ', 'ニュース', 'もじ'], 2, 'ニュース means "news."']
+    ]),
+
+    // =========================================================================
+    // SET 47: VOCAB PRACTICE 6 (Set 3 · Part 2: 1–28)
+    // Answer Key: B,B,B,B,B,B,B,A,B,A,B,B,B,B,B,A,B,A,B,B,C,B,B,A,B,C,B,C
+    // =========================================================================
+    buildSet({
+      id: 47,
+      hash: 'practice-47',
+      title: 'Vocab Practice 6 (Set 3 · Part 2)',
+      shortTitle: 'Set 3 · Part 2',
+      level: 'CORE',
+      subtitle: 'Guess the Japanese Word (Hiragana/Katakana) · Questions 1–28'
+    }, [
+      [1, 'Set 3 – Part 2', 'Birds like to sing in the morning.', '(とりは あさに ________。)', ['まなぶ', 'うたう', 'する', 'きく'], 1, 'うたう (歌う) means "to sing."'],
+      [2, 'Set 3 – Part 2', 'Please wear your shoes before going outside.', '(そとへ いくまえに ________ を はいてください。)', ['ぼうし', 'くつ', 'ベルト', 'ヘアバンド'], 1, 'くつ (靴) means "shoes."'],
+      [3, 'Set 3 – Part 2', 'The tree is very tall.', '(________ は とても たかいです。)', ['ほし', 'き', 'ちず', 'しし'], 1, 'き (木) means "tree."'],
+      [4, 'Set 3 – Part 2', 'My age is twenty years old.', '(わたしの ________ は はたちです。)', ['なまえ', 'とし', 'あたま', 'あし'], 1, 'とし (年/歳) means "age."'],
+      [5, 'Set 3 – Part 2', '________ is your teacher?', '(________ が あなたの せんせいですか。)', ['なに', 'だれ', 'どこ', 'いつ'], 1, 'だれ means "who."'],
+      [6, 'Set 3 – Part 2', 'The table has four legs.', '(つくえには ________ が よっつ あります。)', ['あたま', 'あし', 'しっぽ', 'くつ'], 1, 'あし (脚/足) means "leg(s)."' ],
+      [7, 'Set 3 – Part 2', 'I listen to the radio every morning.', '(まいあさ ________ を ききます。)', ['ちず', 'ラジオ', 'ジュース', 'バス'], 1, 'ラジオ means "radio."'],
+      [8, 'Set 3 – Part 2', 'My head hurts today.', '(きょうは ________ が いたいです。)', ['あたま', 'しっぽ', 'あし', 'とし'], 0, 'あたま (頭) means "head."'],
+      [9, 'Set 3 – Part 2', 'She is wearing a hat.', '(かのじょは ________ を かぶっています。)', ['くつ', 'ぼうし', 'ベルト', 'ヘアバンド'], 1, 'ぼうし (帽子) means "hat / cap."'],
+      [10, 'Set 3 – Part 2', 'I eat a banana every morning.', '(まいあさ ________ を たべます。)', ['バナナ', 'ジュース', 'しし', 'ひとつ'], 0, 'バナナ means "banana."'],
+      [11, 'Set 3 – Part 2', 'I go to school by bus.', '(がっこうへ ________ で いきます。)', ['でんしゃ', 'バス', 'ちず', 'あし'], 1, 'バス means "bus."'],
+      [12, 'Set 3 – Part 2', 'The lion is sleeping at the zoo.', '(どうぶつえんで ________ が ねています。)', ['うさぎ', 'しし', 'きつね', 'いぬ'], 1, 'しし (獅子) means "lion."'],
+      [13, 'Set 3 – Part 2', 'I drink orange juice.', '(オレンジ ________ を のみます。)', ['ぎゅうにゅう', 'ジュース', 'コーヒー', 'きゅうり'], 1, 'ジュース means "juice."'],
+      [14, 'Set 3 – Part 2', 'Look at the map to find the station.', '(えきを さがすために ________ を みてください。)', ['もじ', 'ちず', 'ラジオ', 'き'], 1, 'ちず (地図) means "map."'],
+      [15, 'Set 3 – Part 2', 'I have one younger sister.', '(いもうとが ________ います。)', ['ご', 'ひとつ', 'すべて', 'もっと'], 1, 'ひとつ means "one" (general counter).'],
+      [16, 'Set 3 – Part 2', 'I want to learn Japanese.', '(にほんごを ________ たいです。)', ['まなぶ', 'よむ', 'きく', 'かく'], 0, 'まなぶ (学ぶ) means "to learn."'],
+      [17, 'Set 3 – Part 2', 'Let\'s learn together!', '(いっしょに ________！)', ['いってください', 'まなびましょう', 'ください', 'よんでください'], 1, 'まなびましょう means "let\'s learn."'],
+      [18, 'Set 3 – Part 2', 'Let\'s learn Korean today.', '(きょうは かんこくごを ________。)', ['まなびましょう', 'いってください', 'もっとください', 'えらんでください'], 0, 'まなびましょう means "let\'s learn."'],
+      [19, 'Set 3 – Part 2', 'This letter/character is easy to read.', '(________ は よみやすいです。)', ['ちず', 'もじ', 'ぼうし', 'あし'], 1, 'もじ (文字) means "letter / character."'],
+      [20, 'Set 3 – Part 2', 'We are studying the Korean language.', '(わたしたちは ________ を べんきょうしています。)', ['えいご', 'かんこくご', 'すうがく', 'おんがく'], 1, 'かんこくご (韓国語) means "Korean language."'],
+      [21, 'Set 3 – Part 2', 'The dog is wagging its tail.', '(いぬが ________ を ふっています。)', ['あたま', 'あし', 'しっぽ', 'ぼうし'], 2, 'しっぽ means "tail."'],
+      [22, 'Set 3 – Part 2', 'The man is holding an ax.', '(おとこのひとが ________ を もっています。)', ['ちず', 'おの', 'くつ', 'バス'], 1, 'おの (斧) means "ax."'],
+      [23, 'Set 3 – Part 2', 'She is wearing a pink hair band.', '(かのじょは ピンクの ________ を しています。)', ['ベルト', 'ヘアバンド', 'ぼうし', 'くつ'], 1, 'ヘアバンド means "hair band."'],
+      [24, 'Set 3 – Part 2', 'My belt is black.', '(わたしの ________ は くろです。)', ['ベルト', 'ヘアバンド', 'ジュース', 'ラジオ'], 0, 'ベルト means "belt."'],
+      [25, 'Set 3 – Part 2', 'The baby gives Mom a kiss.', '(あかちゃんは おかあさんに ________ を します。)', ['あいさつ', 'キス', 'べんきょう', 'うた'], 1, 'キス means "kiss."'],
+      [26, 'Set 3 – Part 2', 'My dad is cooking dinner.', '(わたしの ________ が ゆうしょくを つくっています。)', ['おにいさん', 'あに', 'パパ', 'おじさん'], 2, 'パパ means "Dad / Papa."'],
+      [27, 'Set 3 – Part 2', 'My older brother (female speaker) is kind.', '(わたしの ________ は やさしいです。)', ['あに', 'おにいさん', 'パパ', 'だれ'], 1, 'おにいさん (お兄さん) means "older brother."'],
+      [28, 'Set 3 – Part 2', 'My older brother (male speaker) is a doctor.', '(わたしの ________ は いしゃです。)', ['おにいさん', 'パパ', 'あに', 'おじさん'], 2, 'あに (兄) is the humble term for one\'s own older brother.']
+    ]),
+
+    // =========================================================================
+    // SET 48: VOCAB PRACTICE 4 (Set 2 · Part 2: 1–28)
+    // Answer Key: C,B,D,B,C,C,B,B,C,B,B,C,B,A,A,B,B,C,B,B,C,C,B,D,C,C,C,A
+    // =========================================================================
+    buildSet({
+      id: 48,
+      hash: 'practice-48',
+      title: 'Vocab Practice 4 (Set 2 · Part 2)',
+      shortTitle: 'Set 2 · Part 2',
+      level: 'CORE',
+      subtitle: 'Guess the Japanese Word (Hiragana) · Questions 1–28'
+    }, [
+      [1, 'Set 2 – Part 2', 'Please answer number three first.', '(________ を さきに こたえてください。)', ['にばん', 'いちばん', 'さんばん', 'ようび'], 2, 'さんばん (三番) means "number three."'],
+      [2, 'Set 2 – Part 2', 'There are five books on the table.', '(テーブルに ほんが ________ あります。)', ['もっと', 'ご', 'ひとつ', 'すべて'], 1, 'ご (五) means "five."'],
+      [3, 'Set 2 – Part 2', '"か" begins with a consonant.', '("か"は ________ を ふくみます。)', ['おんせつ', 'こうぞう', 'ぼいん', 'しいん'], 3, 'しいん (子音) means "consonant."'],
+      [4, 'Set 2 – Part 2', '"か" is one syllable.', '("か"は ひとつの ________ です。)', ['ぼいん', 'おんせつ', 'こうぞう', 'しいん'], 1, 'おんせつ (音節) means "syllable."'],
+      [5, 'Set 2 – Part 2', 'The sentence structure is simple.', '(ぶんの ________ は かんたんです。)', ['れんしゅう', 'ゆうじょう', 'こうぞう', 'ぼいん'], 2, 'こうぞう (構造) means "structure."'],
+      [6, 'Set 2 – Part 2', 'Please go home now.', '(いま いえへ ________。)', ['する', 'よむ', 'いく', 'きく'], 2, 'いく (行く) means "to go."'],
+      [7, 'Set 2 – Part 2', 'Please go to school.', '(がっこうへ ________。)', ['ください', 'いってください', 'よんでください', 'かいてください'], 1, 'いってください means "please go."'],
+      [8, 'Set 2 – Part 2', 'The dog is sleeping.', '(________ が ねています。)', ['うし', 'いぬ', 'とり', 'かに'], 1, 'いぬ (犬) means "dog."'],
+      [9, 'Set 2 – Part 2', 'The crab is in the water.', '(________ が みずに います。)', ['いぬ', 'うし', 'かに', 'とり'], 2, 'かに means "crab."'],
+      [10, 'Set 2 – Part 2', '________ am a student.', '(________ は がくせいです。)', ['あなた', 'わたし', 'はい', 'すべて'], 1, 'わたし (私) means "I."'],
+      [11, 'Set 2 – Part 2', '________ are my friend.', '(________ は わたしの ともだちです。)', ['わたし', 'あなた', 'はい', 'すべて'], 1, 'あなた means "you."'],
+      [12, 'Set 2 – Part 2', '"________, I understand."', '("________、わかりました。")', ['すべて', 'もっと', 'はい', 'あなた'], 2, 'はい means "yes."'],
+      [13, 'Set 2 – Part 2', 'I ate everything.', '(わたしは ________ たべました。)', ['ご', 'すべて', 'もっと', 'ひとつ'], 1, 'すべて means "everything / all."'],
+      [14, 'Set 2 – Part 2', 'I want more water.', '(________ みずを ください。)', ['もっと', 'すべて', 'ご', 'ひとつ'], 0, 'もっと means "more."'],
+      [15, 'Set 2 – Part 2', 'Please give me the book.', '(ほんを ________。)', ['あげる', 'する', 'きく', 'いく'], 0, 'あげる means "to give."'],
+      [16, 'Set 2 – Part 2', 'Water, please.', '(みずを ________。)', ['いってください', 'ください', 'よんでください', 'かいてください'], 1, 'ください means "please give me."'],
+      [17, 'Set 2 – Part 2', 'More, please.', '(________。)', ['あげる', 'もっとください', 'もっと', 'ください'], 1, 'もっとください means "more, please."'],
+      [18, 'Set 2 – Part 2', 'I want coffee too.', '(わたし ________ コーヒーが のみたいです。)', ['そして', 'を', 'も', 'たち'], 2, 'も is the inclusive particle meaning "also / too."'],
+      [19, 'Set 2 – Part 2', '________ is your name?', '(________ ですか。)', ['だれ', 'なに', 'これ', 'あれ'], 1, 'なに means "what."'],
+      [20, 'Set 2 – Part 2', '"________ are you doing?"', '("________？")', ['する', 'なにをしていますか', 'きく', 'いってください'], 1, 'なにをしていますか means "what are you doing?"'],
+      [21, 'Set 2 – Part 2', 'I will do my homework now.', '(いま しゅくだいを ________。)', ['あげる', 'よむ', 'する', 'きく'], 2, 'する means "to do."'],
+      [22, 'Set 2 – Part 2', 'The cow is eating grass.', '(________ が くさを たべています。)', ['とり', 'かに', 'うし', 'いぬ'], 2, 'うし (牛) means "cow."'],
+      [23, 'Set 2 – Part 2', 'A bird is flying in the sky.', '(________ が そらを とんでいます。)', ['うし', 'とり', 'かに', 'いぬ'], 1, 'とり (鳥) means "bird."'],
+      [24, 'Set 2 – Part 2', 'The fire became ash.', '(ひが ________ に なりました。)', ['たいよう', 'つき', 'ほし', 'はい'], 3, 'はい (灰) means "ash."'],
+      [25, 'Set 2 – Part 2', 'The sun is bright today.', '(________ は きょう あかるいです。)', ['つき', 'ほし', 'たいよう', 'はい'], 2, 'たいよう (太陽) means "sun."'],
+      [26, 'Set 2 – Part 2', 'The moon is beautiful tonight.', '(________ は こんや きれいです。)', ['ほし', 'たいよう', 'つき', 'はい'], 2, 'つき (月) means "moon."'],
+      [27, 'Set 2 – Part 2', 'The stars are shining.', '(________ が ひかっています。)', ['つき', 'たいよう', 'ほし', 'はい'], 2, 'ほし (星) means "star(s)."' ],
+      [28, 'Set 2 – Part 2', 'The singer is very famous.', '(________ は とても ゆうめいです。)', ['かしゅ', 'がくせい', 'せんせい', 'ともだち'], 0, 'かしゅ (歌手) means "singer."']
+    ]),
+
+    // =========================================================================
+    // SET 49: VOCAB PRACTICE PART 12 (70 questions: Set 1: 1–35 + Set 2: 36–70)
+    // =========================================================================
+    buildSet({
+      id: 49,
+      hash: 'practice-49',
+      title: 'Vocab Practice Part 12',
+      shortTitle: 'Practice Part 12',
+      level: 'N5/N4',
+      subtitle: 'Set 1 (1–35) & Set 2 (36–70) · 70 Questions'
+    }, [
+      [1, 'Set 1 (1–35)', 'Please answer the teacher\'s question.', '(せんせいの ________ にこたえてください。)', ['しつもん', 'こうえん', 'かばん'], 0, 'しつもん (質問) means "question."'],
+      [2, 'Set 1 (1–35)', 'The children are playing in the playground.', '(こどもたちが ________ であそんでいます。)', ['いえ', 'うんどうじょう', 'ぼくじょう'], 1, 'うんどうじょう (運動場) means "playground / sports ground."'],
+      [3, 'Set 1 (1–35)', 'The children play in the park.', '(こどもたちはこうえんで ________ ます。)', ['あそび', 'み', 'かい'], 0, 'あそびます (遊びます) means "to play."'],
+      [4, 'Set 1 (1–35)', 'I read the newspaper every morning.', '(わたしはまいあさ ________ をよみます。)', ['えいが', 'しんぶん', 'おんがく'], 1, 'しんぶん (新聞) means "newspaper."'],
+      [5, 'Set 1 (1–35)', 'This problem is difficult.', '(この ________ はむずかしいです。)', ['もんだい', 'こたえ', 'ことば'], 0, 'もんだい (問題) means "problem / question."'],
+      [6, 'Set 1 (1–35)', 'Please answer the teacher\'s question.', '(せんせいのしつもんに ________ てください。)', ['み', 'こたえ', 'はなし'], 1, 'こたえてください (答えてください) means "please answer."'],
+      [7, 'Set 1 (1–35)', 'Please read the following passage.', '(つぎの ________ をよんでください。)', ['にっき', 'ぶんしょう', 'ほん'], 1, 'ぶんしょう (文章) means "passage / sentence / text."'],
+      [8, 'Set 1 (1–35)', 'My seat is near the window.', '(わたしの ________ はまどのちかくです。)', ['せき', 'りょうり', 'かぞく'], 0, 'せき (席) means "seat."'],
+      [9, 'Set 1 (1–35)', 'That dog is very cute.', '(そのいぬは ________ かわいいです。)', ['よく', 'とても', 'まず'], 1, 'とても means "very."'],
+      [10, 'Set 1 (1–35)', 'The baby is very cute.', '(あかちゃんがとても ________ です。)', ['かしこい', 'かわいい', 'じゅうよう'], 1, 'かわいい means "cute."'],
+      [11, 'Set 1 (1–35)', 'I went to the park on Sunday.', '(にちようびに ________ へいきました。)', ['こうえん', 'うんどう', 'いえ'], 0, 'こうえん (公園) means "park."'],
+      [12, 'Set 1 (1–35)', 'I like cats.', '(わたしはねこが ________ です。)', ['すき', 'ふくざつ', 'きけん'], 0, 'すき (好き) means "like / fond of."'],
+      [13, 'Set 1 (1–35)', 'The weather is great today.', '(きょうはてんきが ________ です。)', ['とてもよい', 'きけん', 'ふくざつ'], 0, 'とてもよい means "very good / great."'],
+      [14, 'Set 1 (1–35)', 'We are brothers.', '(わたしたちは ________ です。)', ['かぞく', 'きょうだい', 'ごうけい'], 1, 'きょうだい (兄弟) means "brothers / siblings."'],
+      [15, 'Set 1 (1–35)', 'We are long-standing friends.', '(わたしたちは ________ ともだちです。)', ['すこし', 'ながいあいだ', 'しばらくして'], 1, 'ながいあいだ (長い間) means "for a long time / long-standing."'],
+      [16, 'Set 1 (1–35)', 'He has many books.', '(かれはたくさんのほんを ________ ています。)', ['み', 'もっ', 'はなし'], 1, 'もっています (持っています) means "to have / possess."'],
+      [17, 'Set 1 (1–35)', 'I speak Japanese with my friend.', '(ともだちとにほんごで ________ ます。)', ['はなし', 'み', 'かい'], 0, 'はなします (話します) means "to speak."'],
+      [18, 'Set 1 (1–35)', 'I study every day.', '(わたしは ________ べんきょうします。)', ['きょう', 'まいにち', 'しゅうまつ'], 1, 'まいにち (毎日) means "every day."'],
+      [19, 'Set 1 (1–35)', 'I do my homework.', '(しゅくだいを ________ ます。)', ['する', 'みる', 'もつ'], 0, 'する means "to do."'],
+      [20, 'Set 1 (1–35)', 'I read a book.', '(わたしは ________ をよみます。)', ['ほん', 'にっき', 'しんぶん'], 0, 'ほん (本) means "book."'],
+      [21, 'Set 1 (1–35)', 'I met a friend yesterday.', '(きのうともだちに ________ ました。)', ['あい', 'み', 'かい'], 0, 'あいました (会いました) means "met."'],
+      [22, 'Set 1 (1–35)', 'I watched a movie yesterday.', '(きのう ________ をみました。)', ['おんがく', 'えいが', 'りょうり'], 1, 'えいが (映画) means "movie."'],
+      [23, 'Set 1 (1–35)', 'I watch TV.', '(テレビを ________ ます。)', ['み', 'かい', 'はなし'], 0, 'みます (見ます) means "to watch."'],
+      [24, 'Set 1 (1–35)', 'I bought fruit at the store.', '(みせでくだものを ________ ました。)', ['み', 'かい', 'もっ'], 1, 'かいました (買いました) means "bought."'],
+      [25, 'Set 1 (1–35)', 'I listen to music.', '(わたしは ________ をききます。)', ['しんぶん', 'おんがく', 'えいが'], 1, 'おんがく (音楽) means "music."'],
+      [26, 'Set 1 (1–35)', 'Listen to the teacher\'s explanation.', '(せんせいの ________ をきいてください。)', ['せつめい', 'こたえ', 'ことば'], 0, 'せつめい (説明) means "explanation."'],
+      [27, 'Set 1 (1–35)', 'I study at school.', '(がっこう ________ べんきょうします。)', ['で', 'よく', 'まず'], 0, 'で marks the location where an action takes place.'],
+      [28, 'Set 1 (1–35)', 'Japanese has several words.', '(にほんごには ________ のことばがあります。)', ['ごうけい', 'いくつか', 'ご'], 1, 'いくつか means "several / some."'],
+      [29, 'Set 1 (1–35)', 'Choose a dish from the menu.', '(________ からりょうりをえらんでください。)', ['メニュー', 'かばん', 'たてもの'], 0, 'メニュー means "menu."'],
+      [30, 'Set 1 (1–35)', 'The dishes in this restaurant are delicious.', '(このみせの ________ はおいしいです。)', ['りょうり', 'みず', 'ことば'], 0, 'りょうり (料理) means "dishes / cooking."'],
+      [31, 'Set 1 (1–35)', 'That answer is correct.', '(その ________ はせいかくです。)', ['もんだい', 'こたえ', 'にっき'], 1, 'こたえ (答え) means "answer."'],
+      [32, 'Set 1 (1–35)', 'I don\'t know the meaning of this word.', '(この ________ のいみがわかりません。)', ['ことば', 'こたえ', 'せつめい'], 0, 'ことば (言葉) means "word / language."'],
+      [33, 'Set 1 (1–35)', 'Health is very important.', '(けんこうはとても ________ です。)', ['かわいい', 'じゅうよう', 'ふくざつ'], 1, 'じゅうよう (重要) means "important."'],
+      [34, 'Set 1 (1–35)', 'Health is the most important.', '(________ がいちばんたいせつです。)', ['かばん', 'けんこう', 'みず'], 1, 'けんこう (健康) means "health."'],
+      [35, 'Set 1 (1–35)', 'My bag is blue.', '(わたしの ________ はあおいです。)', ['かばん', 'いえ', 'ほん'], 0, 'かばん means "bag."'],
+
+      [36, 'Set 2 (36–70)', 'That building is new.', '(あの ________ はあたらしいです。)', ['たてもの', 'こうえん', 'かばん'], 0, 'たてもの (建物) means "building."'],
+      [37, 'Set 2 (36–70)', 'Please solve this problem.', '(このもんだいを ________ てください。)', ['とい', 'み', 'はなし'], 0, 'といてください (解いてください) means "please solve."'],
+      [38, 'Set 2 (36–70)', 'The student presents in front.', '(がくせいがまえで ________ ます。)', ['はっぴょうし', 'かい', 'もっ'], 0, 'はっぴょうします (発表します) means "to present / announce."'],
+      [39, 'Set 2 (36–70)', 'I write a diary every night.', '(わたしはまいばん ________ をかきます。)', ['ほん', 'にっき', 'ことば'], 1, 'にっき (日記) means "diary."'],
+      [40, 'Set 2 (36–70)', 'I brush my teeth every day.', '(まいにちはを ________ ます。)', ['みがき', 'とき', 'かい'], 0, 'みがきます (磨きます) means "to brush / polish."'],
+      [41, 'Set 2 (36–70)', 'Explain concretely using examples.', '(れいをつかって ________ にせつめいしてください。)', ['ぐたいてき', 'きけん', 'ふくざつ'], 0, 'ぐたいてき (具体的) means "concrete / specific."'],
+      [42, 'Set 2 (36–70)', 'My family has four people.', '(わたしの ________ はよにんです。)', ['きょうだい', 'かぞく', 'ごうけい'], 1, 'かぞく (家族) means "family."'],
+      [43, 'Set 2 (36–70)', 'The total is ten people.', '(ぜんぶでの ________ はじゅうにんです。)', ['ごうけい', 'まず', 'いくつか'], 0, 'ごうけい (合計) means "total."'],
+      [44, 'Set 2 (36–70)', 'Three students came.', '(がくせいさん ________ きました。)', ['にん', 'ご', 'の'], 0, 'にん (人) is the counter for people.'],
+      [45, 'Set 2 (36–70)', 'Three plus two is five.', '(さんたすには ________ です。)', ['にん', 'ご', 'の'], 1, 'ご (五) means "five."'],
+      [46, 'Set 2 (36–70)', 'It is my book.', '(わたし ________ ほんです。)', ['の', 'に', 'で'], 0, 'の is the possessive particle ("my").'],
+      [47, 'Set 2 (36–70)', 'This explanation is complicated.', '(このせつめいは ________ です。)', ['かわいい', 'ふくざつ', 'じゅうよう'], 1, 'ふくざつ (複雑) means "complicated / complex."'],
+      [48, 'Set 2 (36–70)', 'This road is dangerous.', '(このみちは ________ です。)', ['すばらしい', 'きけん', 'かわいい'], 1, 'きけん (危険) means "dangerous."'],
+      [49, 'Set 2 (36–70)', 'I didn\'t go because it rained.', '(あめがふった ________ いきませんでした。)', ['ので', 'の', 'に'], 0, 'ので means "because / since."'],
+      [50, 'Set 2 (36–70)', 'Let\'s study first.', '(________ べんきょうしましょう。)', ['よく', 'まず', 'きょう'], 1, 'まず means "first / to begin with."'],
+      [51, 'Set 2 (36–70)', 'I drank a little water.', '(みずを ________ のみました。)', ['ごうけい', 'すこし', 'ご'], 1, 'すこし (少し) means "a little."'],
+      [52, 'Set 2 (36–70)', 'I\'ll come back after a while.', '(________ またきます。)', ['しばらくして', 'まず', 'よく'], 0, 'しばらくして means "after a while."'],
+      [53, 'Set 2 (36–70)', 'I will call tomorrow.', '(あしたでんわ ________。)', ['するつもり', 'かわいい', 'ふくざつ'], 0, 'するつもり means "intend to do / will do."'],
+      [54, 'Set 2 (36–70)', 'My house is near the station.', '(わたしの ________ はえきのちかくです。)', ['いえ', 'こうえん', 'ぼくじょう'], 0, 'いえ (家) means "house / home."'],
+      [55, 'Set 2 (36–70)', 'That child is very smart.', '(あのこはとても ________ です。)', ['かしこい', 'かわいい', 'きけん'], 0, 'かしこい (賢い) means "smart / clever."'],
+      [56, 'Set 2 (36–70)', 'I often read books.', '(わたしはほんを ________ よみます。)', ['よく', 'まず', 'ご'], 0, 'よく means "often."'],
+      [57, 'Set 2 (36–70)', 'He is in progressive tense studying.', '(かれはいまべんきょうしているので ________ です。)', ['しんこうけい', 'じゅうよう', 'ごうけい'], 0, 'しんこうけい (進行形) means "progressive tense."'],
+      [58, 'Set 2 (36–70)', 'Today is Monday.', '(________ はげつようびです。)', ['きょう', 'あした', 'しゅうまつ'], 0, 'きょう (今日) means "today."'],
+      [59, 'Set 2 (36–70)', 'Yes, I understand.', '(はい、________。)', ['わかりました', 'ありがとう', 'おはよう'], 0, 'わかりました means "I understand / understood."'],
+      [60, 'Set 2 (36–70)', 'I like Japanese food.', '(にほんの ________ がすきです。)', ['たべもの', 'みず', 'おんがく'], 0, 'たべもの (食べ物) means "food."'],
+      [61, 'Set 2 (36–70)', 'I drank water because I was thirsty.', '(のどがかわいたので ________ をのみました。)', ['みず', 'りょうり', 'かばん'], 0, 'みず (水) means "water."'],
+      [62, 'Set 2 (36–70)', 'A friend comes to my house.', '(ともだちがうちに ________ ます。)', ['くる', 'みる', 'もつ'], 0, 'くる (来る) means "to come."'],
+      [63, 'Set 2 (36–70)', 'I received a gift on my birthday.', '(たんじょうびに ________ をもらいました。)', ['プレゼント', 'カップ', 'キムチ'], 0, 'プレゼント means "present / gift."'],
+      [64, 'Set 2 (36–70)', 'I drank one cup of coffee.', '(コーヒーをいっ ________ のみました。)', ['カップ', 'ご', 'にん'], 0, 'カップ means "cup."'],
+      [65, 'Set 2 (36–70)', 'I like kimchi.', '(わたしは ________ がすきです。)', ['みず', 'キムチ', 'りょうり'], 1, 'キムチ means "kimchi."'],
+      [66, 'Set 2 (36–70)', 'What are you doing now?', '(________ なにをしていますか。)', ['きょう', 'いま', 'まず'], 1, 'いま (今) means "now."'],
+      [67, 'Set 2 (36–70)', 'I exercise on weekends.', '(わたしは ________ にうんどうします。)', ['しゅうまつ', 'きょう', 'まいにち'], 0, 'しゅうまつ (週末) means "weekend."'],
+      [68, 'Set 2 (36–70)', 'I exercise for health.', '(けんこうのために ________ をします。)', ['うんどう', 'おんがく', 'りょうり'], 0, 'うんどう (運動) means "exercise."'],
+      [69, 'Set 2 (36–70)', 'They raise cows on the ranch.', '(________ でうしをかっています。)', ['こうえん', 'ぼくじょう', 'いえ'], 1, 'ぼくじょう (牧場) means "ranch / farm."'],
+      [70, 'Set 2 (36–70)', 'I watch movies with my friends.', '(わたしはともだちとえいがを ________ ます。)', ['み', 'かい', 'はなし'], 0, 'みます (見ます) means "to watch."']
+    ]),
+
+    // =========================================================================
+    // SET 50: VOCAB PRACTICE PART 10 (46 questions: 1–46)
+    // =========================================================================
+    buildSet({
+      id: 50,
+      hash: 'practice-50',
+      title: 'Vocab Practice Part 10',
+      shortTitle: 'Practice Part 10',
+      level: 'N5',
+      subtitle: 'Part 2 – Japanese Vocabulary Exercise · Questions 1–46'
+    }, [
+      [1, 'Part 2 (1–46)', 'I bought a new bag yesterday.', '(きのう あたらしい かばんを ________。)', ['かった', 'かう', 'たべた', 'くる'], 0, 'かった (買った) is the past tense of "to buy."'],
+      [2, 'Part 2 (1–46)', 'I want to buy an apple.', '(りんごを ________。)', ['たべる', 'かいたい', 'かいた', 'かいたいです'], 3, 'かいたいです (買いたいです) is the polite form of "want to buy."'],
+      [3, 'Part 2 (1–46)', 'Please eat the chicken.', '(________ を たべてください。)', ['にわとり', 'チキン', 'さかな', 'ぶた'], 1, 'チキン refers to chicken meat as food.'],
+      [4, 'Part 2 (1–46)', 'We ate fish for dinner.', '(ばんごはんに ________ を たべました。)', ['にわとり', 'さかな', 'ぶた', 'おんな'], 1, 'さかな (魚) means "fish."'],
+      [5, 'Part 2 (1–46)', 'The fish is swimming.', '(________ が およいでいます。)', ['さかな', 'チキン', 'ぶたにく', 'にわとり'], 0, 'さかな (魚) means "fish."'],
+      [6, 'Part 2 (1–46)', 'The hen is laying eggs.', '(________ が たまごを うんでいます。)', ['チキン', 'にわとり', 'ぶた', 'さかな'], 1, 'にわとり (鶏) means "chicken / hen" (the live bird).'],
+      [7, 'Part 2 (1–46)', 'She is a woman.', '(かのじょは ________ です。)', ['おとこ', 'おんな', 'つま', 'がか'], 1, 'おんな (女) means "woman / female."'],
+      [8, 'Part 2 (1–46)', 'He is a man.', '(かれは ________ です。)', ['おんな', 'おとこ', 'おっと', 'いしゃ'], 1, 'おとこ (男) means "man / male."'],
+      [9, 'Part 2 (1–46)', 'My ________ is cooking dinner.', '(わたしの ________ は ゆうはんを つくっています。)', ['おっと', 'つま', 'おんな', 'がか'], 1, 'つま (妻) means "wife."'],
+      [10, 'Part 2 (1–46)', 'My ________ is at work.', '(わたしの ________ は しごとです。)', ['つま', 'おっと', 'おとこ', 'いしゃ'], 1, 'おっと (夫) means "husband."'],
+      [11, 'Part 2 (1–46)', '________ here!', '(ここへ ________！)', ['くる', 'きて', 'きてください', 'たべる'], 1, 'きて (来て) is the te-form command "Come here!"'],
+      [12, 'Part 2 (1–46)', 'Please come inside.', '(なかへ ________。)', ['きて', 'きてください', 'くる', 'かう'], 1, 'きてください means "please come."'],
+      [13, 'Part 2 (1–46)', 'I will ________ tomorrow.', '(あした ________。)', ['きて', 'くる', 'きてください', 'たべる'], 1, 'くる (来る) means "will come."'],
+      [14, 'Part 2 (1–46)', 'My ________ hurts.', '(________ が いたいです。)', ['みみ', 'おなか', 'いす', 'とけい'], 1, 'おなか (お腹) means "stomach."'],
+      [15, 'Part 2 (1–46)', '"________, I understand."', '("________、わかりました。")', ['なぜ', 'はい', 'ひとつ', 'せかい'], 1, 'はい means "yes."'],
+      [16, 'Part 2 (1–46)', '________ are you late?', '(________ おそいですか。)', ['はい', 'なぜ', 'ちず', 'ひとつ'], 1, 'なぜ means "why."'],
+      [17, 'Part 2 (1–46)', 'Cut the paper with ________.', '(________ で かみを きってください。)', ['とけい', 'いす', 'はさみ', 'みみ'], 2, 'はさみ means "scissors."'],
+      [18, 'Part 2 (1–46)', 'The ________ is very kind.', '(________ は とても しんせつです。)', ['がか', 'いしゃ', 'おとこ', 'おんな'], 1, 'いしゃ (医者) means "doctor."'],
+      [19, 'Part 2 (1–46)', 'Sit on the ________.', '(________ に すわってください。)', ['いす', 'ちず', 'とけい', 'みみ'], 0, 'いす (椅子) means "chair."'],
+      [20, 'Part 2 (1–46)', 'That is an interesting ________.', '(おもしろい ________ です。)', ['はなし', 'せかい', 'ちず', 'ひとつ'], 0, 'はなし (話) means "story / talk."'],
+      [21, 'Part 2 (1–46)', 'Please ________ about your trip.', '(りょこうのことを ________。)', ['はなす', 'かう', 'たべる', 'くる'], 0, 'はなす (話す) means "to talk / speak."'],
+      [22, 'Part 2 (1–46)', 'The ________ is painting a picture.', '(________ が えを かいています。)', ['がか', 'いしゃ', 'おっと', 'おんな'], 0, 'がか (画家) means "painter / artist."'],
+      [23, 'Part 2 (1–46)', 'I ate an ________.', '(________ を たべました。)', ['りんご', 'ぶた', 'チキン', 'ちず'], 0, 'りんご means "apple."'],
+      [24, 'Part 2 (1–46)', 'My ________ can hear well.', '(________ が よく きこえます。)', ['みみ', 'おなか', 'いす', 'ひとつ'], 0, 'みみ (耳) means "ear(s)."' ],
+      [25, 'Part 2 (1–46)', 'What time is your ________?', '(________ は なんじですか。)', ['ちず', 'とけい', 'みみ', 'せかい'], 1, 'とけい (時計) means "clock / watch."'],
+      [26, 'Part 2 (1–46)', 'The ________ is very beautiful.', '(________ は とても うつくしいです。)', ['とけい', 'せかい', 'ちず', 'ひとつ'], 1, 'せかい (世界) means "world."'],
+      [27, 'Part 2 (1–46)', 'The ________ is sleeping.', '(________ が ねています。)', ['ぶた', 'ぶたにく', 'チキン', 'にわとり'], 0, 'ぶた (豚) means "pig."'],
+      [28, 'Part 2 (1–46)', 'I like eating ________.', '(________ が すきです。)', ['ぶた', 'ぶたにく', 'にわとり', 'さかな'], 1, 'ぶたにく (豚肉) means "pork."'],
+      [29, 'Part 2 (1–46)', 'This ________ is warm.', '(この ________ は あたたかいです。)', ['セーター', 'とけい', 'ちず', 'いす'], 0, 'セーター means "sweater."'],
+      [30, 'Part 2 (1–46)', 'Choose ________.', '(________ を えらんでください。)', ['にばん', 'いちばん', 'さんばん', 'よんばん'], 1, 'いちばん (一番) means "number one."'],
+      [31, 'Part 2 (1–46)', 'Choose number two.', '(________ を えらんでください。)', ['ごばん', 'にばん', 'ろくばん', 'きゅうばん'], 1, 'にばん (二番) means "number two."'],
+      [32, 'Part 2 (1–46)', 'The correct answer is ________.', '(せいかいは ________ です。)', ['よんばん', 'ごばん', 'さんばん', 'ろくばん'], 2, 'さんばん (三番) means "number three."'],
+      [33, 'Part 2 (1–46)', 'Circle ________.', '(________ に まるを つけてください。)', ['ごばん', 'よんばん', 'じゅうばん', 'ななばん'], 1, 'よんばん (四番) means "number four."'],
+      [34, 'Part 2 (1–46)', 'The answer is ________.', '(こたえは ________ です。)', ['はちばん', 'ろくばん', 'ごばん', 'にばん'], 2, 'ごばん (五番) means "number five."'],
+      [35, 'Part 2 (1–46)', 'Please write ________.', '(________ を かいてください。)', ['ろくばん', 'きゅうばん', 'はちばん', 'ごばん'], 0, 'ろくばん (六番) means "number six."'],
+      [36, 'Part 2 (1–46)', 'Choose ________.', '(________ を えらんでください。)', ['きゅうばん', 'はちばん', 'ななばん', 'じゅうばん'], 2, 'ななばん (七番) means "number seven."'],
+      [37, 'Part 2 (1–46)', 'The answer is ________.', '(せいかいは ________ です。)', ['はちばん', 'きゅうばん', 'じゅうばん', 'ろくばん'], 0, 'はちばん (八番) means "number eight."'],
+      [38, 'Part 2 (1–46)', 'Mark ________.', '(________ に しるしを つけてください。)', ['はちばん', 'きゅうばん', 'いちばん', 'ごばん'], 1, 'きゅうばん (九番) means "number nine."'],
+      [39, 'Part 2 (1–46)', 'Please choose ________.', '(________ を えらんでください。)', ['じゅうばん', 'ななばん', 'ろくばん', 'にばん'], 0, 'じゅうばん (十番) means "number ten."'],
+      [40, 'Part 2 (1–46)', 'Look at the ________.', '(________ を みてください。)', ['ひとつ', 'ちず', 'せかい', 'とけい'], 1, 'ちず (地図) means "map."'],
+      [41, 'Part 2 (1–46)', 'There is ________ apple.', '(りんごが ________ あります。)', ['ひとつ', 'はい', 'なぜ', 'みみ'], 0, 'ひとつ means "one" (apple).'],
+      [42, 'Part 2 (1–46)', 'I ________ lunch already.', '(ひるごはんを ________。)', ['たべる', 'たべた', 'かった', 'かう'], 1, 'たべた (食べた) is the past tense of "to eat."'],
+      [43, 'Part 2 (1–46)', 'The sentence needs an object marker.', '(りんご ________ たべます。)', ['は', 'を', 'なぜ', 'はい'], 1, 'を is the direct object particle.'],
+      [44, 'Part 2 (1–46)', 'The sentence needs a topic marker.', '(わたし ________ がくせいです。)', ['を', 'は', 'なぜ', 'はい'], 1, 'は is the topic marker particle.'],
+      [45, 'Part 2 (1–46)', '"________, thank you."', '("________、ありがとうございます。")', ['なぜ', 'はい', 'ひとつ', 'おなか'], 1, 'はい means "yes."'],
+      [46, 'Part 2 (1–46)', 'I want ________ ice cream.', '(アイスを ________。)', ['たべる', 'たべたい', 'たべた', 'かう'], 1, 'たべたい (食べたい) means "want to eat."']
+    ])
+  ];
+
+  // =========================================================================
+  // STATE MANAGEMENT & PERSISTENCE
+  // =========================================================================
+  function shuffleIndices(len) {
+    const arr = Array.from({ length: len }, (_, i) => i);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function loadState() {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    } catch (_) {
+      saved = null;
+    }
+
+    const state = {
+      answers: (saved && saved.answers) || {},       // uid -> chosen original index
+      shuffles: (saved && saved.shuffles) || {},     // uid -> array of original indices
+      studyMode: Boolean(saved && saved.studyMode),
+      filter: 'all',
+      search: ''
+    };
+
+    // Ensure every question has a valid shuffle order
+    let mutated = false;
+    for (const set of SETS) {
+      for (const q of set.questions) {
+        const cur = state.shuffles[q.uid];
+        if (!Array.isArray(cur) || cur.length !== q.choices.length) {
+          state.shuffles[q.uid] = shuffleIndices(q.choices.length);
+          mutated = true;
+        }
+      }
+    }
+    if (mutated) saveState(state);
+    return state;
+  }
+
+  function saveState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        answers: state.answers,
+        shuffles: state.shuffles,
+        studyMode: state.studyMode
+      }));
+    } catch (_) {
+      // Ignore storage quota errors
+    }
+  }
+
+  const appState = loadState();
+  let currentSetId = 41;
+
+  function resolveSetFromHash() {
+    const h = (window.location.hash || '').replace(/^#/, '').trim();
+    const match = SETS.find(s => s.hash === h);
+    if (match) {
+      currentSetId = match.id;
+    } else {
+      currentSetId = 41;
+      history.replaceState(null, '', '#practice-41');
+    }
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderBlankedText(text, slotText, slotClass) {
+    const escaped = escapeHtml(text);
+    const slotHtml = `<span class="blank-slot ${slotClass}">${escapeHtml(slotText)}</span>`;
+    return escaped.replace(/_{2,}/g, slotHtml);
+  }
+
+  function getSetStats(set) {
+    let answered = 0;
+    let correct = 0;
+    for (const q of set.questions) {
+      if (Object.prototype.hasOwnProperty.call(appState.answers, q.uid)) {
+        answered++;
+        if (appState.answers[q.uid] === q.ansIdx) {
+          correct++;
+        }
+      }
+    }
+    return {
+      total: set.questions.length,
+      answered,
+      correct,
+      wrong: answered - correct
+    };
+  }
+
+  function getGlobalStats() {
+    let total = 0;
+    let answered = 0;
+    for (const s of SETS) {
+      const st = getSetStats(s);
+      total += st.total;
+      answered += st.answered;
+    }
+    return { total, answered };
+  }
+
+  // =========================================================================
+  // RENDERING
+  // =========================================================================
+  function renderTabs() {
+    const container = document.getElementById('setTabs');
+    container.innerHTML = SETS.map(s => {
+      const st = getSetStats(s);
+      const pct = st.total ? Math.round((st.answered / st.total) * 100) : 0;
+      const active = s.id === currentSetId ? 'active' : '';
+      return `
+        <button class="set-tab ${active}" data-set-id="${s.id}" type="button" role="tab" aria-selected="${s.id === currentSetId}">
+          <div class="set-tab-top">
+            <span>Set ${s.id}</span>
+            <span class="set-tab-level">${escapeHtml(s.level)}</span>
+          </div>
+          <div class="set-tab-sub">${escapeHtml(s.shortTitle)} · ${st.answered}/${st.total}</div>
+          <div class="set-tab-prog"><i style="width:${pct}%"></i></div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function renderHeroAndStats(set) {
+    const st = getSetStats(set);
+    const g = getGlobalStats();
+
+    document.getElementById('heroKicker').textContent = `SET ${set.id} · ${set.level}`;
+    document.getElementById('heroTitle').textContent = set.title;
+    document.getElementById('heroDesc').textContent = set.subtitle;
+    document.getElementById('globalProgressText').textContent = `${g.answered} / ${g.total} answered`;
+
+    document.getElementById('statTotal').textContent = st.total;
+    document.getElementById('statAnswered').textContent = st.answered;
+    document.getElementById('statCorrect').textContent = st.correct;
+    document.getElementById('statAccuracy').textContent = st.answered > 0
+      ? `${Math.round((st.correct / st.answered) * 100)}%`
+      : '—';
+
+    const pct = st.total ? Math.round((st.answered / st.total) * 100) : 0;
+    document.getElementById('progressFill').style.width = `${pct}%`;
+
+    const studyBtn = document.getElementById('studyModeBtn');
+    const studyLbl = document.getElementById('studyModeLabel');
+    studyBtn.classList.toggle('active', appState.studyMode);
+    studyLbl.textContent = appState.studyMode ? 'Study Mode: On' : 'Study Mode: Off';
+
+    const idx = SETS.findIndex(s => s.id === set.id);
+    document.getElementById('prevSetBtn').disabled = idx <= 0;
+    document.getElementById('nextSetBtn').disabled = idx >= SETS.length - 1;
+    document.getElementById('bottomSetIndicator').textContent = `Set ${set.id} of 50`;
+  }
+
+  function renderQuestions(set) {
+    const container = document.getElementById('questionsContainer');
+    const query = appState.search.trim().toLowerCase();
+    const filter = appState.filter;
+
+    const filtered = set.questions.filter(q => {
+      const hasAns = Object.prototype.hasOwnProperty.call(appState.answers, q.uid);
+      const isOk = hasAns && appState.answers[q.uid] === q.ansIdx;
+      const isBad = hasAns && appState.answers[q.uid] !== q.ansIdx;
+
+      if (filter === 'unanswered' && hasAns) return false;
+      if (filter === 'correct' && !isOk) return false;
+      if (filter === 'wrong' && !isBad) return false;
+
+      if (query) {
+        const hay = `${q.num} ${q.en} ${q.jp} ${q.choices.join(' ')} ${q.note}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:15px; font-weight:700; color:var(--ink); margin-bottom:4px;">No matching questions</div>
+          <div style="font-size:13px;">Try clearing the search box or switching the filter pill above.</div>
+        </div>
+      `;
+      return;
+    }
+
+    const letters = ['A', 'B', 'C', 'D'];
+    let lastSection = null;
+    const htmlParts = [];
+
+    for (const q of filtered) {
+      if (q.section !== lastSection) {
+        lastSection = q.section;
+        htmlParts.push(`
+          <div class="section-banner">
+            <h3>${escapeHtml(q.section)}</h3>
+            <span>${escapeHtml(set.title)}</span>
+          </div>
+        `);
+      }
+
+      const hasAns = Object.prototype.hasOwnProperty.call(appState.answers, q.uid);
+      const chosenOrigIdx = hasAns ? appState.answers[q.uid] : null;
+      const isOk = hasAns && chosenOrigIdx === q.ansIdx;
+      const isBad = hasAns && chosenOrigIdx !== q.ansIdx;
+      const correctWord = q.choices[q.ansIdx];
+
+      let cardClass = 'q-card';
+      let statusBadge = '';
+      let jpSlotWord = '＿＿＿＿';
+      let jpSlotClass = '';
+      let enSlotWord = '________';
+      let enSlotClass = '';
+
+      if (hasAns) {
+        if (isOk) {
+          cardClass += ' answered-ok';
+          statusBadge = `<span class="q-status ok">✓ Correct</span>`;
+          jpSlotWord = correctWord;
+          jpSlotClass = 'filled-ok';
+          enSlotWord = correctWord;
+          enSlotClass = 'filled-ok';
+        } else {
+          cardClass += ' answered-bad';
+          statusBadge = `<span class="q-status bad">✕ Incorrect</span>`;
+          jpSlotWord = correctWord;
+          jpSlotClass = 'filled-bad';
+          enSlotWord = correctWord;
+          enSlotClass = 'filled-bad';
+        }
+      } else if (appState.studyMode) {
+        statusBadge = `<span class="q-status study">Study Key</span>`;
+        jpSlotWord = correctWord;
+        jpSlotClass = 'filled-study';
+        enSlotWord = correctWord;
+        enSlotClass = 'filled-study';
+      }
+
+      const order = appState.shuffles[q.uid];
+      const colsClass = q.choices.length === 3 ? 'cols-3' : '';
+
+      const optsHtml = order.map((origIdx, dispIdx) => {
+        const choiceText = q.choices[origIdx];
+        let btnClass = 'opt-btn';
+
+        if (hasAns) {
+          if (origIdx === q.ansIdx) {
+            btnClass += ' correct';
+          } else if (origIdx === chosenOrigIdx) {
+            btnClass += ' wrong';
+          }
+        } else if (appState.studyMode && origIdx === q.ansIdx) {
+          btnClass += ' study-reveal';
+        }
+
+        return `
+          <button
+            class="${btnClass}"
+            type="button"
+            data-uid="${q.uid}"
+            data-orig-idx="${origIdx}"
+            ${hasAns ? 'disabled' : ''}
+          >
+            <span class="opt-key">${letters[dispIdx]}</span>
+            <span class="opt-text">${escapeHtml(choiceText)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const noteVisible = hasAns || appState.studyMode;
+      const noteClass = `q-note ${noteVisible ? 'visible' : ''} ${isBad ? 'bad-note' : (!hasAns && appState.studyMode ? 'study-note' : '')}`;
+
+      htmlParts.push(`
+        <article class="${cardClass}" id="q-${q.uid}">
+          <div class="q-head">
+            <div class="q-num">
+              <span class="q-badge">#${q.num}</span>
+            </div>
+            ${statusBadge}
+          </div>
+          <div class="q-prompt">${renderBlankedText(q.en, enSlotWord, enSlotClass)}</div>
+          <div class="q-jp jp">${renderBlankedText(q.jp, jpSlotWord, jpSlotClass)}</div>
+          <div class="options-grid ${colsClass}">
+            ${optsHtml}
+          </div>
+          <div class="${noteClass}">
+            <strong>Answer: ${escapeHtml(correctWord)}</strong> — ${escapeHtml(q.note)}
+          </div>
+        </article>
+      `);
+    }
+
+    container.innerHTML = htmlParts.join('');
+  }
+
+  function renderAll() {
+    const currentSet = SETS.find(s => s.id === currentSetId) || SETS[0];
+    renderTabs();
+    renderHeroAndStats(currentSet);
+    renderQuestions(currentSet);
+  }
+
+  // =========================================================================
+  // EVENT HANDLERS
+  // =========================================================================
+  document.getElementById('setTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.set-tab');
+    if (!btn) return;
+    const id = Number(btn.dataset.setId);
+    const targetSet = SETS.find(s => s.id === id);
+    if (!targetSet) return;
+    currentSetId = id;
+    window.location.hash = targetSet.hash;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('questionsContainer').addEventListener('click', (e) => {
+    const btn = e.target.closest('.opt-btn');
+    if (!btn || btn.disabled) return;
+    const uid = btn.dataset.uid;
+    const origIdx = Number(btn.dataset.origIdx);
+    if (Object.prototype.hasOwnProperty.call(appState.answers, uid)) return;
+
+    appState.answers[uid] = origIdx;
+    saveState(appState);
+    renderAll();
+  });
+
+  document.getElementById('studyModeBtn').addEventListener('click', () => {
+    appState.studyMode = !appState.studyMode;
+    saveState(appState);
+    renderAll();
+    showToast(appState.studyMode ? 'Study Mode enabled' : 'Study Mode disabled');
+  });
+
+  document.getElementById('resetSetBtn').addEventListener('click', () => {
+    const currentSet = SETS.find(s => s.id === currentSetId) || SETS[0];
+    for (const q of currentSet.questions) {
+      delete appState.answers[q.uid];
+      appState.shuffles[q.uid] = shuffleIndices(q.choices.length);
+    }
+    saveState(appState);
+    renderAll();
+    showToast(`Set ${currentSet.id} reset & choices reshuffled`);
+  });
+
+  document.getElementById('filterPills').addEventListener('click', (e) => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    appState.filter = pill.dataset.filter;
+    document.querySelectorAll('#filterPills .pill').forEach(p => {
+      p.classList.toggle('active', p === pill);
+    });
+    const currentSet = SETS.find(s => s.id === currentSetId) || SETS[0];
+    renderQuestions(currentSet);
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    appState.search = e.target.value;
+    const currentSet = SETS.find(s => s.id === currentSetId) || SETS[0];
+    renderQuestions(currentSet);
+  });
+
+  document.getElementById('prevSetBtn').addEventListener('click', () => {
+    const idx = SETS.findIndex(s => s.id === currentSetId);
+    if (idx > 0) {
+      currentSetId = SETS[idx - 1].id;
+      window.location.hash = SETS[idx - 1].hash;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  document.getElementById('nextSetBtn').addEventListener('click', () => {
+    const idx = SETS.findIndex(s => s.id === currentSetId);
+    if (idx < SETS.length - 1) {
+      currentSetId = SETS[idx + 1].id;
+      window.location.hash = SETS[idx + 1].hash;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    resolveSetFromHash();
+    renderAll();
+  });
+
+  // Boot
+  resolveSetFromHash();
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLPT N3 Vocabulary Practice · Sets 11–20</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            jp: ['Noto Sans JP', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF7F2',
+            surface: '#FFFFFF',
+            ink: '#1C1917',
+            stoneMuted: '#57534E',
+            crimson: '#B91C1C',
+            crimsonDark: '#991B1B',
+            indigoSubtle: '#1E3A8A',
+            matcha: '#15803D',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1C1917;
+    }
+    .jp-font {
+      font-family: 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1ECE3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D3D1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8A29E;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-crimson selection:text-white">
+
+  <!-- ==================== FRONT PAGE VIEW ==================== -->
+  <div id="frontPage" class="flex-1 flex flex-col">
+    <!-- Header -->
+    <header class="bg-stone-900 text-stone-50 border-b border-stone-800 shadow-xs">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-crimson text-white font-jp font-bold text-base flex items-center justify-center shadow-inner shrink-0">
+            N3
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+              JLPT N3 Vocabulary Practice · Sets 11–20
+            </h1>
+            <p class="text-xs text-stone-300">
+              600 vocabulary questions across Practices 11–20 (Q601–1180)
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="resetAllBtn"
+          type="button"
+          class="text-xs sm:text-sm font-medium bg-stone-800 hover:bg-crimson text-stone-200 hover:text-white border border-stone-700 hover:border-crimson px-3.5 py-2 rounded-xl transition cursor-pointer shrink-0"
+        >
+          Reset All Progress
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <!-- Overall Progress Card -->
+      <section class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 mb-6 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-ink">
+              Overall Progress (Sets 11–20)
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-stoneMuted">
+            <span id="overallAnsweredText" class="font-bold text-indigoSubtle">0 / 600 Answered (0%)</span>
+            <span class="mx-1.5 text-stone-300">•</span>
+            <span>Best Correct: <strong id="overallBestText" class="text-matcha">0</strong></span>
+          </div>
+        </div>
+        <div class="w-full bg-stone-100 rounded-full h-2.5 overflow-hidden">
+          <div id="overallProgressBar" class="bg-indigoSubtle h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Set Selector Hero Card -->
+      <section class="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-8 mb-8 shadow-2xs relative overflow-hidden">
+        <div class="pointer-events-none select-none absolute -right-4 -bottom-5 text-8xl font-jp font-bold text-stone-100">
+          語彙11–20
+        </div>
+
+        <div class="relative z-10 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 mb-3.5">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-crimson/10 text-crimson">
+              PRACTICES 11–20
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigoSubtle/10 text-indigoSubtle">
+              600 QUESTIONS TOTAL
+            </span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-2">
+            Choose a Practice Set
+          </h2>
+          <p class="text-sm sm:text-base text-stoneMuted mb-5 leading-relaxed">
+            Select any set from the dropdown below to immediately open its exercises and update the URL hash (<code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">#practice-11</code> .. <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">#practice-20</code>). Choices are shuffled automatically every time.
+          </p>
+
+          <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+            <div class="flex-1">
+              <label for="setDropdown" class="block text-xs font-bold uppercase tracking-wider text-stoneMuted mb-1.5">
+                Select Practice Set (11–20)
+              </label>
+              <div class="relative">
+                <select
+                  id="setDropdown"
+                  aria-label="Select Practice Set (11–20)"
+                  class="w-full appearance-none bg-ivory border-2 border-stone-300 hover:border-crimson focus:border-crimson focus:outline-none rounded-xl px-4 py-3.5 pr-10 text-sm sm:text-base font-medium text-ink jp-font transition cursor-pointer"
+                >
+                  <option value="" disabled selected>Select Practice Set (11–20)</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-crimson">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="launchSetBtn"
+              type="button"
+              class="bg-crimson hover:bg-crimsonDark active:scale-[0.99] text-white font-semibold px-6 py-3.5 rounded-xl shadow-2xs transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <span>Open Set</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2x5 Overview Grid -->
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h3 class="text-lg font-bold text-ink">Practice Sets Overview (2×5)</h3>
+        <span class="text-xs text-stoneMuted">Saved in browser (localStorage)</span>
+      </div>
+
+      <section id="setCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically -->
+      </section>
+    </main>
+
+    <footer class="border-t border-stone-200 bg-white py-4 text-center text-xs text-stoneMuted">
+      JLPT N3 Vocabulary Practice · Sets 11–20 • Offline Single-File Study App
+    </footer>
+  </div>
+
+  <!-- ==================== EXERCISE VIEW ==================== -->
+  <div id="exercisePage" class="hidden flex-1 flex flex-col">
+    <!-- Top Sticky Bar -->
+    <header class="sticky top-0 z-30 bg-stone-900 text-stone-50 border-b border-stone-800 shadow-md">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <!-- Front Page Button -->
+          <button
+            id="frontPageBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 bg-stone-800 hover:bg-stone-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-stone-700 transition cursor-pointer"
+          >
+            <span>← Front Page</span>
+          </button>
+
+          <!-- Quick Set Switcher (11-20) -->
+          <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-center min-w-[190px]">
+            <label for="quickSetSwitcher" class="sr-only">Quick Switch Set (11–20)</label>
+            <select
+              id="quickSetSwitcher"
+              class="w-full sm:w-auto bg-stone-800 text-white border border-stone-600 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium jp-font focus:outline-none focus:ring-2 focus:ring-crimson cursor-pointer"
+            >
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Live Score -->
+          <div class="flex items-center gap-2 bg-stone-800/95 px-3.5 py-1.5 rounded-xl border border-stone-700 text-xs sm:text-sm">
+            <span class="text-stone-300">Score:</span>
+            <strong id="liveCorrectCount" class="text-emerald-400 font-bold">0</strong>
+            <span class="text-stone-400">/</span>
+            <span id="liveTotalCount" class="text-white font-semibold">60</span>
+            <span class="text-stone-500 mx-0.5">•</span>
+            <span class="text-stone-300">Answered:</span>
+            <strong id="liveAnsweredCount" class="text-white font-bold">0</strong>
+          </div>
+        </div>
+
+        <!-- Controls Bar: Study Mode + Reset & Reshuffle -->
+        <div class="mt-2.5 pt-2.5 border-t border-stone-800/90 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-stone-300 jp-font truncate" id="headerSetSubtitle">
+            Practice 11 (Q601–660)
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="studyModeBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-stone-600 bg-stone-800 hover:bg-stone-700 text-stone-100 transition cursor-pointer"
+            >
+              <span id="studyModeBtnText">Study Mode: Off</span>
+            </button>
+
+            <button
+              id="resetReshuffleBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-crimson hover:bg-crimsonDark text-white transition cursor-pointer"
+            >
+              <span>Reset &amp; Reshuffle</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Set Progress Bar -->
+        <div class="mt-2.5 w-full bg-stone-800 rounded-full h-2 overflow-hidden">
+          <div id="setProgressBar" class="bg-crimson h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Questions Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+        <div>
+          <h2 id="exerciseHeading" class="text-lg sm:text-xl font-bold text-ink jp-font">
+            Practice 11 (Q601–660)
+          </h2>
+          <p class="text-xs sm:text-sm text-stoneMuted mt-0.5">
+            Choose the correct Japanese word (a–d) to fill in the blank.
+          </p>
+        </div>
+        <div id="setBestScoreBadge" class="text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-ivory border border-stone-200 text-indigoSubtle self-start sm:self-auto">
+          Best Score: 0 / 60
+        </div>
+      </div>
+
+      <div id="questionsList" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="mt-10 pt-6 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+        <button
+          id="bottomFrontBtn"
+          type="button"
+          class="px-4 py-3 rounded-xl bg-white border border-stone-300 hover:bg-stone-50 text-ink font-semibold text-sm transition cursor-pointer"
+        >
+          ← Front Page
+        </button>
+
+        <button
+          id="nextSetBtn"
+          type="button"
+          class="px-6 py-3 rounded-xl bg-crimson hover:bg-crimsonDark text-white font-semibold text-sm shadow-2xs transition cursor-pointer"
+        >
+          Next Set →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div id="confirmDialog" class="hidden fixed inset-0 z-50 bg-stone-950/55 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-stone-200 shadow-xl">
+      <h3 id="dialogTitle" class="text-lg font-bold text-ink mb-2">Confirm Action</h3>
+      <p id="dialogMessage" class="text-sm text-stoneMuted mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="dialogCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-50 text-sm font-semibold cursor-pointer">
+          Cancel
+        </button>
+        <button id="dialogConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-crimson hover:bg-crimsonDark text-white text-sm font-semibold cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-stone-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-stone-700">
+    Updated
+  </div>
+
+  <script>
+    /**
+     * Complete dataset for N3 VOCAB PRACTICE 11 through N3 VOCAB PRACTICE 20 (600 questions total).
+     * Each item is [qNum, englishPrompt, japaneseSentence, correctOptA, optB, optC, optD].
+     * In all 10 source files, option 'a' is the correct answer per the section answer keys.
+     */
+    const VOCAB_SETS_11_20 = [
+      {
+        id: 11,
+        title: "Practice 11 (Q601–660)",
+        rangeText: "これ 〜 さわぎ",
+        qSpan: "Q601–660",
+        items: [
+          [601, "________ are my friends. (________ はわたしのともだちです)", "________ はわたしのともだちです", "これら", "こや", "ごめんなさい", "こむぎ"],
+          [602, "I will come around 3 o'clock. (さんじ ________ いきます)", "さんじ ________ いきます", "ころ", "これら", "こや", "ごめんなさい"],
+          [603, "Don't ________ people. (ひとを ________ さないでください)", "ひとを ________ さないでください", "ころす", "ころ", "これら", "こや"],
+          [604, "I ________ on the ice. (こおりのうえで ________ びました)", "こおりのうえで ________ びました", "ころぶ", "ころす", "ころ", "これら"],
+          [605, "This time (), I will succeed. ( はせいこうします)", "________ はせいこうします", "こんかい", "ころぶ", "ころす", "ころ"],
+          [606, "From now on (), I will study harder. ( はもっとべんきょうします)", "________ はもっとべんきょうします", "こんご", "こんかい", "ころぶ", "ころす"],
+          [607, "The station is very ________. (えきはとても ________ しています)", "えきはとても ________ しています", "こんざつ", "こんご", "こんかい", "ころぶ"],
+          [608, "I didn't know it was ________ expensive. (________ たかいとはしりませんでした)", "________ たかいとはしりませんでした", "こんなに", "こんざつ", "こんご", "こんかい"],
+          [609, "**609._ This is a ________ situation. (これは ________ なじょうきょうです)", "これは ________ なじょうきょうです", "こんなん", "こんなに", "こんざつ", "こんご"],
+          [610, "**610._ ________ is a beautiful day. (________ はうつくしいひです)", "________ はうつくしいひです", "こんにち", "こんなん", "こんなに", "こんざつ"],
+          [611, "**611._ , how are you? (、おげんきですか？)", "________、おげんきですか？", "こんにちは", "こんにち", "こんなん", "こんなに"],
+          [612, "**612._ I bought a new ________. (あたらしい ________ をかいました)", "あたらしい ________ をかいました", "コンピューター", "こんにちは", "こんにち", "こんなん"],
+          [613, "**613._ They announced their ________. (かれらは ________ をはっぴょうしました)", "かれらは ________ をはっぴょうしました", "こんやく", "コンピューター", "こんにちは", "こんにち"],
+          [614, "**614._ The city is in ________. (まちは ________ しています)", "まちは ________ しています", "こんらん", "こんやく", "コンピューター", "こんにちは"],
+          [615, "**615._ There is a big ________. (おおきな ________ があります)", "おおきな ________ があります", "さ", "こんらん", "こんやく", "コンピューター"],
+          [616, "**616._ I need good ________. (いい ________ がひつようです)", "いい ________ がひつようです", "サービス", "さ", "こんらん", "こんやく"],
+          [617, "**617._ On this ________, I will help you. (この ________ はあなたをたすけます)", "この ________ はあなたをたすけます", "さい", "サービス", "さ", "こんらん"],
+          [618, "**618._ This is the ________ quality. (これが ________ のしつです)", "これが ________ のしつです", "さいこう", "さい", "サービス", "さ"],
+          [619, "**619._ He has a lot of ________. (かれはおおくの ________ をもっています)", "かれはおおくの ________ をもっています", "ざいさん", "さいこう", "さい", "サービス"],
+          [620, "**620._ This is the ________ episode. (これが ________ のエピソードです)", "これが ________ のエピソードです", "さいしゅう", "ざいさん", "さいこう", "さい"],
+          [621, "**621._ I am ________ of the meeting. (わたしはかいぎの ________ にいます)", "わたしはかいぎの ________ にいます", "さいちゅう", "さいしゅう", "ざいさん", "さいこう"],
+          [622, "**622._ This is the ________ level. (これが ________ のレベルです)", "これが ________ のレベルです", "さいてい", "さいちゅう", "さいしゅう", "ざいさん"],
+          [623, "**623._ She has great ________. (かのじょはすぐれた ________ をもっています)", "かのじょはすぐれた ________ をもっています", "さいのう", "さいてい", "さいちゅう", "さいしゅう"],
+          [624, "**624._ The ________ is tomorrow. (________ はあしたです)", "________ はあしたです", "さいばん", "さいのう", "さいてい", "さいちゅう"],
+          [625, "**625._ I bought the . ( をかいました)", "________ をかいました", "ざいりょう", "さいばん", "さいのう", "さいてい"],
+          [626, "**626._ I wish for your ________. (あなたの ________ をねがいます)", "あなたの ________ をねがいます", "さいわい", "ざいりょう", "さいばん", "さいのう"],
+          [627, "**627._ Please give me your . ( をください)", "________ をください", "サイン", "さいわい", "ざいりょう", "さいばん"],
+          [628, "**628._ I live near the ________. (わたしは ________ のちかくにすんでいます)", "わたしは ________ のちかくにすんでいます", "さかい", "サイン", "さいわい", "ざいりょう"],
+          [629, "**629._ I will not ________ you. (あなたに ________ いません)", "あなたに ________ いません", "さからう", "さかい", "サイン", "さいわい"],
+          [630, "**630._ I had a second ________. (にばんめの ________ をしました)", "にばんめの ________ をしました", "さかり", "さからう", "さかい", "サイン"],
+          [631, "**631._ I need to do some . ( をしなければなりません)", "________ をしなければなりません", "さぎょう", "さかり", "さからう", "さかい"],
+          [632, "**632._ ________ year, I went to Japan. (________ ねん、にほんにいきました)", "________ ねん、にほんにいきました", "さく", "さぎょう", "さかり", "さからう"],
+          [633, "**633._ This is a great ________. (これはすばらしい ________ です)", "これはすばらしい ________ です", "さくひん", "さく", "さぎょう", "さかり"],
+          [634, "**634._ The ________ are growing well. (________ がよくそだっています)", "________ がよくそだっています", "さくもつ", "さくひん", "さく", "さぎょう"],
+          [635, "**635._ ________ blossoms are beautiful. (________ のはなはうつくしいです)", "________ のはなはうつくしいです", "さくら", "さくもつ", "さくひん", "さく"],
+          [636, "**636._ I don't drink ________. (わたしは ________ をのみません)", "わたしは ________ をのみません", "さけ", "さくら", "さくもつ", "さくひん"],
+          [637, "**637._ I want to ________ for help. (たすけを ________ びたいです)", "たすけを ________ びたいです", "さけぶ", "さけ", "さくら", "さくもつ"],
+          [638, "**638._ I want to ________ danger. (きけんを ________ けたいです)", "きけんを ________ けたいです", "さける", "さけぶ", "さけ", "さくら"],
+          [639, "**639._ I need to ________ my family. (かぞくを ________ えなければなりません)", "かぞくを ________ えなければなりません", "ささえる", "さける", "さけぶ", "さけ"],
+          [640, "**640._ Please ________ the menu. (メニューを ________ してください)", "メニューを ________ してください", "さす", "ささえる", "さける", "さけぶ"],
+          [641, "**641._ Please take your . ( についてください)", "________ についてください", "ざせき", "さす", "ささえる", "さける"],
+          [642, "**642._ I will ________ you to my party. (パーティーにあなたを ________ います)", "パーティーにあなたを ________ います", "さそう", "ざせき", "さす", "ささえる"],
+          [643, "**643._ I bought a . ( をかいました)", "________ をかいました", "さつ", "さそう", "ざせき", "さす"],
+          [644, "**644._ She is a famous ________. (かのじょはゆうめいな ________ です)", "かのじょはゆうめいな ________ です", "さっか", "さつ", "さそう", "ざせき"],
+          [645, "**645._ I am ________ music. (おんがくを ________ しています)", "おんがくを ________ しています", "さっきょく", "さっか", "さつ", "さそう"],
+          [646, "**646._ I read it . ( よみました)", "________ よみました", "ざっと", "さっきょく", "さっか", "さつ"],
+          [647, "**647._ I feel ________ after the bath. (おふろのあと ________ しました)", "おふろのあと ________ しました", "さっぱり", "ざっと", "さっきょく", "さっか"],
+          [648, "**648._ , let's begin. (、はじめましょう)", "________、はじめましょう", "さて", "さっぱり", "ざっと", "さっきょく"],
+          [649, "**649._ The ________ is very hot. (________ はとてもあついです)", "________ はとてもあついです", "さばく", "さて", "さっぱり", "ざっと"],
+          [650, "**650._ There is no ________ here. (ここには ________ がありません)", "ここには ________ がありません", "さべつ", "さばく", "さて", "さっぱり"],
+          [651, "**651._ I need to learn proper ________. (ただしい ________ をまなばなければなりません)", "ただしい ________ をまなばなければなりません", "さほう", "さべつ", "さばく", "さて"],
+          [652, "**652._ There are ________ opinions. (________ ないけんがあります)", "________ ないけんがあります", "さまざま", "さほう", "さべつ", "さばく"],
+          [653, "**653._ Please ________ me at 6 AM. (あさ6じにわたしを ________ してください)", "あさ6じにわたしを ________ してください", "さます", "さまざま", "さほう", "さべつ"],
+          [654, "**654._ I ________ at 7 AM. (あさ7じに ________ めます)", "あさ7じに ________ めます", "さめる", "さます", "さまざま", "さほう"],
+          [655, "**655._ The ________ of power is strong. (けんりょくの ________ がつよいです)", "けんりょくの ________ がつよいです", "さゆう", "さめる", "さます", "さまざま"],
+          [656, "**656._ Please put it on a . ( にのせてください)", "________ にのせてください", "さら", "さゆう", "さめる", "さます"],
+          [657, "**657._ , I want to study more. (、もっとべんきょうしたいです)", "________、もっとべんきょうしたいです", "さらに", "さら", "さゆう", "さめる"],
+          [658, "**658._ I need to ________ now. (いま ________ なければなりません)", "いま ________ なければなりません", "さる", "さらに", "さら", "さゆう"],
+          [659, "**659._ I saw a ________ at the zoo. (どうぶつえんで ________ をみました)", "どうぶつえんで ________ をみました", "さる", "さる", "さらに", "さら"],
+          [660, "**660._ There was a ________ in the classroom. (きょうしつで ________ がありました)", "きょうしつで ________ がありました", "さわぎ", "さる", "さる", "さらに"]
+        ]
+      },
+      {
+        id: 12,
+        title: "Practice 12 (Q661–720)",
+        rangeText: "さんか 〜 しはらい",
+        qSpan: "Q661–720",
+        items: [
+          [661, "I want to ________ in the event. (イベントに ________ かしたいです)", "イベントに ________ かしたいです", "さんか", "さわぎ", "さる", "さらに"],
+          [662, "**662._ I need some . ( がひつようです)", "________ がひつようです", "さんこう", "さんか", "さわぎ", "さる"],
+          [663, "**663._ I ________ of your opinion. (あなたのいけんに ________ せいします)", "あなたのいけんに ________ せいします", "さんせい", "さんこう", "さんか", "さわぎ"],
+          [664, "**664._ We need ________ to breathe. (こきゅうするのに ________ がひつようです)", "こきゅうするのに ________ がひつようです", "さんそ", "さんせい", "さんこう", "さんか"],
+          [665, "**665._ I go for a ________ every morning. (まいあさ ________ にいきます)", "まいあさ ________ にいきます", "さんぽ", "さんそ", "さんせい", "さんこう"],
+          [666, "**666._ I have ________ apples. (りんごが ________ つあります)", "りんごが ________ つあります", "し", "さんぽ", "さんそ", "さんせい"],
+          [667, "**667._ My family ________ is Tanaka. (わたしのかぞくの ________ はたなかです)", "わたしのかぞくの ________ はたなかです", "し", "し", "さんぽ", "さんそ"],
+          [668, "**668._ I wrote a . ( をかきました)", "________ をかきました", "し", "し", "し", "さんぽ"],
+          [669, "**669._ I wish for your ________. (あなたの ________ をねがいます)", "あなたの ________ をねがいます", "しあわせ", "し", "し", "し"],
+          [670, "**670._ I wear ________. (わたしは ________ をはいています)", "わたしは ________ をはいています", "ジーンズ", "しあわせ", "し", "し"],
+          [671, "The ________ plane is fast. (________ きははやいです)", "________ きははやいです", "ジェット", "ジーンズ", "しあわせ", "し"],
+          [672, "**672._ I will do it . ( やります)", "________ やります", "じかに", "ジェット", "ジーンズ", "しあわせ"],
+          [673, "**673._ It's expensive, ________ I like it. (たかいです、________ すきです)", "たかいです、________ すきです", "しかも", "じかに", "ジェット", "ジーンズ"],
+          [674, "Don't ________ children. (こどもを ________ らないでください)", "こどもを ________ らないでください", "しかる", "しかも", "じかに", "ジェット"],
+          [675, "I study the . ( をべんきょうしています)", "________ をべんきょうしています", "しき", "しかる", "しかも", "じかに"],
+          [676, "I will do it . ( します)", "________ します", "じき", "しき", "しかる", "しかも"],
+          [677, "This is the best ________. (これがさいこうの ________ です)", "これがさいこうの ________ です", "じき", "じき", "しき", "しかる"],
+          [678, "**678._ I need a . ( がひつようです)", "________ がひつようです", "しきゅう", "じき", "じき", "しき"],
+          [679, "**679._ She ________ checks her phone. (かのじょは ________ けいたいをちぇっくします)", "かのじょは ________ けいたいをちぇっくします", "しきりに", "しきゅう", "じき", "じき"],
+          [680, "**680._ I need ________ to study. (べんきょうするための ________ がひつようです)", "べんきょうするための ________ がひつようです", "しげき", "しきりに", "しきゅう", "じき"],
+          [681, "**681._ We need more ________. (もっと ________ がひつようです)", "もっと ________ がひつようです", "しげん", "しげき", "しきりに", "しきゅう"],
+          [682, "**682._ There was an . ( がありました)", "________ がありました", "じけん", "しげん", "しげき", "しきりに"],
+          [683, "**683._ At this ________, I realized it. (この ________ にそれにきづきました)", "この ________ にそれにきづきました", "じこく", "じけん", "しげん", "しげき"],
+          [684, "**684._ He committed ________. (かれは ________ をしました)", "かれは ________ をしました", "じさつ", "じこく", "じけん", "しげん"],
+          [685, "**685._ This is a ________. (これは ________ です)", "これは ________ です", "じじつ", "じさつ", "じこく", "じけん"],
+          [686, "**686._ I need to reduce . ( をへらさなければなりません)", "________ をへらさなければなりません", "ししゅつ", "じじつ", "じさつ", "じこく"],
+          [687, "**687._ Due to , I can't go. ( でいけません)", "________ でいけません", "じじょう", "ししゅつ", "じじつ", "じさつ"],
+          [688, "**688._ He is a famous ________. (かれはゆうめいな ________ です)", "かれはゆうめいな ________ です", "しじん", "じじょう", "ししゅつ", "じじつ"],
+          [689, "**689._ I did it . ( やりました)", "________ やりました", "じしん", "しじん", "じじょう", "ししゅつ"],
+          [690, "**690._ The ship ________. (ふねが ________ みました)", "ふねが ________ みました", "しずむ", "じしん", "しじん", "じじょう"],
+          [691, "**691._ I love ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "しぜん", "しずむ", "じしん", "しじん"],
+          [692, "**692._ I have a new ________. (あたらしい ________ をもっています)", "あたらしい ________ をもっています", "しそう", "しぜん", "しずむ", "じしん"],
+          [693, "**693._ My ________ is in my mouth. (わたしの ________ はくちのなかにあります)", "わたしの ________ はくちのなかにあります", "した", "しそう", "しぜん", "しずむ"],
+          [694, "**694._ , I will explain. (、せつめいします)", "________、せつめいします", "しだい", "した", "しそう", "しぜん"],
+          [695, "**695._ The ________ is serious. (________ はしんこくです)", "________ はしんこくです", "じたい", "しだい", "した", "しそう"],
+          [696, "**696._ I will ________ the rules. (きそくに ________ います)", "きそくに ________ います", "したがう", "じたい", "しだい", "した"],
+          [697, "**697._ , I decided to go. (、いくことにしました)", "________、いくことにしました", "したがって", "したがう", "じたい", "しだい"],
+          [698, "I need to make . ( をしなければなりません)", "________ をしなければなりません", "したく", "したがって", "したがう", "じたい"],
+          [699, "**699._ She is my ________ friend. (かのじょはわたしの ________ いともだちです)", "かのじょはわたしの ________ いともだちです", "したしい", "したく", "したがって", "したがう"],
+          [700, "**700._ I have ________ apples. (りんごが ________ つあります)", "りんごが ________ つあります", "しち", "したしい", "したく", "したがって"],
+          [701, "**701._ The ________ of this product is high. (このせいひんの ________ はたかいです)", "このせいひんの ________ はたかいです", "しつ", "しち", "したしい", "したく"],
+          [702, "**702._ ________ is a big problem. (________ はおおきなもんだいです)", "________ はおおきなもんだいです", "しつぎょう", "しつ", "しち", "したしい"],
+          [703, "**703._ I did an . ( をしました)", "________ をしました", "じっけん", "しつぎょう", "しつ", "しち"],
+          [704, "**704._ I want to see the . ( をみたいです)", "________ をみたいです", "じつげん", "じっけん", "しつぎょう", "しつ"],
+          [705, "**705._ I need to ________ this plan. (このけいかくを ________ こうしなければなりません)", "このけいかくを ________ こうしなければなりません", "じっこう", "じつげん", "じっけん", "しつぎょう"],
+          [706, "**706._ In , it's different. ( ではちがいます)", "________ ではちがいます", "じっさい", "じっこう", "じつげん", "じっけん"],
+          [707, "**707._ We need to ________ this plan. (このけいかくを ________ ししなければなりません)", "このけいかくを ________ ししなければなりません", "じっし", "じっさい", "じっこう", "じつげん"],
+          [708, "**708._ I sat . ( すわっていました)", "________ すわっていました", "じっと", "じっし", "じっさい", "じっこう"],
+          [709, "**709._ , it's amazing. (、すばらしいです)", "________、すばらしいです", "じつに", "じっと", "じっし", "じっさい"],
+          [710, "**710._ , I have a question. (、しつもんがあります)", "________、しつもんがあります", "じつは", "じつに", "じっと", "じっし"],
+          [711, "**711._ I felt . ( をかんじました)", "________ をかんじました", "しつぼう", "じつは", "じつに", "じっと"],
+          [712, "**712._ I work at a ________. (わたしは ________ ではたらいています)", "わたしは ________ ではたらいています", "してん", "しつぼう", "じつは", "じつに"],
+          [713, "**713._ I need . ( がひつようです)", "________ がひつようです", "しどう", "してん", "しつぼう", "じつは"],
+          [714, "**714._ This is an ________ car. (これは ________ のくるまです)", "これは ________ のくるまです", "じどう", "しどう", "してん", "しつぼう"],
+          [715, "**715._ I bought a nice ________. (いい ________ をかいました)", "いい ________ をかいました", "しな", "じどう", "しどう", "してん"],
+          [716, "**716._ This is under my ________. (これはわたしの ________ のしたです)", "これはわたしの ________ のしたです", "しはい", "しな", "じどう", "しどう"],
+          [717, "**717._ I went to a . ( にいきました)", "________ にいきました", "しばい", "しはい", "しな", "じどう"],
+          [718, "**718._ I ________ go to the park. (________ こうえんにいきます)", "________ こうえんにいきます", "しばしば", "しばい", "しはい", "しな"],
+          [719, "**719._ I sat on the . ( にすわりました)", "________ にすわりました", "しばふ", "しばしば", "しばい", "しはい"],
+          [720, "**720._ I need to make a . ( をしなければなりません)", "________ をしなければなりません", "しはらい", "しばふ", "しばしば", "しばい"]
+        ]
+      },
+      {
+        id: 13,
+        title: "Practice 13 (Q721–780)",
+        rangeText: "しはらう 〜 しょう",
+        qSpan: "Q721–780",
+        items: [
+          [721, "I need to ________ the bill. (せいきゅうしょを ________ らわなければなりません)", "せいきゅうしょを ________ らわなければなりません", "しはらう", "しはらい", "しばふ", "しばしば"],
+          [722, "**722._ ________ is a sad thing. (________ はかなしいことです)", "________ はかなしいことです", "しぼう", "しはらう", "しはらい", "しばふ"],
+          [723, "**723._ I need more ________. (もっと ________ がひつようです)", "もっと ________ がひつようです", "しほん", "しぼう", "しはらう", "しはらい"],
+          [724, "**724._ My ________ and I are very close. (わたしの ________ とはとてもなかがいいです)", "わたしの ________ とはとてもなかがいいです", "しまい", "しほん", "しぼう", "しはらう"],
+          [725, "**725._ I need to ________ this work. (このしごとを ________ わなければなりません)", "このしごとを ________ わなければなりません", "しまう", "しまい", "しほん", "しぼう"],
+          [726, "**726._ ! I made a mistake. (！まちがえました)", "________！まちがえました", "しまった", "しまう", "しまい", "しほん"],
+          [727, "**727._ I have ________ in my work. (しごとに ________ をもっています)", "しごとに ________ をもっています", "じまん", "しまった", "しまう", "しまい"],
+          [728, "**728._ I have ________ to do. (________ があります)", "________ があります", "じむ", "じまん", "しまった", "しまう"],
+          [729, "**729._ This ________ the importance. (これはじゅうようせんを ________ しています)", "これはじゅうようせんを ________ しています", "しめす", "じむ", "じまん", "しまった"],
+          [730, "**730._ Women ________ 50% of the population. (じょせいはじんこうの50%を ________ めています)", "じょせいはじんこうの50%を ________ めています", "しめる", "しめす", "じむ", "じまん"],
+          [731, "**731._ Please put it . ( にいれてください)", "________ にいれてください", "しも", "しめる", "しめす", "じむ"],
+          [732, "**732._ There is ________ on the ground. (じめんに ________ があります)", "じめんに ________ があります", "しも", "しも", "しめる", "しめす"],
+          [733, "**733._ , let's go. (、いきましょう)", "________、いきましょう", "じゃあ", "しも", "しも", "しめる"],
+          [734, "**734._ I have a . ( があります)", "________ があります", "しゃっきん", "じゃあ", "しも", "しも"],
+          [735, "**735._ I like to ________ with my friends. (ともだちと ________ るのがすきです)", "ともだちと ________ るのがすきです", "しゃべる", "しゃっきん", "じゃあ", "しも"],
+          [736, "**736._ I don't want to be a . ( になりたくないです)", "________ になりたくないです", "じゃま", "しゃべる", "しゃっきん", "じゃあ"],
+          [737, "**737._ I have a busy ________. (いそがしい ________ があります)", "いそがしい ________ があります", "しゅう", "じゃま", "しゃべる", "しゃっきん"],
+          [738, "**738._ The ________ is in the river. (かわに ________ があります)", "かわに ________ があります", "しゅう", "しゅう", "じゃま", "しゃべる"],
+          [739, "**739._ I am ________ years old. (わたしは ________ さいです)", "わたしは ________ さいです", "じゅう", "しゅう", "しゅう", "じゃま"],
+          [740, "**740._ He carries a ________. (かれは ________ をもっています)", "かれは ________ をもっています", "じゅう", "じゅう", "しゅう", "しゅう"],
+          [741, "**741._ The ________ of the city are beautiful. (まちの ________ はうつくしいです)", "まちの ________ はうつくしいです", "しゅうい", "じゅう", "じゅう", "しゅう"],
+          [742, "**742._ We had a good ________. (いい ________ がありました)", "いい ________ がありました", "しゅうかく", "しゅうい", "じゅう", "じゅう"],
+          [743, "**743._ This is a ________ magazine. (これは ________ のざっしです)", "これは ________ のざっしです", "しゅうかん", "しゅうかく", "しゅうい", "じゅう"],
+          [744, "**744._ I study ________. (わたしは ________ をべんきょうしています)", "わたしは ________ をべんきょうしています", "しゅうきょう", "しゅうかん", "しゅうかく", "しゅうい"],
+          [745, "**745._ I put great ________ on this. (これにだいじな ________ をおいています)", "これにだいじな ________ をおいています", "じゅうし", "しゅうきょう", "しゅうかん", "しゅうかく"],
+          [746, "**746._ I found . ( をみつけました)", "________ をみつけました", "しゅうしょく", "じゅうし", "しゅうきょう", "しゅうかん"],
+          [747, "**747._ I drink ________. (わたしは ________ をのみます)", "わたしは ________ をのみます", "ジュース", "しゅうしょく", "じゅうし", "しゅうきょう"],
+          [748, "**748._ I need to make a . ( をしなければなりません)", "________ をしなければなりません", "しゅうせい", "ジュース", "しゅうしょく", "じゅうし"],
+          [749, "**749._ There is a traffic ________. (こうつうの ________ があります)", "こうつうの ________ があります", "じゅうたい", "しゅうせい", "ジュース", "しゅうしょく"],
+          [750, "**750._ This is a ________ problem. (これは ________ なもんだいです)", "これは ________ なもんだいです", "じゅうだい", "じゅうたい", "しゅうせい", "ジュース"],
+          [751, "**751._ I need a . ( がひつようです)", "________ がひつようです", "じゅうたく", "じゅうだい", "じゅうたい", "しゅうせい"],
+          [752, "**752._ We are a ________ of students. (わたしたちはがくせいの ________ です)", "わたしたちはがくせいの ________ です", "しゅうだん", "じゅうたく", "じゅうだい", "じゅうたい"],
+          [753, "**753._ I need . ( がひつようです)", "________ がひつようです", "しゅうちゅう", "しゅうだん", "じゅうたく", "じゅうだい"],
+          [754, "**754._ My ________ is increasing. (わたしの ________ がふえています)", "わたしの ________ がふえています", "しゅうにゅう", "しゅうちゅう", "しゅうだん", "じゅうたく"],
+          [755, "**755._ I am a ________ of this city. (わたしはこのまちの ________ です)", "わたしはこのまちの ________ です", "じゅうみん", "しゅうにゅう", "しゅうちゅう", "しゅうだん"],
+          [756, "**756._ This is ________. (これは ________ です)", "これは ________ です", "じゅうよう", "じゅうみん", "しゅうにゅう", "しゅうちゅう"],
+          [757, "**757._ I need to do some . ( をしなければなりません)", "________ をしなければなりません", "しゅうり", "じゅうよう", "じゅうみん", "しゅうにゅう"],
+          [758, "**758._ I follow the ________ of this school. (このがっこうの ________ にしたがっています)", "このがっこうの ________ にしたがっています", "しゅぎ", "しゅうり", "じゅうよう", "じゅうみん"],
+          [759, "**759._ I need ________ for tonight. (こんやの ________ がひつようです)", "こんやの ________ がひつようです", "しゅくはく", "しゅぎ", "しゅうり", "じゅうよう"],
+          [760, "**760._ I had a . ( をうけました)", "________ をうけました", "しゅじゅつ", "しゅくはく", "しゅぎ", "しゅうり"],
+          [761, "**761._ The ________ of Japan is very popular. (にほんの ________ はとてもにんきがあります)", "にほんの ________ はとてもにんきがあります", "しゅしょう", "しゅじゅつ", "しゅくはく", "しゅぎ"],
+          [762, "**762._ I need to find a . ( をみつけなければなりません)", "________ をみつけなければなりません", "しゅだん", "しゅしょう", "しゅじゅつ", "しゅくはく"],
+          [763, "**763._ I ________ that this is true. (これがしんじつだと ________ しています)", "これがしんじつだと ________ しています", "しゅちょう", "しゅだん", "しゅしょう", "しゅじゅつ"],
+          [764, "**764._ I ________ from Tokyo University. (わたしはとうきょうだいがくを ________ しています)", "わたしはとうきょうだいがくを ________ しています", "しゅっしん", "しゅちょう", "しゅだん", "しゅしょう"],
+          [765, "**765._ I will ________ the meeting. (かいぎに ________ します)", "かいぎに ________ します", "しゅっせき", "しゅっしん", "しゅちょう", "しゅだん"],
+          [766, "**766._ I will ________ tomorrow. (あした ________ します)", "あした ________ します", "しゅっぱつ", "しゅっせき", "しゅっしん", "しゅちょう"],
+          [767, "**767._ The ________ of this book is next month. (このほんの ________ はらいげつです)", "このほんの ________ はらいげつです", "しゅっぱん", "しゅっぱつ", "しゅっせき", "しゅっしん"],
+          [768, "**768._ Tokyo is the ________ of Japan. (とうきょうはにほんの ________ です)", "とうきょうはにほんの ________ です", "しゅと", "しゅっぱん", "しゅっぱつ", "しゅっせき"],
+          [769, "**769._ My mother is a ________. (わたしのははは ________ です)", "わたしのははは ________ です", "しゅふ", "しゅと", "しゅっぱん", "しゅっぱつ"],
+          [770, "**770._ This is the ________ reason. (これが ________ なりゆうです)", "これが ________ なりゆうです", "しゅよう", "しゅふ", "しゅと", "しゅっぱん"],
+          [771, "**771._ There is high ________ for this product. (このせいひんにはこうした ________ があります)", "このせいひんにはこうした ________ があります", "じゅよう", "しゅよう", "しゅふ", "しゅと"],
+          [772, "**772._ There are many ________ of flowers. (はなのいろいろな ________ があります)", "はなのいろいろな ________ があります", "しゅるい", "じゅよう", "しゅよう", "しゅふ"],
+          [773, "**773._ Please wait for your . ( をまってください)", "________ をまってください", "じゅん", "しゅるい", "じゅよう", "しゅよう"],
+          [774, "**774._ It happened in a . ( におこりました)", "________ におこりました", "しゅんかん", "じゅん", "しゅるい", "じゅよう"],
+          [775, "**775._ Everything is going ________. (すべて ________ にいっています)", "すべて ________ にいっています", "じゅんちょう", "しゅんかん", "じゅん", "しゅるい"],
+          [776, "**776._ Please wait for your . ( をまってください)", "________ をまってください", "じゅんばん", "じゅんちょう", "しゅんかん", "じゅん"],
+          [777, "**777._ I need to make . ( をしなければなりません)", "________ をしなければなりません", "じゅんび", "じゅんばん", "じゅんちょう", "しゅんかん"],
+          [778, "**778._ I will ________ this tool. (このどうぐを ________ ようします)", "このどうぐを ________ ようします", "しよう", "じゅんび", "じゅんばん", "じゅんちょう"],
+          [779, "**779._ I am reading ________ 3. (________ 3をよんでいます)", "________ 3をよんでいます", "しょう", "しよう", "じゅんび", "じゅんばん"],
+          [780, "**780._ I won a . ( をとりました)", "________ をとりました", "しょう", "しょう", "しよう", "じゅんび"]
+        ]
+      },
+      {
+        id: 14,
+        title: "Practice 14 (Q781–840)",
+        rangeText: "じょう 〜 じんこう",
+        qSpan: "Q781–840",
+        items: [
+          [781, "This is the ________ volume. (これは ________ かんです)", "これは ________ かんです", "じょう", "しょう", "しよう", "じゅんび"],
+          [782, "There is an ________ in my way. (みちの ________ があります)", "みちの ________ があります", "しょうがい", "じょう", "しょう", "しよう"],
+          [783, "**783._ I received a . ( をうけました)", "________ をうけました", "しょうがくきん", "しょうがい", "じょう", "しょう"],
+          [784, "**784._ The ________ are getting on the train. (________ がでんしゃにのっています)", "________ がでんしゃにのっています", "じょうきゃく", "しょうがくきん", "しょうがい", "じょう"],
+          [785, "**785._ I am going to Tokyo (________). (とうきょうに ________ します)", "とうきょうに ________ します", "じょうきょう", "じょうきゃく", "しょうがくきん", "しょうがい"],
+          [786, "**786._ The ________ is getting better. (________ がよくなっています)", "________ がよくなっています", "じょうきょう", "じょうきゃく", "しょうがくきん", "しょうがい"],
+          [787, "I need to meet the . ( をみたさなければなりません)", "________ をみたさなければなりません", "じょうけん", "じょうきょう", "じょうきゃく", "しょうがくきん"],
+          [788, "**788._ It's . ( です)", "________ です", "しょうご", "じょうけん", "じょうきょう", "じょうきゃく"],
+          [789, "**789._ I value ________. (わたしは ________ をだいじにしています)", "わたしは ________ をだいじにしています", "しょうじき", "しょうご", "じょうけん", "じょうきょう"],
+          [790, "**790._ It's ________ sense. (それは ________ です)", "それは ________ です", "じょうしき", "しょうじき", "しょうご", "じょうけん"],
+          [791, "**791._ She is a beautiful ________. (かのじょはうつくしい ________ です)", "かのじょはうつくしい ________ です", "しょうじょ", "じょうしき", "しょうじき", "しょうご"],
+          [792, "**792._ Just a , please. (、おまちください)", "________、おまちください", "しょうしょう", "しょうじょ", "じょうしき", "しょうじき"],
+          [793, "**793._ These are the ________. (これが ________ です)", "これが ________ です", "しょうじょう", "しょうしょう", "しょうじょ", "じょうしき"],
+          [794, "**794._ This will ________ a problem. (これはもんだいを ________ じます)", "これはもんだいを ________ じます", "しょうじる", "しょうじょう", "しょうしょう", "しょうじょ"],
+          [795, "**795._ I received an . ( をうけました)", "________ をうけました", "しょうたい", "しょうじる", "しょうじょう", "しょうしょう"],
+          [796, "**796._ The ________ of the economy is good. (けいざいの ________ がいいです)", "けいざいの ________ がいいです", "じょうたい", "しょうたい", "しょうじる", "しょうじょう"],
+          [797, "**797._ I made ________ in my Japanese. (にほんごに ________ しました)", "にほんごに ________ しました", "じょうたつ", "じょうたい", "しょうたい", "しょうじる"],
+          [798, "**798._ It was a ________. (それは ________ でした)", "それは ________ でした", "じょうだん", "じょうたつ", "じょうたい", "しょうたい"],
+          [799, "**799._ I ________ with your plan. (あなたのけいかくを ________ しました)", "あなたのけいかくを ________ しました", "しょうち", "じょうだん", "じょうたつ", "じょうたい"],
+          [800, "**800._ This is ________ quality. (これは ________ です)", "これは ________ です", "じょうとう", "しょうち", "じょうだん", "じょうたつ"],
+          [801, "**801._ There was a . ( がありました)", "________ がありました", "しょうとつ", "じょうとう", "しょうち", "じょうだん"],
+          [802, "**802._ He is a ________. (かれは ________ です)", "かれは ________ です", "しょうにん", "しょうとつ", "じょうとう", "しょうち"],
+          [803, "**803._ I need your ________. (あなたの ________ がひつようです)", "あなたの ________ がひつようです", "しょうにん", "しょうにん", "しょうとつ", "じょうとう"],
+          [804, "**804._ He is a ________. (かれは ________ です)", "かれは ________ です", "しょうねん", "しょうにん", "しょうにん", "しょうとつ"],
+          [805, "**805._ I am in ________. (わたしは ________ をしています)", "わたしは ________ をしています", "しょうばい", "しょうねん", "しょうにん", "しょうにん"],
+          [806, "**806._ I need to reduce . ( をへらさなければなりません)", "________ をへらさなければなりません", "しょうひ", "しょうばい", "しょうねん", "しょうにん"],
+          [807, "**807._ I bought some . ( をかいました)", "________ をかいました", "しょうひん", "しょうひ", "しょうばい", "しょうねん"],
+          [808, "**808._ The ________ department is busy. (________ はいそがしいです)", "________ はいそがしいです", "しょうぼう", "しょうひん", "しょうひ", "しょうばい"],
+          [809, "**809._ I need more ________. (もっと ________ がひつようです)", "もっと ________ がひつようです", "じょうほう", "しょうぼう", "しょうひん", "しょうひ"],
+          [810, "**810._ I need ________ of my identity. (みほんしょうの ________ がひつようです)", "みほんしょうの ________ がひつようです", "しょうめい", "じょうほう", "しょうぼう", "しょうひん"],
+          [811, "**811._ The ________ is very popular. (その ________ はとてもにんきがあります)", "その ________ はとてもにんきがあります", "じょおう", "しょうめい", "じょうほう", "しょうぼう"],
+          [812, "**812._ I am looking for . ( をさがしています)", "________ をさがしています", "しょく", "じょおう", "しょうめい", "じょうほう"],
+          [813, "**813._ What is your ________? (あなたの ________ はなんですか？)", "あなたの ________ はなんですか？", "しょくぎょう", "しょく", "じょおう", "しょうめい"],
+          [814, "**814._ I had a . ( をしました)", "________ をしました", "しょくじ", "しょくぎょう", "しょく", "じょおう"],
+          [815, "**815._ I sat at the . ( にすわりました)", "________ にすわりました", "しょくたく", "しょくじ", "しょくぎょう", "しょく"],
+          [816, "**816._ I bought some . ( をかいました)", "________ をかいました", "しょくひん", "しょくたく", "しょくじ", "しょくぎょう"],
+          [817, "**817._ I love ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "しょくぶつ", "しょくひん", "しょくたく", "しょくじ"],
+          [818, "**818._ I need . ( がひつようです)", "________ がひつようです", "しょくもつ", "しょくぶつ", "しょくひん", "しょくたく"],
+          [819, "**819._ I have a good ________. (いい ________ があります)", "いい ________ があります", "しょくよく", "しょくもつ", "しょくぶつ", "しょくひん"],
+          [820, "**820._ I need to buy . ( をかわなければなりません)", "________ をかわなければなりません", "しょくりょう", "しょくよく", "しょくもつ", "しょくぶつ"],
+          [821, "**821._ We need more ________. (もっと ________ がひつようです)", "もっと ________ がひつようです", "しょくりょう", "しょくりょう", "しょくよく", "しょくもつ"],
+          [822, "**822._ I study in my ________. (わたしは ________ でべんきょうします)", "わたしは ________ でべんきょうします", "しょさい", "しょくりょう", "しょくりょう", "しょくよく"],
+          [823, "**823._ She is a ________. (かのじょは ________ です)", "かのじょは ________ です", "じょし", "しょさい", "しょくりょう", "しょくりょう"],
+          [824, "**824._ I need a . ( がひつようです)", "________ がひつようです", "じょしゅ", "じょし", "しょさい", "しょくりょう"],
+          [825, "**825._ I will do it . ( やります)", "________ やります", "じょじょに", "じょしゅ", "じょし", "しょさい"],
+          [826, "**826._ Please put your ________ here. (ここに ________ をしてください)", "ここに ________ をしてください", "しょめい", "じょじょに", "じょしゅ", "じょし"],
+          [827, "**827._ I love reading ________. (わたしは ________ をよむのがすきです)", "わたしは ________ をよむのがすきです", "しょもつ", "しょめい", "じょじょに", "じょしゅ"],
+          [828, "**828._ She is a famous ________. (かのじょはゆうめいな ________ です)", "かのじょはゆうめいな ________ です", "じょゆう", "しょもつ", "しょめい", "じょじょに"],
+          [829, "**829._ I need to do some . ( をしなければなりません)", "________ をしなければなりません", "しょり", "じょゆう", "しょもつ", "しょめい"],
+          [830, "**830._ Please prepare the . ( をよういしてください)", "________ をよういしてください", "しょるい", "しょり", "じょゆう", "しょもつ"],
+          [831, "**831._ I received a . ( をうけました)", "________ をうけました", "しらせ", "しょるい", "しょり", "じょゆう"],
+          [832, "**832._ I fell on my . ( をうちました)", "________ をうちました", "しり", "しらせ", "しょるい", "しょり"],
+          [833, "**833._ I left a . ( をのこしました)", "________ をのこしました", "しるし", "しり", "しらせ", "しょるい"],
+          [834, "**834._ The ________ is very old. (その ________ はとてもふるいです)", "その ________ はとてもふるいです", "しろ", "しるし", "しり", "しらせ"],
+          [835, "**835._ I want to ________ to university. (だいがくに ________ がくしたいです)", "だいがくに ________ がくしたいです", "しんがく", "しろ", "しるし", "しり"],
+          [836, "**836._ I have strong ________. (つよい ________ をもっています)", "つよい ________ をもっています", "しんけい", "しんがく", "しろ", "しるし"],
+          [837, "**837._ I studied with . ( べんきょうしました)", "________ べんきょうしました", "しんけん", "しんけい", "しんがく", "しろ"],
+          [838, "**838._ I have ________ in God. (かみにたいする ________ をもっています)", "かみにたいする ________ をもっています", "しんこう", "しんけん", "しんけい", "しんがく"],
+          [839, "**839._ I saw a . ( をみました)", "________ をみました", "しんごう", "しんこう", "しんけん", "しんけい"],
+          [840, "**840._ This is ________ intelligence. (これは ________ のちのうです)", "これは ________ のちのうです", "じんこう", "しんごう", "しんこう", "しんけん"]
+        ]
+      },
+      {
+        id: 15,
+        title: "Practice 15 (Q841–900)",
+        rangeText: "しんこく 〜 するどい",
+        qSpan: "Q841–900",
+        items: [
+          [841, "This is a ________ problem. (これは ________ なもんだいです)", "これは ________ なもんだいです", "しんこく", "じんこう", "しんごう", "しんこう"],
+          [842, "I had a medical ________. (いりょうの ________ をうけました)", "いりょうの ________ をうけました", "しんさつ", "しんこく", "じんこう", "しんごう"],
+          [843, "**843._ There are many ________ in Japan. (にほんにはおおくの ________ がいます)", "にほんにはおおくの ________ がいます", "じんしゅ", "しんさつ", "しんこく", "じんこう"],
+          [844, "**844._ I ________ in you. (あなたを ________ じています)", "あなたを ________ じています", "しんじる", "じんしゅ", "しんさつ", "しんこく"],
+          [845, "**845._ I want to enjoy my ________. (じぶんの ________ をたのしみたいです)", "じぶんの ________ をたのしみたいです", "じんせい", "しんじる", "じんしゅ", "しんさつ"],
+          [846, "**846._ I visited my . ( をたずねました)", "________ をたずねました", "しんせき", "じんせい", "しんじる", "じんしゅ"],
+          [847, "**847._ This fish is ________. (このさかなは ________ です)", "このさかなは ________ です", "しんせん", "しんせき", "じんせい", "しんじる"],
+          [848, "**848._ My ________ is beating fast. (わたしの ________ がはやくなっています)", "わたしの ________ がはやくなっています", "しんぞう", "しんせん", "しんせき", "じんせい"],
+          [849, "**849._ I need to exercise my ________. (じぶんの ________ をうんどうさせなければなりません)", "じぶんの ________ をうんどうさせなければなりません", "しんたい", "しんぞう", "しんせん", "しんせき"],
+          [850, "**850._ My ________ is 170cm. (わたしの ________ は170cmです)", "わたしの ________ は170cmです", "しんちょう", "しんたい", "しんぞう", "しんせん"],
+          [851, "**851._ I need to act with . ( にこうどうしなければなりません)", "________ にこうどうしなければなりません", "しんちょう", "しんちょう", "しんたい", "しんぞう"],
+          [852, "**852._ Don't ________ about it. (それについて ________ しないでください)", "それについて ________ しないでください", "しんぱい", "しんちょう", "しんちょう", "しんたい"],
+          [853, "**853._ The ________ made a decision. (________ がけっていをしました)", "________ がけっていをしました", "しんぱん", "しんぱい", "しんちょう", "しんちょう"],
+          [854, "**854._ He is a famous ________. (かれはゆうめいな ________ です)", "かれはゆうめいな ________ です", "じんぶつ", "しんぱん", "しんぱい", "しんちょう"],
+          [855, "**855._ I am making . ( しています)", "________ しています", "しんぽ", "じんぶつ", "しんぱん", "しんぱい"],
+          [856, "**856._ He is my ________. (かれはわたしの ________ です)", "かれはわたしの ________ です", "しんゆう", "しんぽ", "じんぶつ", "しんぱん"],
+          [857, "**857._ I have ________ in you. (あなたに ________ しています)", "あなたに ________ しています", "しんよう", "しんゆう", "しんぽ", "じんぶつ"],
+          [858, "**858._ I have ________ in you. (あなたに ________ しています)", "あなたに ________ しています", "しんらい", "しんよう", "しんゆう", "しんぽ"],
+          [859, "**859._ I study ________. (わたしは ________ をべんきょうしています)", "わたしは ________ をべんきょうしています", "しんり", "しんらい", "しんよう", "しんゆう"],
+          [860, "**860._ I love ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "じんるい", "しんり", "しんらい", "しんよう"],
+          [861, "**861._ The bird is in its ________. (とりは ________ にいます)", "とりは ________ にいます", "す", "じんるい", "しんり", "しんらい"],
+          [862, "**862._ Please look at this ________. (この ________ をみてください)", "この ________ をみてください", "ず", "す", "じんるい", "しんり"],
+          [863, "**863._ The water ________ is rising. (________ があがっています)", "________ があがっています", "すいじゅん", "ず", "す", "じんるい"],
+          [864, "**864._ I need a . ( がひつようです)", "________ がひつようです", "すいせん", "すいじゅん", "ず", "す"],
+          [865, "**865._ Please turn on the . ( をつけてください)", "________ をつけてください", "スイッチ", "すいせん", "すいじゅん", "ず"],
+          [866, "**866._ This is ________ expensive. (これは ________ たかいです)", "これは ________ たかいです", "ずいぶん", "スイッチ", "すいせん", "すいじゅん"],
+          [867, "**867._ I need more ________. (もっと ________ がひつようです)", "もっと ________ がひつようです", "すいみん", "ずいぶん", "スイッチ", "すいせん"],
+          [868, "**868._ I don't know the . ( がわかりません)", "________ がわかりません", "すう", "すいみん", "ずいぶん", "スイッチ"],
+          [869, "**869._ I study ________. (わたしは ________ をべんきょうしています)", "わたしは ________ をべんきょうしています", "すうじ", "すう", "すいみん", "ずいぶん"],
+          [870, "**870._ I ate ________ for lunch. (ひるごはんに ________ をたべました)", "ひるごはんに ________ をたべました", "スープ", "すうじ", "すう", "すいみん"],
+          [871, "**871._ At the end (________) of the month. (げつまつに ________ に)", "げつまつに ________ に", "すえ", "スープ", "すうじ", "すう"],
+          [872, "**872._ I like her ________. (かのじょの ________ がすきです)", "かのじょの ________ がすきです", "すがた", "すえ", "スープ", "すうじ"],
+          [873, "**873._ I enjoy ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "スキー", "すがた", "すえ", "スープ"],
+          [874, "**874._ The room ________. (へやが ________ きました)", "へやが ________ きました", "すく", "スキー", "すがた", "すえ"],
+          [875, "**875._ I want to ________ people. (ひとを ________ いたいです)", "ひとを ________ いたいです", "すくう", "すく", "スキー", "すがた"],
+          [876, "**876._ She ________ in math. (かのじょはすうがくに ________ れています)", "かのじょはすうがくに ________ れています", "すぐれる", "すくう", "すく", "スキー"],
+          [877, "**877._ I enjoy ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "スケート", "すぐれる", "すくう", "すく"],
+          [878, "**878._ This is ________! (これは ________ い！)", "これは ________ い！", "すごい", "スケート", "すぐれる", "すくう"],
+          [879, "**879._ I don't ________ understand. (________ わかりません)", "________ わかりません", "すこしも", "すごい", "スケート", "すぐれる"],
+          [880, "**880._ I ________ my time reading. (じかんをよむことに ________ します)", "じかんをよむことに ________ します", "すごす", "すこしも", "すごい", "スケート"],
+          [881, "**881._ I pulled a . ( をひきました)", "________ をひきました", "すじ", "すごす", "すこしも", "すごい"],
+          [882, "**882._ I will ________ the plan. (けいかくを ________ めます)", "けいかくを ________ めます", "すすめる", "すじ", "すごす", "すこしも"],
+          [883, "**883._ I ________ this restaurant. (このレストランを ________ めます)", "このレストランを ________ めます", "すすめる", "すすめる", "すじ", "すごす"],
+          [884, "**884._ She is a ________. (かのじょは ________ です)", "かのじょは ________ です", "スター", "すすめる", "すすめる", "すじ"],
+          [885, "**885._ I like his ________. (かれの ________ がすきです)", "かれの ________ がすきです", "スタイル", "スター", "すすめる", "すすめる"],
+          [886, "**886._ I bought a . ( をかいました)", "________ をかいました", "スタンド", "スタイル", "スター", "すすめる"],
+          [887, "**887._ I have a . ( があります)", "________ があります", "ずつう", "スタンド", "スタイル", "スター"],
+          [888, "**888._ I have been waiting . ( まっています)", "________ まっています", "ずっと", "ずつう", "スタンド", "スタイル"],
+          [889, "**889._ This is ________. (これは ________ です)", "これは ________ です", "すてき", "ずっと", "ずつう", "スタンド"],
+          [890, "**890._ It's ________ too late. (もう ________ おそいです)", "もう ________ おそいです", "すでに", "すてき", "ずっと", "ずつう"],
+          [891, "**891._ , it's the best. (、それがさいこうです)", "________、それがさいこうです", "すなわち", "すでに", "すてき", "ずっと"],
+          [892, "**892._ This is ________. (これは ________ しいです)", "これは ________ しいです", "すばらしい", "すなわち", "すでに", "すてき"],
+          [893, "**893._ I gave a . ( をしました)", "________ をしました", "スピーチ", "すばらしい", "すなわち", "すでに"],
+          [894, "**894._ ________ of the people came. (________ のひとがきました)", "________ のひとがきました", "すべて", "スピーチ", "すばらしい", "すなわち"],
+          [895, "**895._ I ________ my homework. (しゅくだいを ________ ました)", "しゅくだいを ________ ました", "すませる", "すべて", "スピーチ", "すばらしい"],
+          [896, "**896._ In the ________ of the room. (へやの ________ に)", "へやの ________ に", "すみ", "すませる", "すべて", "スピーチ"],
+          [897, "**897._ I'm sorry (). ( せん)", "________ せん", "すみません", "すみ", "すませる", "すべて"],
+          [898, "**898._ I will ________ my best. (ベストを ________ します)", "ベストを ________ します", "する", "すみません", "すみ", "すませる"],
+          [899, "**899._ , the phone rang. (、でんわがなりました)", "________、でんわがなりました", "すると", "する", "すみません", "すみ"],
+          [900, "**900._ This knife is very ________. (このナイフはとても ________ いです)", "このナイフはとても ________ いです", "するどい", "すると", "する", "すみません"]
+        ]
+      },
+      {
+        id: 16,
+        title: "Practice 16 (Q901–960)",
+        rangeText: "せ 〜 ぞう",
+        qSpan: "Q901–960",
+        items: [
+          [901, "My ________ is 170cm. (わたしの ________ は170cmです)", "わたしの ________ は170cmです", "せ", "するどい", "すると", "する"],
+          [902, "This is a ________ answer. (これは ________ なこたえです)", "これは ________ なこたえです", "せい", "するどい", "すると", "する"],
+          [903, "I drink ________ beer. (わたしは ________ ビールをのみます)", "わたしは ________ ビールをのみます", "せい", "するどい", "すると", "する"],
+          [904, "What is your ________? (あなたの ________ はなんですか？)", "あなたの ________ はなんですか？", "せい", "するどい", "すると", "する"],
+          [905, "**905._ I pay high ________. (たかい ________ をはらっています)", "たかい ________ をはらっています", "ぜい", "せい", "するどい", "すると"],
+          [906, "**906._ I have a strong ________. (つよい ________ をもっています)", "つよい ________ をもっています", "せいかく", "ぜい", "せい", "するどい"],
+          [907, "**907._ This answer is ________. (このこたえは ________ です)", "このこたえは ________ です", "せいかく", "せい", "ぜい", "するどい"],
+          [908, "**908._ We live in the 21st ________. (わたしたちは21 ________ にすんでいます)", "わたしたちは21 ________ にすんでいます", "せいき", "せいかく", "せい", "ぜい"],
+          [909, "**909._ I made a . ( をしました)", "________ をしました", "せいきゅう", "せいき", "せいかく", "せい"],
+          [910, "**910._ I pay my . ( をはらいます)", "________ をはらいます", "ぜいきん", "せいきゅう", "せいき", "せいかく"],
+          [911, "**911._ I keep my room ________. (へやを ________ にしています)", "へやを ________ にしています", "せいけつ", "ぜいきん", "せいきゅう", "せいき"],
+          [912, "**912._ There is a ________ on this. (これにたいする ________ があります)", "これにたいする ________ があります", "せいげん", "せいけつ", "ぜいきん", "せいきゅう"],
+          [913, "**913._ I achieved . ( をしました)", "________ をしました", "せいこう", "せいげん", "せいけつ", "ぜいきん"],
+          [914, "**914._ The ________ of cars is increasing. (くるまの ________ がふえています)", "くるまの ________ がふえています", "せいさん", "せいこう", "せいげん", "せいけつ"],
+          [915, "**915._ This is an ________ document. (これは ________ なしょるいです)", "これは ________ なしょるいです", "せいしき", "せいさん", "せいこう", "せいげん"],
+          [916, "**916._ I have a strong ________. (つよい ________ をもっています)", "つよい ________ をもっています", "せいしん", "せいしき", "せいさん", "せいこう"],
+          [917, "**917._ I am an ________. (わたしは ________ です)", "わたしは ________ です", "せいじん", "せいしん", "せいしき", "せいさん"],
+          [918, "**918._ I will do my ________ best. (________ べんきょうします)", "________ べんきょうします", "せいぜい", "せいじん", "せいしん", "せいしき"],
+          [919, "**919._ My ________ are good. (わたしの ________ がいいです)", "わたしの ________ がいいです", "せいせき", "せいぜい", "せいじん", "せいしん"],
+          [920, "**920._ The ________ of this product is high quality. (このせいひんの ________ はこうしつです)", "このせいひんの ________ はこうしつです", "せいぞう", "せいせき", "せいぜい", "せいじん"],
+          [921, "**921._ This is ________. (これは ________ です)", "これは ________ です", "ぜいたく", "せいぞう", "せいせき", "せいぜい"],
+          [922, "**922._ I want to see the ________ of my plants. (しょくぶつの ________ をみたいです)", "しょくぶつの ________ をみたいです", "せいちょう", "ぜいたく", "せいぞう", "せいせき"],
+          [923, "**923._ I am studying the ________ of Japan. (にほんの ________ をべんきょうしています)", "にほんの ________ をべんきょうしています", "せいど", "せいちょう", "ぜいたく", "せいぞう"],
+          [924, "**924._ I am a ________. (わたしは ________ です)", "わたしは ________ です", "せいねん", "せいど", "せいちょう", "ぜいたく"],
+          [925, "**925._ I bought some . ( をかいました)", "________ をかいました", "せいひん", "せいねん", "せいど", "せいちょう"],
+          [926, "**926._ The ________ is making new laws. (________ があたらしいほうりつをつくっています)", "________ があたらしいほうりつをつくっています", "せいふ", "せいひん", "せいねん", "せいど"],
+          [927, "**927._ I eat ________. (わたしは ________ をたべます)", "わたしは ________ をたべます", "せいぶつ", "せいふ", "せいひん", "せいねん"],
+          [928, "**928._ I want to live a good ________. (いい ________ をいきたいです)", "いい ________ をいきたいです", "せいめい", "せいぶつ", "せいふ", "せいひん"],
+          [929, "**929._ I need to do some . ( をしなければなりません)", "________ をしなければなりません", "せいり", "せいめい", "せいぶつ", "せいふ"],
+          [930, "**930._ I have a bad ________. (わるい ________ があります)", "わるい ________ があります", "せき", "せいり", "せいめい", "せいぶつ"],
+          [931, "**931._ I need . ( がひつようです)", "________ がひつようです", "せきたん", "せき", "せいり", "せいめい"],
+          [932, "**932._ I have a ________ to my family. (かぞくにたいする ________ があります)", "かぞくにたいする ________ があります", "せきにん", "せきたん", "せき", "せいり"],
+          [933, "**933._ I need . ( がひつようです)", "________ がひつようです", "せきゆ", "せきにん", "せきたん", "せき"],
+          [934, "**934._ I live in the ________. (わたしは ________ にすんでいます)", "わたしは ________ にすんでいます", "せけん", "せきゆ", "せきにん", "せきたん"],
+          [935, "**935._ I have a . ( をもっています)", "________ をもっています", "せつ", "せけん", "せきゆ", "せきにん"],
+          [936, "**936._ I have a ________ attitude. (________ なたいどをもっています)", "________ なたいどをもっています", "せっきょくてき", "せつ", "せけん", "せきゆ"],
+          [937, "**937._ I made a . ( をしました)", "________ をしました", "せっけい", "せっきょくてき", "せつ", "せけん"],
+          [938, "**938._ This is ________. (これは ________ です)", "これは ________ です", "ぜったい", "せっけい", "せっきょくてき", "せつ"],
+          [939, "**939._ I bought a . ( をかいました)", "________ をかいました", "セット", "ぜったい", "せっけい", "せっきょくてき"],
+          [940, "**940._ I need better ________. (もっといい ________ がひつようです)", "もっといい ________ がひつようです", "せつび", "セット", "ぜったい", "せっけい"],
+          [941, "**941._ This species is facing ________. (このしゅは ________ にめんしています)", "このしゅは ________ にめんしています", "ぜつめつ", "せつび", "セット", "ぜったい"],
+          [942, "**942._ I need to practice . ( をしなければなりません)", "________ をしなければなりません", "せつやく", "ぜつめつ", "せつび", "セット"],
+          [943, "**943._ , I will succeed. (、せいこうします)", "________、せいこうします", "ぜひ", "せつやく", "ぜつめつ", "せつび"],
+          [944, "**944._ Don't ________ me. (わたしを ________ めないでください)", "わたしを ________ めないでください", "せめる", "ぜひ", "せつやく", "ぜつめつ"],
+          [945, "**945._ I need some . ( がひつようです)", "________ がひつようです", "せわ", "せめる", "ぜひ", "せつやく"],
+          [946, "**946._ This is ________. (これは ________ です)", "これは ________ です", "ぜん", "せわ", "せめる", "ぜひ"],
+          [947, "**947._ ________ the students came. (________ のがくせいがきました)", "________ のがくせいがきました", "ぜん", "ぜん", "せわ", "せめる"],
+          [948, "**948._ ________ of the class passed. (________ がごうかくしました)", "________ がごうかくしました", "ぜんいん", "ぜん", "ぜん", "せわ"],
+          [949, "**949._ My ________ is Japanese history. (わたしの ________ はにほんのれきしです)", "わたしの ________ はにほんのれきしです", "せんこう", "ぜんいん", "ぜん", "ぜん"],
+          [950, "**950._ This is a ________ issue. (これは ________ なもんだいです)", "これは ________ なもんだいです", "ぜんこく", "せんこう", "ぜんいん", "ぜん"],
+          [951, "**951._ I met him . ( かれにあいました)", "________ かれにあいました", "せんじつ", "ぜんこく", "せんこう", "ぜんいん"],
+          [952, "**952._ The ________ is better. (________ のほうがいいです)", "________ のほうがいいです", "ぜんしゃ", "せんじつ", "ぜんこく", "せんこう"],
+          [953, "**953._ He is a great ________. (かれはすばらしい ________ です)", "かれはすばらしい ________ です", "せんしゅ", "ぜんしゃ", "せんじつ", "ぜんこく"],
+          [954, "**954._ I am making . ( しています)", "________ しています", "ぜんしん", "せんしゅ", "ぜんしゃ", "せんじつ"],
+          [955, "**955._ I ________ understand. (________ わかりません)", "________ わかりません", "ぜんぜん", "ぜんしん", "せんしゅ", "ぜんしゃ"],
+          [956, "**956._ I went to a shopping . ( にいきました)", "________ にいきました", "センター", "ぜんぜん", "ぜんしん", "せんしゅ"],
+          [957, "**957._ ________ the class is here. (________ がここにいます)", "________ がここにいます", "ぜんたい", "センター", "ぜんぜん", "ぜんしん"],
+          [958, "**958._ I made a . ( をしました)", "________ をしました", "せんたく", "ぜんたい", "センター", "ぜんぜん"],
+          [959, "**959._ , it's true. (、ほんとうです)", "________、ほんとうです", "そう", "せんたく", "ぜんたい", "センター"],
+          [960, "**960._ I saw an ________ at the zoo. (どうぶつえんで ________ をみました)", "どうぶつえんで ________ をみました", "ぞう", "そう", "せんたく", "ぜんたい"]
+        ]
+      },
+      {
+        id: 17,
+        title: "Practice 17 (Q961–1020)",
+        rangeText: "そうおん 〜 たしょう",
+        qSpan: "Q961–1020",
+        items: [
+          [961, "There is a lot of ________ in the city. (まちにはおおい ________ があります)", "まちにはおおい ________ があります", "そうおん", "ぞう", "そう", "せんたく"],
+          [962, "**962._ The ________ of the population is a concern. (じんこうの ________ がしんぱいです)", "じんこうの ________ がしんぱいです", "ぞうか", "そうおん", "ぞう", "そう"],
+          [963, "**963._ I need to learn the ________ of this machine. (このきかいの ________ をまなばなければなりません)", "このきかいの ________ をまなばなければなりません", "そうさ", "ぞうか", "そうおん", "ぞう"],
+          [964, "**964._ I need to do some . ( をしなければなりません)", "________ をしなければなりません", "そうじ", "そうさ", "ぞうか", "そうおん"],
+          [965, "**965._ I have a good ________. (いい ________ をもっています)", "いい ________ をもっています", "そうぞう", "そうじ", "そうさ", "ぞうか"],
+          [966, "**966._ I received a . ( をうけました)", "________ をうけました", "そうぞく", "そうぞう", "そうじ", "そうさ"],
+          [967, "**967._ I need to have a . ( をしなければなりません)", "________ をしなければなりません", "そうだん", "そうぞく", "そうぞう", "そうじ"],
+          [968, "**968._ I bought new ________. (あたらしい ________ をかいました)", "あたらしい ________ をかいました", "そうち", "そうだん", "そうぞく", "そうぞう"],
+          [969, "**969._ This is a ________ amount. (これは ________ なりょうです)", "これは ________ なりょうです", "そうとう", "そうち", "そうだん", "そうぞく"],
+          [970, "**970._ The ________ of this car is high. (このくるまの ________ はたかいです)", "このくるまの ________ はたかいです", "そくど", "そうとう", "そうち", "そうだん"],
+          [971, "**971._ I found it at the . ( でみつけました)", "________ でみつけました", "そこ", "そくど", "そうとう", "そうち"],
+          [972, "**972._ The ________ of the bottle is flat. (ボトルの ________ はひらたいです)", "ボトルの ________ はひらたいです", "そこ", "そこ", "そくど", "そうとう"],
+          [973, "**973._ , I decided to go. (、いくことにしました)", "________、いくことにしました", "そこで", "そこ", "そこ", "そくど"],
+          [974, "**974._ I am studying the ________ of this company. (このかいしゃの ________ をべんきょうしています)", "このかいしゃの ________ をべんきょうしています", "そしき", "そこで", "そこ", "そこ"],
+          [975, "**975._ I like Japanese food, ________ I like sushi. (にほんりょうりがすきです、________ すしがすきです)", "にほんりょうりがすきです、________ すしがすきです", "そして", "そしき", "そこで", "そこ"],
+          [976, "**976._ Please ________ water into the glass. (グラスにみずを ________ いでください)", "グラスにみずを ________ いでください", "そそぐ", "そして", "そしき", "そこで"],
+          [977, "**977._ I want to ________ my children well. (こどもをよく ________ てたいです)", "こどもをよく ________ てたいです", "そだつ", "そそぐ", "そして", "そしき"],
+          [978, "**978._ She looks ________ like her mother. (かのじょはははに ________ にています)", "かのじょはははに ________ にています", "そっくり", "そだつ", "そそぐ", "そして"],
+          [979, "**979._ I ________ closed the door. (ドアを ________ しめました)", "ドアを ________ しめました", "そっと", "そっくり", "そだつ", "そそぐ"],
+          [980, "**980._ The ________ of the shirt is long. (シャツの ________ がながいです)", "シャツの ________ がながいです", "そで", "そっと", "そっくり", "そだつ"],
+          [981, "**981._ I need to ________ my room. (へやを ________ えなければなりません)", "へやを ________ えなければなりません", "そなえる", "そで", "そっと", "そっくり"],
+          [982, "**982._ I don't like ________ book. (わたしは ________ ほんがすきじゃないです)", "わたしは ________ ほんがすきじゃないです", "その", "そなえる", "そで", "そっと"],
+          [983, "**983._ What is the ________ of this book? (このほんの ________ はなんですか？)", "このほんの ________ はなんですか？", "だい", "その", "そなえる", "そで"],
+          [984, "**984._ I love ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "たいいく", "だい", "その", "そなえる"],
+          [985, "**985._ My ________ is 36.5 degrees. (わたしの ________ は36.5どです)", "わたしの ________ は36.5どです", "たいおん", "たいいく", "だい", "その"],
+          [986, "**986._ I attended a big ________. (おおきな ________ にさんかしました)", "おおきな ________ にさんかしました", "たいかい", "たいおん", "たいいく", "だい"],
+          [987, "**987._ The ________ is polluted. (________ がおせんされています)", "________ がおせんされています", "たいき", "たいかい", "たいおん", "たいいく"],
+          [988, "**988._ I paid the . ( をはらいました)", "________ をはらいました", "だいきん", "たいき", "たいかい", "たいおん"],
+          [989, "**989._ I feel . ( をかんじます)", "________ をかんじます", "たいくつ", "だいきん", "たいき", "たいかい"],
+          [990, "**990._ I had a ________ in Tokyo. (とうきょうに ________ しました)", "とうきょうに ________ しました", "たいざい", "たいくつ", "だいきん", "たいき"],
+          [991, "**991._ The ________ is very kind. (その ________ はとてもやさしいです)", "その ________ はとてもやさしいです", "たいし", "たいざい", "たいくつ", "だいきん"],
+          [992, "**992._ That's a ________ problem. (それは ________ なもんだいです)", "それは ________ なもんだいです", "たいした", "たいし", "たいざい", "たいくつ"],
+          [993, "**993._ I need to find the . ( をみつけなければなりません)", "________ をみつけなければなりません", "たいしょう", "たいした", "たいし", "たいざい"],
+          [994, "**994._ He is a ________. (かれは ________ です)", "かれは ________ です", "だいじん", "たいしょう", "たいした", "たいし"],
+          [995, "**995._ I ________ this problem. (このもんだいに ________ します)", "このもんだいに ________ します", "たいする", "だいじん", "たいしょう", "たいした"],
+          [996, "**996._ This is a ________ war. (これは ________ です)", "これは ________ です", "たいせん", "たいする", "だいじん", "たいしょう"],
+          [997, "**997._ I ________ eat breakfast at 7 AM. (あさ7じにちょうしょくを ________ たべます)", "あさ7じにちょうしょくを ________ たべます", "たいてい", "たいせん", "たいする", "だいじん"],
+          [998, "**998._ I don't like his ________. (かれの ________ がすきじゃないです)", "かれの ________ がすきじゃないです", "たいど", "たいてい", "たいせん", "たいする"],
+          [999, "**999._ The ________ of the company is very popular. (かいしゃの ________ はとてもにんきがあります)", "かいしゃの ________ はとてもにんきがあります", "だいとうりょう", "たいど", "たいてい", "たいせん"],
+          [1000, "**1000._ ________ of the people agree. (________ のひとがどういします)", "________ のひとがどういします", "たいはん", "だいとうりょう", "たいど", "たいてい"],
+          [1001, "**1001._ I am a ________ of my class. (わたしはクラスの ________ です)", "わたしはクラスの ________ です", "だいひょう", "たいはん", "だいとうりょう", "たいど"],
+          [1002, "**1002._ ________ of the students passed. (________ のがくせいがごうかくしました)", "________ のがくせいがごうかくしました", "だいぶぶん", "だいひょう", "たいはん", "だいとうりょう"],
+          [1003, "**1003._ I have a ________. (わたしは ________ をもっています)", "わたしは ________ をもっています", "タイプライター", "だいぶぶん", "だいひょう", "たいはん"],
+          [1004, "**1004._ It was ________. (それは ________ でした)", "それは ________ でした", "たいへん", "タイプライター", "だいぶぶん", "だいひょう"],
+          [1005, "**1005._ The police made an ________. (けいさつが ________ をしました)", "けいさつが ________ をしました", "たいほ", "たいへん", "タイプライター", "だいぶぶん"],
+          [1006, "**1006._ I wear a ________ ring. (________ のゆびわをしています)", "________ のゆびわをしています", "ダイヤ", "たいほ", "たいへん", "タイプライター"],
+          [1007, "**1007._ The ________ is bright today. (きょうは ________ がまぶしいです)", "きょうは ________ がまぶしいです", "たいよう", "ダイヤ", "たいほ", "たいへん"],
+          [1008, "**1008._ The road is ________. (どうろは ________ です)", "どうろは ________ です", "たいら", "たいよう", "ダイヤ", "たいほ"],
+          [1009, "**1009._ I need a . ( がひつようです)", "________ がひつようです", "だいり", "たいら", "たいよう", "ダイヤ"],
+          [1010, "**1010._ I want to visit every ________. (すべての ________ をほうもんしたいです)", "すべての ________ をほうもんしたいです", "たいりく", "だいり", "たいら", "たいよう"],
+          [1011, "**1011._ I will ________ the enemy. (てきを ________ します)", "てきを ________ します", "たおす", "たいりく", "だいり", "たいら"],
+          [1012, "**1012._ I need a . ( がひつようです)", "________ がひつようです", "タオル", "たおす", "たいりく", "だいり"],
+          [1013, "**1013._ , I don't agree. (、さんせいしません)", "________、さんせいしません", "だが", "タオル", "たおす", "たいりく"],
+          [1014, "**1014._ We should help ________. (わたしたちは ________ をたすけるべきです)", "わたしたちは ________ をたすけるべきです", "たがい", "だが", "タオル", "たおす"],
+          [1015, "**1015._ I found a . ( をみつけました)", "________ をみつけました", "たから", "たがい", "だが", "タオル"],
+          [1016, "**1016._ , I decided to stay. (、とまることにしました)", "________、とまることにしました", "だから", "たから", "たがい", "だが"],
+          [1017, "**1017._ I am going to my . ( にいきます)", "________ にいきます", "たく", "だから", "たから", "たがい"],
+          [1018, "**1018._ , it's expensive. (、たかいです)", "________、たかいです", "だけど", "たく", "だから", "たから"],
+          [1019, "**1019._ I need to ________ the facts. (じじつを ________ めなければなりません)", "じじつを ________ めなければなりません", "たしかめる", "だけど", "たく", "だから"],
+          [1020, "**1020._ I have ________ money. (________ のおかねがあります)", "________ のおかねがあります", "たしょう", "たしかめる", "だけど", "たく"]
+        ]
+      },
+      {
+        id: 18,
+        title: "Practice 18 (Q1021–1080)",
+        rangeText: "たすける 〜 ちく",
+        qSpan: "Q1021–1080",
+        items: [
+          [1021, "I will ________ you. (あなたを ________ けます)", "あなたを ________ けます", "たすける", "たしょう", "たしかめる", "だけど"],
+          [1022, "It's . ( です)", "________ です", "ただ", "たすける", "たしょう", "たしかめる"],
+          [1023, "It's . ( です)", "________ です", "ただ", "ただ", "たすける", "たしょう"],
+          [1024, "**1024._ The ________ was long. (________ はながかったです)", "________ はながかったです", "たたかい", "ただ", "ただ", "たすける"],
+          [1025, "**1025._ I want to ________ for peace. (へいわのために ________ いたいです)", "へいわのために ________ いたいです", "たたかう", "たたかい", "ただ", "ただ"],
+          [1026, "**1026._ Please ________ the door. (ドアを ________ いてください)", "ドアを ________ いてください", "たたく", "たたかう", "たたかい", "ただ"],
+          [1027, "**1027._ I will go . ( いきます)", "________ いきます", "ただちに", "たたく", "たたかう", "たたかい"],
+          [1028, "**1028._ I ________ from my chair. (いすから ________ がりました)", "いすから ________ がりました", "たちあがる", "ただちに", "たたく", "たたかう"],
+          [1029, "**1029._ I have a good ________. (いい ________ をもっています)", "いい ________ をもっています", "たちば", "たちあがる", "ただちに", "たたく"],
+          [1030, "**1030._ Time ________. (じかんが ________ ちます)", "じかんが ________ ちます", "たつ", "たちば", "たちあがる", "ただちに"],
+          [1031, "**1031._ I will ________ my goal. (もくひょうに ________ します)", "もくひょうに ________ します", "たつする", "たつ", "たちば", "たちあがる"],
+          [1032, "**1032._ It's . ( です)", "________ です", "たった", "たつする", "たつ", "たちば"],
+          [1033, "**1033._ , I want to go. (、いきたいです)", "________、いきたいです", "だって", "たった", "たつする", "たつ"],
+          [1034, "**1034._ There is ________ time. (じかんが ________ あります)", "じかんが ________ あります", "たっぷり", "だって", "たった", "たつする"],
+          [1035, "**1035._ The ________ of the building is 50 meters. (たてものの ________ は50メートルです)", "たてものの ________ は50メートルです", "たて", "たっぷり", "だって", "たった"],
+          [1036, "**1036._ , I can't go. (、いけません)", "________、いけません", "たとえ", "たて", "たっぷり", "だって"],
+          [1037, "**1037._ I live in a ________. (わたしは ________ にすんでいます)", "わたしは ________ にすんでいます", "たに", "たとえ", "たて", "たっぷり"],
+          [1038, "**1038._ He is a ________. (かれは ________ です)", "かれは ________ です", "たにん", "たに", "たとえ", "たて"],
+          [1039, "**1039._ This is the ________ of the problem. (これがもんだいの ________ です)", "これがもんだいの ________ です", "たね", "たにん", "たに", "たとえ"],
+          [1040, "**1040._ I bought a ________ of flowers. (はなの ________ をかいました)", "はなの ________ をかいました", "たば", "たね", "たにん", "たに"],
+          [1041, "**1041._ I visited Japan three ________. (にほんにさん ________ いきました)", "にほんにさん ________ いきました", "たび", "たば", "たね", "たにん"],
+          [1042, "**1042._ I love to ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "たび", "たび", "たば", "たね"],
+          [1043, "**1043._ I ________ go to the park. (________ こうえんにいきます)", "________ こうえんにいきます", "たびたび", "たび", "たび", "たば"],
+          [1044, "**1044._ ________ it will rain. (________ あめがふるでしょう)", "________ あめがふるでしょう", "たぶん", "たびたび", "たび", "たび"],
+          [1045, "**1045._ I have a . ( をもっています)", "________ をもっています", "たま", "たぶん", "たびたび", "たび"],
+          [1046, "**1046._ The ________ is round. (________ はまるいです)", "________ はまるいです", "たま", "たま", "たぶん", "たびたび"],
+          [1047, "**1047._ I need a . ( がひつようです)", "________ がひつようです", "たま", "たま", "たま", "たぶん"],
+          [1048, "**1048._ He and I are a good ________. (かれとわたしはいい ________ です)", "かれとわたしはいい ________ です", "たま", "たま", "たま", "たま"],
+          [1049, "**1049._ I ________ met him. (________ かれにありました)", "________ かれにありました", "たまたま", "たま", "たま", "たま"],
+          [1050, "**1050._ This is ________. (これは ________ ないです)", "これは ________ ないです", "たまらない", "たまたま", "たま", "たま"],
+          [1051, "**1051._ Please . ( ってください)", "________ ってください", "だまる", "たまらない", "たまたま", "たま"],
+          [1052, "**1052._ This is ________. (これは ________ です)", "これは ________ です", "だめ", "だまる", "たまらない", "たまたま"],
+          [1053, "**1053._ I made a . ( をしました)", "________ をしました", "ためし", "だめ", "だまる", "たまらない"],
+          [1054, "**1054._ I want to ________ this. (これを ________ したいです)", "これを ________ したいです", "ためす", "ためし", "だめ", "だまる"],
+          [1055, "**1055._ I received ________ from my friend. (ともだちから ________ をうけました)", "ともだちから ________ をうけました", "たより", "ためす", "ためし", "だめ"],
+          [1056, "**1056._ I ________ my parents. (りょうしんを ________ っています)", "りょうしんを ________ っています", "たよる", "たより", "ためす", "ためし"],
+          [1057, "**1057._ I need ________ to help me. (________ かたすけてほしいです)", "________ かたすけてほしいです", "だれか", "たよる", "たより", "ためす"],
+          [1058, "**1058._ I fell down the . ( をころびました)", "________ をころびました", "だん", "だれか", "たよる", "たより"],
+          [1059, "**1059._ I need one . ( がひつようです)", "________ がひつようです", "たんい", "だん", "だれか", "たよる"],
+          [1060, "**1060._ I don't know this ________. (この ________ をしりません)", "この ________ をしりません", "たんご", "たんい", "だん", "だれか"],
+          [1061, "**1061._ He is a young ________. (かれはわかい ________ です)", "かれはわかい ________ です", "だんし", "たんご", "たんい", "だん"],
+          [1062, "**1062._ This is ________. (これは ________ です)", "これは ________ です", "たんじゅん", "だんし", "たんご", "たんい"],
+          [1063, "**1063._ The ________ of the baby was a happy event. (あかちゃんの ________ はうれしいできごとでした)", "あかちゃんの ________ はうれしいできごとでした", "たんじょう", "たんじゅん", "だんし", "たんご"],
+          [1064, "**1064._ I like to ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "ダンス", "たんじょう", "たんじゅん", "だんし"],
+          [1065, "**1065._ I am part of a ________. (わたしは ________ のいちいんです)", "わたしは ________ のいちいんです", "だんたい", "ダンス", "たんじょう", "たんじゅん"],
+          [1066, "**1066._ I am ________ of this project. (わたしはこのプロジェクトの ________ です)", "わたしはこのプロジェクトの ________ です", "たんとう", "だんたい", "ダンス", "たんじょう"],
+          [1067, "**1067._ This is a ________ mistake. (これは ________ なまちがいです)", "これは ________ なまちがいです", "たんなる", "たんとう", "だんたい", "ダンス"],
+          [1068, "**1068._ It's ________ a dream. (それは ________ ゆめです)", "それは ________ ゆめです", "たんに", "たんなる", "たんとう", "だんたい"],
+          [1069, "**1069._ I live on ________. (わたしは ________ にすんでいます)", "わたしは ________ にすんでいます", "ち", "たんに", "たんなる", "たんとう"],
+          [1070, "**1070._ I have a high ________. (たかい ________ をもっています)", "たかい ________ をもっています", "ちい", "ち", "たんに", "たんなる"],
+          [1071, "**1071._ I live in this ________. (わたしはこの ________ にすんでいます)", "わたしはこの ________ にすんでいます", "ちいき", "ちい", "ち", "たんに"],
+          [1072, "**1072._ I love ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "チーズ", "ちいき", "ちい", "ち"],
+          [1073, "**1073._ I am part of a ________. (わたしは ________ のいちいんです)", "わたしは ________ のいちいんです", "チーム", "チーズ", "ちいき", "ちい"],
+          [1074, "**1074._ I have great ________. (おおいな ________ をもっています)", "おおいな ________ をもっています", "ちえ", "チーム", "チーズ", "ちいき"],
+          [1075, "**1075._ I park my car ________. (くるまを ________ にとめます)", "くるまを ________ にとめます", "ちか", "ちえ", "チーム", "チーズ"],
+          [1076, "**1076._ There is a ________ in opinion. (いけんの ________ があります)", "いけんの ________ があります", "ちがい", "ちか", "ちえ", "チーム"],
+          [1077, "**1077._ He is ________ late. (かれは ________ おくれる)", "かれは ________ おくれる", "ちがいない", "ちがい", "ちか", "ちえ"],
+          [1078, "**1078._ , I've been busy. (、いそがしいです)", "________、いそがしいです", "ちかごろ", "ちがいない", "ちがい", "ちか"],
+          [1079, "**1079._ I live on ________. (わたしは ________ にすんでいます)", "わたしは ________ にすんでいます", "ちきゅう", "ちかごろ", "ちがいない", "ちがい"],
+          [1080, "**1080._ I live in this ________. (わたしはこの ________ にすんでいます)", "わたしはこの ________ にすんでいます", "ちく", "ちきゅう", "ちかごろ", "ちがいない"]
+        ]
+      },
+      {
+        id: 19,
+        title: "Practice 19 (Q1081–1120)",
+        rangeText: "ちこく 〜 つきあい",
+        qSpan: "Q1081–1120",
+        items: [
+          [1081, "I was ________ for the meeting. (かいぎに ________ しました)", "かいぎに ________ しました", "ちこく", "ちく", "ちきゅう", "ちかごろ"],
+          [1082, "**1082._ The ________ of the prefecture is very popular. (そのけんの ________ はとてもにんきがあります)", "そのけんの ________ はとてもにんきがあります", "ちじ", "ちこく", "ちく", "ちきゅう"],
+          [1083, "**1083._ I need more ________. (もっと ________ がひつようです)", "もっと ________ がひつようです", "ちしき", "ちじ", "ちこく", "ちく"],
+          [1084, "**1084._ My ________ is a doctor. (わたしの ________ はいしゃです)", "わたしの ________ はいしゃです", "ちちおや", "ちしき", "ちじ", "ちこく"],
+          [1085, "**1085._ I have high ________. (たかい ________ をもっています)", "たかい ________ をもっています", "ちのう", "ちちおや", "ちしき", "ちじ"],
+          [1086, "**1086._ I can see the . ( がみえます)", "________ がみえます", "ちへいせん", "ちのう", "ちちおや", "ちしき"],
+          [1087, "**1087._ I live in this ________. (わたしはこの ________ にすんでいます)", "わたしはこの ________ にすんでいます", "ちほう", "ちへいせん", "ちのう", "ちちおや"],
+          [1088, "**1088._ I drink ________. (わたしは ________ をのみます)", "わたしは ________ をのみます", "ちゃ", "ちほう", "ちへいせん", "ちのう"],
+          [1089, "**1089._ I need a . ( がひつようです)", "________ がひつようです", "チャンス", "ちゃ", "ちほう", "ちへいせん"],
+          [1090, "**1090._ Please do it . ( やってください)", "________ やってください", "ちゃんと", "チャンス", "ちゃ", "ちほう"],
+          [1091, "**1091._ I live in the ________ of the city. (わたしはまちの ________ にすんでいます)", "わたしはまちの ________ にすんでいます", "ちゅう", "ちゃんと", "チャンス", "ちゃ"],
+          [1092, "**1092._ I need to write a . ( をかかなければなりません)", "________ をかかなければなりません", "ちゅう", "ちゅう", "ちゃんと", "チャンス"],
+          [1093, "**1093._ The ________ of the city is very busy. (まちの ________ はいそがしいです)", "まちの ________ はいそがしいです", "ちゅうおう", "ちゅう", "ちゅう", "ちゃんと"],
+          [1094, "**1094._ I go to ________ school. (わたしは ________ がっこうにかよっています)", "わたしは ________ がっこうにかよっています", "ちゅうがく", "ちゅうおう", "ちゅう", "ちゅう"],
+          [1095, "**1095._ I bought a ________ car. (________ のくるまをかいました)", "________ のくるまをかいました", "ちゅうこ", "ちゅうがく", "ちゅうおう", "ちゅう"],
+          [1096, "**1096._ The game was ________. (ゲームが ________ になりました)", "ゲームが ________ になりました", "ちゅうし", "ちゅうこ", "ちゅうがく", "ちゅうおう"],
+          [1097, "**1097._ I need to ________ my car. (くるまを ________ しゃしなければなりません)", "くるまを ________ しゃしなければなりません", "ちゅうしゃ", "ちゅうし", "ちゅうこ", "ちゅうがく"],
+          [1098, "**1098._ I ate ________. (わたしは ________ をたべました)", "わたしは ________ をたべました", "ちゅうしょく", "ちゅうしゃ", "ちゅうし", "ちゅうこ"],
+          [1099, "**1099._ This is the ________ of the problem. (これがもんだいの ________ です)", "これがもんだいの ________ です", "ちゅうしん", "ちゅうしょく", "ちゅうしゃ", "ちゅうし"],
+          [1100, "**1100._ I need to pay ________ to this. (これに ________ をはらわなければなりません)", "これに ________ をはらわなければなりません", "ちゅうもく", "ちゅうしん", "ちゅうしょく", "ちゅうしゃ"],
+          [1101, "**1101._ I want to ________ this. (これを ________ もんしたいです)", "これを ________ もんしたいです", "ちゅうもん", "ちゅうもく", "ちゅうしん", "ちゅうしょく"],
+          [1102, "**1102._ I need a . ( がひつようです)", "________ がひつようです", "ちょうき", "ちゅうもん", "ちゅうもく", "ちゅうしん"],
+          [1103, "**1103._ I need to do some . ( をしなければなりません)", "________ をしなければなりません", "ちょうさ", "ちょうき", "ちゅうもん", "ちゅうもく"],
+          [1104, "**1104._ I'm in a good ________ today. (きょうはいい ________ です)", "きょうはいい ________ です", "ちょうし", "ちょうさ", "ちょうき", "ちゅうもん"],
+          [1105, "**1105._ I reached the . ( にたっしました)", "________ にたっしました", "ちょうじょう", "ちょうし", "ちょうさ", "ちょうき"],
+          [1106, "**1106._ Please ________ for me. (わたしに ________ だいください)", "わたしに ________ だいください", "ちょうだい", "ちょうじょう", "ちょうし", "ちょうさ"],
+          [1107, "**1107._ I have ________ in the bank. (ぎんこうに ________ があります)", "ぎんこうに ________ があります", "ちょきん", "ちょうだい", "ちょうじょう", "ちょうし"],
+          [1108, "**1108._ I need ________ access. (________ なアクセスがひつようです)", "________ なアクセスがひつようです", "ちょくせつ", "ちょきん", "ちょうだい", "ちょうじょう"],
+          [1109, "**1109._ I am a famous ________. (わたしはゆうめいな ________ です)", "わたしはゆうめいな ________ です", "ちょしゃ", "ちょくせつ", "ちょきん", "ちょうだい"],
+          [1110, "**1110._ , I finished it. (、おわりました)", "________、おわりました", "ついに", "ちょしゃ", "ちょくせつ", "ちょきん"],
+          [1111, "**1111._ I need . ( がひつようです)", "________ がひつようです", "つうか", "ついに", "ちょしゃ", "ちょくせつ"],
+          [1112, "**1112._ I ________ to school. (がっこうに ________ がくします)", "がっこうに ________ がくします", "つうがく", "つうか", "ついに", "ちょしゃ"],
+          [1113, "**1113._ I need . ( がひつようです)", "________ がひつようです", "つうこう", "つうがく", "つうか", "ついに"],
+          [1114, "**1114._ This road ________ to the station. (このどうろはえきに ________ じます)", "このどうろはえきに ________ じます", "つうじる", "つうこう", "つうがく", "つうか"],
+          [1115, "**1115._ I need to send a . ( をおくらなければなりません)", "________ をおくらなければなりません", "つうしん", "つうじる", "つうこう", "つうがく"],
+          [1116, "**1116._ The criminal was ________. (はんにんが ________ まりました)", "はんにんが ________ まりました", "つかまる", "つうしん", "つうじる", "つうこう"],
+          [1117, "**1117._ I ________ the opportunity. (きかいを ________ みました)", "きかいを ________ みました", "つかむ", "つかまる", "つうしん", "つうじる"],
+          [1118, "**1118._ I feel . ( をかんじます)", "________ をかんじます", "つかれ", "つかむ", "つかまる", "つうしん"],
+          [1119, "**1119._ The ________ is beautiful tonight. (こんやの ________ はうつくしいです)", "こんやの ________ はうつくしいです", "つき", "つかれ", "つかむ", "つかまる"],
+          [1120, "**1120._ I enjoy ________ with my friends. (ともだちとの ________ をたのしんでいます)", "ともだちとの ________ をたのしんでいます", "つきあい", "つき", "つかれ", "つかむ"]
+        ]
+      },
+      {
+        id: 20,
+        title: "Practice 20 (Q1121–1180)",
+        rangeText: "つぎつぎ 〜 とう",
+        qSpan: "Q1121–1180",
+        items: [
+          [1121, ", I will explain. (、せつめいします)", "________、せつめいします", "つぎつぎ", "つきあい", "つき", "つかれ"],
+          [1122, "**1122._ I ________ my new job. (あたらしいしごとに ________ きました)", "あたらしいしごとに ________ きました", "つく", "つぎつぎ", "つきあい", "つき"],
+          [1123, "**1123._ Please ________ water into the glass. (グラスにみずを ________ いでください)", "グラスにみずを ________ いでください", "つぐ", "つく", "つぎつぎ", "つきあい"],
+          [1124, "**1124._ Please ________ this stamp to the envelope. (このきってをふうとうに ________ けてください)", "このきってをふうとうに ________ けてください", "つける", "つぐ", "つく", "つぎつぎ"],
+          [1125, "**1125._ I need to dig in the . ( をほらなければなりません)", "________ をほらなければなりません", "つち", "つける", "つぐ", "つく"],
+          [1126, "**1126._ The ________ of the story is interesting. (ものがたりの ________ がおもしろいです)", "ものがたりの ________ がおもしろいです", "つづき", "つち", "つける", "つぐ"],
+          [1127, "**1127._ I received a . ( をうけとりました)", "________ をうけとりました", "つつみ", "つづき", "つち", "つける"],
+          [1128, "**1128._ I have a ________ to do. (しなければならない ________ があります)", "しなければならない ________ があります", "つとめ", "つつみ", "つづき", "つち"],
+          [1129, "**1129._ I have a . ( があります)", "________ があります", "つとめ", "つとめ", "つつみ", "つづき"],
+          [1130, "**1130._ Please ________ the two ropes. (ふたつのロープを ________ いでください)", "ふたつのロープを ________ いでください", "つなぐ", "つとめ", "つとめ", "つつみ"],
+          [1131, "**1131._ I ________ try my best. (わたしは ________ がんばります)", "わたしは ________ がんばります", "つねに", "つなぐ", "つとめ", "つとめ"],
+          [1132, "**1132._ The bird spread its ________. (とりは ________ をひろげました)", "とりは ________ をひろげました", "つばさ", "つねに", "つなぐ", "つとめ"],
+          [1133, "**1133._ , I need more time. (、もっとじかんがひつようです)", "________、もっとじかんがひつようです", "つまり", "つばさ", "つねに", "つなぐ"],
+          [1134, "**1134._ He committed a ________. (かれは ________ をおかしました)", "かれは ________ をおかしました", "つみ", "つまり", "つばさ", "つねに"],
+          [1135, "**1135._ Please ________ your clothes into the suitcase. (スーツケースにふくを ________ めてください)", "スーツケースにふくを ________ めてください", "つめる", "つみ", "つまり", "つばさ"],
+          [1136, "**1136._ The snow ________. (ゆきが ________ っています)", "ゆきが ________ っています", "つもる", "つめる", "つみ", "つまり"],
+          [1137, "**1137._ It's the . ( です)", "________ です", "つゆ", "つもる", "つめる", "つみ"],
+          [1138, "**1138._ This is ________. (これは ________ いです)", "これは ________ いです", "つらい", "つゆ", "つもる", "つめる"],
+          [1139, "**1139._ I enjoy ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "つり", "つらい", "つゆ", "つもる"],
+          [1140, "**1140._ I went with a . ( といっしょにいきました)", "________ といっしょにいきました", "つれ", "つり", "つらい", "つゆ"],
+          [1141, "**1141._ I ________ the station. (えきを ________ ました)", "えきを ________ ました", "で", "つれ", "つり", "つらい"],
+          [1142, "**1142._ I had a ________ with my friend. (ともだちとの ________ がありました)", "ともだちとの ________ がありました", "であい", "で", "つれ", "つり"],
+          [1143, "**1143._ I ________ an old friend. (ふるいともだちに ________ いました)", "ふるいともだちに ________ いました", "であう", "であい", "で", "つれ"],
+          [1144, "**1144._ I made a . ( をしました)", "________ をしました", "ていあん", "であう", "であい", "で"],
+          [1145, "**1145._ I have a ________ ticket. (________ のきっぷをもっています)", "________ のきっぷをもっています", "ていき", "ていあん", "であう", "であい"],
+          [1146, "**1146._ I met . ( しました)", "________ しました", "ていこう", "ていき", "ていあん", "であう"],
+          [1147, "**1147._ I need to ________ my report. (レポートを ________ しゅつしなければなりません)", "レポートを ________ しゅつしなければなりません", "ていしゅつ", "ていこう", "ていき", "ていあん"],
+          [1148, "**1148._ To some ________, I agree. (ある ________ はどういします)", "ある ________ はどういします", "ていど", "ていしゅつ", "ていこう", "ていき"],
+          [1149, "**1149._ I got off at the bus ________. (バスの ________ でおりました)", "バスの ________ でおりました", "ていりゅうじょ", "ていど", "ていしゅつ", "ていこう"],
+          [1150, "**1150._ I have a ________ tonight. (こんや ________ があります)", "こんや ________ があります", "デート", "ていりゅうじょ", "ていど", "ていしゅつ"],
+          [1151, "**1151._ I need to defeat my ________. (てきをたおさなければなりません)", "________ をたおさなければなりません", "てき", "デート", "ていりゅうじょ", "ていど"],
+          [1152, "**1152._ I had a strange ________. (へんな ________ がありました)", "へんな ________ がありました", "できごと", "てき", "デート", "ていりゅうじょ"],
+          [1153, "**1153._ This job ________ me well. (このしごとはわたしに ________ しています)", "このしごとはわたしに ________ しています", "てきする", "できごと", "てき", "デート"],
+          [1154, "**1154._ This is a ________ solution. (これは ________ なかいけつです)", "これは ________ なかいけつです", "てきせつ", "てきする", "できごと", "てき"],
+          [1155, "**1155._ I need a ________ amount. (________ なりょうがひつようです)", "________ なりょうがひつようです", "てきど", "てきせつ", "てきする", "できごと"],
+          [1156, "**1156._ I want to ________ this rule. (このきそくを ________ ようしたいです)", "このきそくを ________ ようしたいです", "てきよう", "てきど", "てきせつ", "てきする"],
+          [1157, "**1157._ I ________ speak Japanese. (にほんごが ________ きます)", "にほんごが ________ きます", "できる", "てきよう", "てきど", "てきせつ"],
+          [1158, "**1158._ Please study . ( べんきょうしてください)", "________ べんきょうしてください", "できるだけ", "できる", "てきよう", "てきど"],
+          [1159, "**1159._ , I will help you. (、あなたをたすけます)", "________、あなたをたすけます", "できれば", "できるだけ", "できる", "てきよう"],
+          [1160, "**1160._ I saw a magic ________. (てじなをみました)", "________ をみました", "てじな", "できれば", "できるだけ", "できる"],
+          [1161, "**1161._ , I must go. (、いかなければなりません)", "________、いかなければなりません", "ですから", "てじな", "できれば", "できるだけ"],
+          [1162, "**1162._ I need some . ( がひつようです)", "________ がひつようです", "てつ", "ですから", "てじな", "できれば"],
+          [1163, "**1163._ I study ________. (わたしは ________ をべんきょうしています)", "わたしは ________ をべんきょうしています", "てつがく", "てつ", "ですから", "てじな"],
+          [1164, "**1164._ I need a . ( がひつようです)", "________ がひつようです", "てつだい", "てつがく", "てつ", "ですから"],
+          [1165, "**1165._ I need to be ________ in my work. (しごとに ________ しなければなりません)", "しごとに ________ しなければなりません", "てってい", "てつだい", "てつがく", "てつ"],
+          [1166, "**1166._ I work for a ________ company. (わたしは ________ のかいしゃにはたらいています)", "わたしは ________ のかいしゃにはたらいています", "てつどう", "てってい", "てつだい", "てつがく"],
+          [1167, "**1167._ I had a ________ night. (________ をしました)", "________ をしました", "てつや", "てつどう", "てってい", "てつだい"],
+          [1168, "**1168._ , I will go. (、いきます)", "________、いきます", "では", "てつや", "てつどう", "てってい"],
+          [1169, "**1169._ I need more ________. (もっと ________ がひつようです)", "もっと ________ がひつようです", "てま", "では", "てつや", "てつどう"],
+          [1170, "**1170._ I want to go, ________ it's expensive. (いきたいです、________ たかいです)", "いきたいです、________ たかいです", "でも", "てま", "では", "てつや"],
+          [1171, "**1171._ I went to a . ( にいきました)", "________ にいきました", "デモ", "でも", "てま", "では"],
+          [1172, "**1172._ This is a ________ example. (これは ________ なれいです)", "これは ________ なれいです", "てんけい", "デモ", "でも", "てま"],
+          [1173, "**1173._ The ________ is bad today. (きょうの ________ はわるいです)", "きょうの ________ はわるいです", "てんこう", "てんけい", "デモ", "でも"],
+          [1174, "**1174._ I study ________. (わたしは ________ をべんきょうしています)", "わたしは ________ をべんきょうしています", "でんし", "てんこう", "てんけい", "デモ"],
+          [1175, "**1175._ I need a . ( がひつようです)", "________ がひつようです", "テント", "でんし", "てんこう", "てんけい"],
+          [1176, "**1176._ I respect ________. (わたしは ________ をそんけいしています)", "わたしは ________ をそんけいしています", "でんとう", "テント", "でんし", "てんこう"],
+          [1177, "**1177._ I love ________. (わたしは ________ がすきです)", "わたしは ________ がすきです", "てんねん", "でんとう", "テント", "でんし"],
+          [1178, "**1178._ I've been there three ________. (そこにさん ________ いきました)", "そこにさん ________ いきました", "ど", "てんねん", "でんとう", "テント"],
+          [1179, "**1179._ I have a . ( があります)", "________ があります", "とい", "ど", "てんねん", "でんとう"],
+          [1180, "**1180._ I am a member of this ________. (わたしはこの ________ のいちいんです)", "わたしはこの ________ のいちいんです", "とう", "とい", "ど", "てんねん"]
+        ]
+      }
+    ];
+
+    // ==================== PERSISTENCE & STATE ====================
+    const STORAGE_KEY = 'n3_vocab_11_20_v1';
+    let state = loadState();
+    let activeSetId = 11;
+    let studyModeActive = false;
+    let shuffledCache = {};
+    let pendingDialogAction = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not save progress to localStorage:', err);
+      }
+    }
+
+    function getSetRecord(setId) {
+      if (!state[setId]) {
+        state[setId] = { answers: {}, bestScore: 0 };
+      }
+      if (!state[setId].answers) {
+        state[setId].answers = {};
+      }
+      if (typeof state[setId].bestScore !== 'number') {
+        state[setId].bestScore = 0;
+      }
+      return state[setId];
+    }
+
+    // Fisher-Yates shuffle so correct answer isn't always option 'a'
+    function shuffleChoices(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledSet(setObj, force = false) {
+      if (!shuffledCache[setObj.id] || force) {
+        const qMap = {};
+        setObj.items.forEach(row => {
+          const [qNum, , , optA, optB, optC, optD] = row;
+          qMap[qNum] = {
+            choices: shuffleChoices([optA, optB, optC, optD]),
+            correctAnswer: optA
+          };
+        });
+        shuffledCache[setObj.id] = qMap;
+      }
+      return shuffledCache[setObj.id];
+    }
+
+    // ==================== CLEANING & FORMATTING HELPERS ====================
+    function cleanLeadingArtifacts(text) {
+      return String(text || '')
+        .replace(/^\*{0,2}\s*(\d+)\._\s*/, '$1. ')
+        .replace(/\(\s*\)/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatEnglishPrompt(rawPrompt) {
+      const cleaned = cleanLeadingArtifacts(rawPrompt);
+      return escapeHtml(cleaned).replace(
+        /_{2,}/g,
+        '<span class="inline-block px-3 border-b-2 border-crimson/50 text-crimson font-semibold mx-0.5">____</span>'
+      );
+    }
+
+    function formatJapaneseSentence(rawJp, correctAnswer, selectedAnswer) {
+      const cleanedJp = cleanLeadingArtifacts(rawJp);
+      const isAnswered = selectedAnswer !== undefined;
+      const isCorrect = isAnswered && selectedAnswer === correctAnswer;
+      const blankPattern = /_{2,}/;
+      const hasBlank = blankPattern.test(cleanedJp);
+
+      let slotHtml = '';
+      if (isAnswered) {
+        if (isCorrect) {
+          slotHtml = `<span class="inline-block px-2.5 py-0.5 mx-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-matcha font-bold">${escapeHtml(selectedAnswer)}</span>`;
+        } else {
+          slotHtml = `<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-red-100 text-red-900 border border-red-300 line-through">${escapeHtml(selectedAnswer)}</span><span class="inline-block px-2.5 py-0.5 mx-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-matcha font-bold">${escapeHtml(correctAnswer)}</span>`;
+        }
+      } else if (studyModeActive) {
+        slotHtml = `<span class="inline-block px-2.5 py-0.5 mx-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-matcha font-bold">${escapeHtml(correctAnswer)}</span>`;
+      } else {
+        slotHtml = `<span class="inline-block px-4 py-0.5 mx-0.5 rounded-lg bg-crimson/10 border-b-2 border-crimson text-crimson font-bold tracking-widest">＿＿＿＿</span>`;
+      }
+
+      if (hasBlank) {
+        return escapeHtml(cleanedJp).replace(blankPattern, slotHtml);
+      }
+      return `${escapeHtml(cleanedJp)} <span class="inline-flex items-center gap-1.5 ml-1 text-sm align-middle">${slotHtml}</span>`;
+    }
+
+    // ==================== TOAST & DIALOG ====================
+    function notifyToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(el._hideTimer);
+      el._hideTimer = setTimeout(() => {
+        el.classList.add('translate-y-20', 'opacity-0');
+      }, 2300);
+    }
+
+    function openConfirmDialog(title, message, onConfirm) {
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMessage').textContent = message;
+      pendingDialogAction = onConfirm;
+      document.getElementById('confirmDialog').classList.remove('hidden');
+    }
+
+    function closeConfirmDialog() {
+      document.getElementById('confirmDialog').classList.add('hidden');
+      pendingDialogAction = null;
+    }
+
+    document.getElementById('dialogCancelBtn').addEventListener('click', closeConfirmDialog);
+    document.getElementById('dialogConfirmBtn').addEventListener('click', () => {
+      if (typeof pendingDialogAction === 'function') pendingDialogAction();
+      closeConfirmDialog();
+    });
+
+    // ==================== STATS & ROUTING ====================
+    function computeSetStats(setObj) {
+      const rec = getSetRecord(setObj.id);
+      const total = setObj.items.length;
+      let answered = 0;
+      let correct = 0;
+
+      setObj.items.forEach(row => {
+        const [qNum, , , optA] = row;
+        const ans = rec.answers[qNum];
+        if (ans !== undefined) {
+          answered++;
+          if (ans === optA) correct++;
+        }
+      });
+
+      if (correct > rec.bestScore) {
+        rec.bestScore = correct;
+        saveState();
+      }
+
+      return { total, answered, correct, bestScore: rec.bestScore };
+    }
+
+    function showFrontPage(clearHash = true) {
+      if (clearHash && window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      document.getElementById('exercisePage').classList.add('hidden');
+      document.getElementById('frontPage').classList.remove('hidden');
+      document.getElementById('setDropdown').value = "";
+      renderFrontPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPracticeSet(setId, pushHash = true) {
+      const parsedId = Number(setId);
+      const setObj = VOCAB_SETS_11_20.find(s => s.id === parsedId);
+      if (!setObj) return;
+
+      activeSetId = setObj.id;
+      studyModeActive = false;
+      syncStudyModeButton();
+      buildShuffledSet(setObj, true);
+
+      if (pushHash) {
+        window.location.hash = `practice-${activeSetId}`;
+      }
+
+      document.getElementById('frontPage').classList.add('hidden');
+      document.getElementById('exercisePage').classList.remove('hidden');
+      document.getElementById('quickSetSwitcher').value = String(activeSetId);
+
+      renderExercisePage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncFromHash() {
+      const h = window.location.hash || '';
+      const m = h.match(/^#practice-(\d+)$/i);
+      if (m) {
+        const id = Number(m[1]);
+        if (id >= 11 && id <= 20) {
+          openPracticeSet(id, false);
+          return;
+        }
+      }
+      showFrontPage(false);
+    }
+
+    // ==================== RENDER FRONT PAGE ====================
+    function renderFrontPage() {
+      const dropdown = document.getElementById('setDropdown');
+      const grid = document.getElementById('setCardsGrid');
+
+      dropdown.innerHTML = '<option value="" disabled selected>Select Practice Set (11–20)</option>';
+      grid.innerHTML = '';
+
+      let totalQuestions = 0;
+      let totalAnswered = 0;
+      let totalBestCorrect = 0;
+
+      VOCAB_SETS_11_20.forEach(setObj => {
+        const stats = computeSetStats(setObj);
+        totalQuestions += stats.total;
+        totalAnswered += stats.answered;
+        totalBestCorrect += stats.bestScore;
+
+        const option = document.createElement('option');
+        option.value = setObj.id;
+        const bestInfo = stats.bestScore > 0 ? ` — Best: ${stats.bestScore}/${stats.total}` : '';
+        option.textContent = `${setObj.title} (${setObj.rangeText})${bestInfo}`;
+        dropdown.appendChild(option);
+
+        const pct = Math.round((stats.answered / stats.total) * 100);
+        const statusPill =
+          stats.answered === stats.total
+            ? '<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">Completed</span>'
+            : stats.answered > 0
+            ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">${pct}%</span>`
+            : `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stoneMuted">${stats.total} Qs</span>`;
+
+        const card = document.createElement('div');
+        card.className = "group bg-white rounded-2xl p-5 border border-stone-200/90 hover:border-crimson shadow-2xs hover:shadow-md transition flex flex-col justify-between cursor-pointer";
+        card.onclick = () => openPracticeSet(setObj.id);
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-crimson/10 text-crimson group-hover:bg-crimson group-hover:text-white font-bold text-sm flex items-center justify-center transition shrink-0">
+                  ${setObj.id}
+                </span>
+                <div>
+                  <h4 class="font-bold text-ink group-hover:text-crimson transition jp-font text-base">
+                    ${escapeHtml(setObj.title)}
+                  </h4>
+                  <p class="text-xs text-stoneMuted mt-0.5">
+                    Range: <span class="jp-font font-medium text-stone-700">${escapeHtml(setObj.rangeText)}</span> • ${stats.total} questions
+                  </p>
+                </div>
+              </div>
+              ${statusPill}
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-stone-100">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-stoneMuted">
+                Best Score: <strong class="text-ink">${stats.bestScore} / ${stats.total}</strong>
+                <span class="text-stone-400 ml-1">(${stats.answered}/${stats.total} answered)</span>
+              </span>
+              <span class="font-semibold text-crimson group-hover:translate-x-0.5 transition">Practice →</span>
+            </div>
+            <div class="w-full bg-stone-100 rounded-full h-1.5 overflow-hidden">
+              <div class="bg-indigoSubtle h-1.5 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      const overallPct = totalQuestions > 0 ? Math.round((totalAnswered / totalQuestions) * 100) : 0;
+      document.getElementById('overallAnsweredText').textContent =
+        `${totalAnswered} / ${totalQuestions} Answered (${overallPct}%)`;
+      document.getElementById('overallBestText').textContent = String(totalBestCorrect);
+      document.getElementById('overallProgressBar').style.width = `${overallPct}%`;
+    }
+
+    // ==================== RENDER EXERCISE PAGE ====================
+    function populateQuickSwitcher() {
+      const switcher = document.getElementById('quickSetSwitcher');
+      switcher.innerHTML = '';
+      VOCAB_SETS_11_20.forEach(setObj => {
+        const opt = document.createElement('option');
+        opt.value = setObj.id;
+        opt.textContent = `${setObj.title} · ${setObj.rangeText}`;
+        switcher.appendChild(opt);
+      });
+    }
+
+    function syncStudyModeButton() {
+      const btn = document.getElementById('studyModeBtn');
+      const txt = document.getElementById('studyModeBtnText');
+      if (studyModeActive) {
+        btn.classList.remove('bg-stone-800', 'text-stone-100', 'border-stone-600');
+        btn.classList.add('bg-matcha', 'text-white', 'border-matcha');
+        txt.textContent = 'Study Mode: On';
+      } else {
+        btn.classList.add('bg-stone-800', 'text-stone-100', 'border-stone-600');
+        btn.classList.remove('bg-matcha', 'text-white', 'border-matcha');
+        txt.textContent = 'Study Mode: Off';
+      }
+    }
+
+    function updateExerciseMetrics(setObj) {
+      const stats = computeSetStats(setObj);
+      const pct = Math.round((stats.answered / stats.total) * 100);
+
+      document.getElementById('liveCorrectCount').textContent = String(stats.correct);
+      document.getElementById('liveTotalCount').textContent = String(stats.total);
+      document.getElementById('liveAnsweredCount').textContent = String(stats.answered);
+      document.getElementById('setProgressBar').style.width = `${pct}%`;
+      document.getElementById('setBestScoreBadge').textContent = `Best Score: ${stats.bestScore} / ${stats.total}`;
+    }
+
+    function renderExercisePage() {
+      const setObj = VOCAB_SETS_11_20.find(s => s.id === activeSetId);
+      if (!setObj) return;
+
+      document.getElementById('exerciseHeading').textContent = `${setObj.title} (${setObj.rangeText})`;
+      document.getElementById('headerSetSubtitle').textContent = `${setObj.title} • ${setObj.rangeText}`;
+      updateExerciseMetrics(setObj);
+
+      const rec = getSetRecord(setObj.id);
+      const qMap = buildShuffledSet(setObj, false);
+      const list = document.getElementById('questionsList');
+      list.innerHTML = '';
+
+      const letters = ['a', 'b', 'c', 'd'];
+
+      setObj.items.forEach(row => {
+        const [qNum, engPrompt, jpSentence] = row;
+        const { choices, correctAnswer } = qMap[qNum];
+        const selectedAnswer = rec.answers[qNum];
+        const isAnswered = selectedAnswer !== undefined;
+        const isCorrect = isAnswered && selectedAnswer === correctAnswer;
+
+        const card = document.createElement('article');
+        card.className = `bg-white rounded-2xl p-5 sm:p-6 border transition shadow-2xs ${
+          isAnswered
+            ? isCorrect
+              ? 'border-emerald-300 bg-emerald-50/20'
+              : 'border-red-300 bg-red-50/20'
+            : 'border-stone-200/90'
+        }`;
+
+        const choiceButtonsHtml = choices
+          .map((choiceText, idx) => {
+            let btnStyle = 'bg-ivory hover:bg-stone-100 border-stone-200 text-ink hover:border-crimson/50';
+            let badgeStyle = 'bg-white border-stone-300 text-stoneMuted';
+            let badgeText = `${letters[idx]}.`;
+
+            if (isAnswered) {
+              if (choiceText === correctAnswer) {
+                btnStyle = 'bg-emerald-50 border-matcha text-emerald-950 font-bold ring-1 ring-matcha';
+                badgeStyle = 'bg-matcha border-matcha text-white';
+                badgeText = '✓';
+              } else if (choiceText === selectedAnswer) {
+                btnStyle = 'bg-red-50 border-crimson text-red-950 font-semibold';
+                badgeStyle = 'bg-crimson border-crimson text-white';
+                badgeText = '✕';
+              } else {
+                btnStyle = 'bg-stone-50 border-stone-200 text-stone-400 opacity-70';
+                badgeStyle = 'bg-stone-100 border-stone-200 text-stone-400';
+              }
+            } else if (studyModeActive && choiceText === correctAnswer) {
+              btnStyle = 'bg-emerald-50/80 border-matcha text-emerald-950 font-bold ring-1 ring-matcha/60';
+              badgeStyle = 'bg-matcha border-matcha text-white';
+              badgeText = '✓';
+            }
+
+            return `
+              <button
+                type="button"
+                data-qnum="${qNum}"
+                data-choice="${escapeHtml(choiceText)}"
+                ${isAnswered ? 'disabled' : ''}
+                class="option-btn flex items-center gap-3 w-full text-left px-4 py-3 rounded-xl border-2 transition ${btnStyle} ${
+              isAnswered ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'
+            }"
+              >
+                <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeStyle}">
+                  ${badgeText}
+                </span>
+                <span class="jp-font text-base sm:text-lg">${escapeHtml(choiceText)}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        const statusTag = isAnswered
+          ? isCorrect
+            ? '<span class="text-xs font-bold text-matcha bg-emerald-100 px-2.5 py-1 rounded-lg">✓ Correct</span>'
+            : `<span class="text-xs font-bold text-crimson bg-red-100 px-2.5 py-1 rounded-lg">✕ Correct: ${escapeHtml(correctAnswer)}</span>`
+          : '';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-crimson text-white text-xs font-bold">
+              Q${qNum}
+            </span>
+            ${statusTag}
+          </div>
+
+          <p class="text-sm sm:text-base font-medium text-stone-700 mb-1.5 leading-relaxed">
+            ${formatEnglishPrompt(engPrompt)}
+          </p>
+
+          <p class="jp-font text-lg sm:text-xl font-medium text-ink mb-4 leading-relaxed">
+            ${formatJapaneseSentence(jpSentence, correctAnswer, selectedAnswer)}
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${choiceButtonsHtml}
+          </div>
+        `;
+
+        list.appendChild(card);
+      });
+
+      const nextBtn = document.getElementById('nextSetBtn');
+      if (activeSetId < 20) {
+        nextBtn.textContent = `Next Set (Practice ${activeSetId + 1}) →`;
+        nextBtn.onclick = () => openPracticeSet(activeSetId + 1);
+      } else {
+        nextBtn.textContent = 'Back to Front Page ✓';
+        nextBtn.onclick = () => showFrontPage();
+      }
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.getElementById('setDropdown').addEventListener('change', (e) => {
+      const val = Number(e.target.value);
+      if (val >= 11 && val <= 20) {
+        openPracticeSet(val);
+      }
+    });
+
+    document.getElementById('launchSetBtn').addEventListener('click', () => {
+      const val = Number(document.getElementById('setDropdown').value);
+      openPracticeSet(val >= 11 && val <= 20 ? val : 11);
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      openConfirmDialog(
+        'Reset All Progress (Sets 11–20)?',
+        'This will clear all saved answers and best scores across all 10 sets (600 questions).',
+        () => {
+          state = {};
+          shuffledCache = {};
+          saveState();
+          renderFrontPage();
+          notifyToast('All progress for Sets 11–20 cleared.');
+        }
+      );
+    });
+
+    document.getElementById('frontPageBtn').addEventListener('click', () => showFrontPage());
+    document.getElementById('bottomFrontBtn').addEventListener('click', () => showFrontPage());
+
+    document.getElementById('quickSetSwitcher').addEventListener('change', (e) => {
+      openPracticeSet(Number(e.target.value));
+    });
+
+    document.getElementById('studyModeBtn').addEventListener('click', () => {
+      studyModeActive = !studyModeActive;
+      syncStudyModeButton();
+      renderExercisePage();
+      notifyToast(studyModeActive ? 'Study Mode enabled: answers filled in' : 'Study Mode disabled');
+    });
+
+    document.getElementById('resetReshuffleBtn').addEventListener('click', () => {
+      openConfirmDialog(
+        `Reset & Reshuffle Practice ${activeSetId}?`,
+        `Clear your answers for Practice ${activeSetId} and reshuffle choices a–d for every question? (Your saved Best Score is preserved.)`,
+        () => {
+          const rec = getSetRecord(activeSetId);
+          rec.answers = {};
+          saveState();
+          const setObj = VOCAB_SETS_11_20.find(s => s.id === activeSetId);
+          if (setObj) buildShuffledSet(setObj, true);
+          renderExercisePage();
+          notifyToast(`Practice ${activeSetId} reset & reshuffled.`);
+        }
+      );
+    });
+
+    document.getElementById('questionsList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.option-btn');
+      if (!btn || btn.disabled) return;
+
+      const qNum = Number(btn.getAttribute('data-qnum'));
+      const chosen = btn.getAttribute('data-choice');
+      const rec = getSetRecord(activeSetId);
+
+      if (rec.answers[qNum] !== undefined) return;
+      rec.answers[qNum] = chosen;
+      saveState();
+      renderExercisePage();
+    });
+
+    window.addEventListener('hashchange', syncFromHash);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateQuickSwitcher();
+      renderFrontPage();
+      if (window.location.hash) {
+        syncFromHash();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japanese Vocabulary Practice · Sets 51–60</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --text-ink: #1C1917;
+      --text-muted: #57534E;
+      --accent-crimson: #B91C1C;
+      --accent-crimson-soft: #FEF2F2;
+      --accent-indigo: #3730A3;
+      --accent-matcha: #15803D;
+      --accent-matcha-soft: #F0FDF4;
+      --border-stone: #E7E5E4;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .jp-text {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .blank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 5.5rem;
+      padding: 0.1rem 0.65rem;
+      margin: 0 0.25rem;
+      border-radius: 0.5rem;
+      border-bottom: 2px solid #A8A29E;
+      background-color: #F5F5F4;
+      color: #78716C;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      vertical-align: baseline;
+    }
+
+    .blank-pill.filled-correct {
+      background-color: #DCFCE7;
+      border-bottom-color: #15803D;
+      color: #14532D;
+    }
+
+    .blank-pill.filled-wrong {
+      background-color: #FEE2E2;
+      border-bottom-color: #B91C1C;
+      color: #7F1D1D;
+    }
+
+    .blank-pill.filled-study {
+      background-color: #EEF2FF;
+      border-bottom-color: #3730A3;
+      color: #1E1B4B;
+    }
+
+    .en-blank-slot {
+      display: inline-block;
+      min-width: 3.5rem;
+      border-bottom: 1.5px solid #A8A29E;
+      text-align: center;
+      color: #78716C;
+      font-weight: 600;
+      padding: 0 0.25rem;
+    }
+
+    /* Custom subtle scrollbar for horizontal set strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .option-btn {
+      transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-red-100 selection:text-red-900">
+
+  <!-- ==================== FRONT PAGE VIEW ==================== -->
+  <div id="frontPage" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Hero Header -->
+    <header class="text-center max-w-2xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-red-800 text-xs font-semibold tracking-wider uppercase mb-4 shadow-xs">
+        <span class="w-2 h-2 rounded-full bg-red-600"></span>
+        JAPANESE VOCABULARY · SETS 51–60
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 mb-3">
+        Japanese Vocabulary Practice
+      </h1>
+      <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+        Master <span class="font-semibold text-stone-800">710 contextual fill-in-the-blank items</span> across 10 comprehensive practice sets covering Hiragana, Katakana, verbs, adjectives, counters, and everyday expressions.
+      </p>
+    </header>
+
+    <!-- Overall Progress & Quick Launcher Card -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-stone-100">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Cumulative Mastery</span>
+          <div class="flex items-baseline gap-3 mt-1">
+            <span id="overallAnsweredText" class="text-2xl sm:text-3xl font-bold text-stone-900">0 / 710</span>
+            <span class="text-sm text-stone-500">items completed</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200/80 text-sm">
+            <span class="text-stone-500">Accuracy:</span>
+            <span id="overallAccuracyText" class="font-bold text-stone-800 ml-1">—</span>
+          </div>
+          <button id="resetAllBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-stone-500 hover:text-red-700 hover:bg-red-50 border border-stone-200 transition-colors cursor-pointer">
+            Reset All Progress
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="mt-4 mb-6">
+        <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden p-0.5 border border-stone-200/60">
+          <div id="overallProgressBar" class="h-full bg-gradient-to-r from-red-700 to-red-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Set Dropdown & Start Button -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="relative flex-1">
+          <label for="setDropdown" class="sr-only">Select Practice Set (51–60)</label>
+          <select id="setDropdown" class="w-full appearance-none bg-stone-50 hover:bg-stone-100/80 border border-stone-300 text-stone-800 font-medium rounded-xl px-4 py-3 pr-10 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-red-700/30 focus:border-red-700 transition-colors cursor-pointer">
+            <option value="">Select Practice Set (51–60)...</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-stone-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <button id="startResumeBtn" type="button" class="px-6 py-3 rounded-xl bg-red-700 hover:bg-red-800 active:bg-red-900 text-white font-semibold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <span id="startResumeLabel">Start Set 51</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2x5 Quick-Overview Set Grid -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500">Practice Sets Overview (51–60)</h2>
+        <span class="text-xs text-stone-400">Click any set card to launch</span>
+      </div>
+      <div id="setGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== EXERCISE VIEW ==================== -->
+  <div id="exercisePage" class="hidden flex-1 flex flex-col">
+    <!-- Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-2xs">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+        <!-- Top Row: Back Button, Set Strip / Quick Switcher, Live Score -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <button id="backToFrontBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
+            <span>←</span>
+            <span>Front Page</span>
+          </button>
+
+          <!-- Horizontal Scrollable Set Pill Strip -->
+          <div id="setPillStrip" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-1 max-w-full sm:max-w-md md:max-w-lg">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Quick Dropdown + Live Score -->
+          <div class="flex items-center gap-2 ml-auto sm:ml-0">
+            <select id="navSetSelect" aria-label="Quick switch set" class="hidden md:block bg-stone-50 border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-medium text-stone-700 focus:outline-none focus:border-red-700 cursor-pointer">
+            </select>
+
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm font-semibold">
+              <span class="text-emerald-700" id="liveScoreBadge">Score: 0</span>
+              <span class="text-stone-300">|</span>
+              <span class="text-stone-600" id="liveAnsweredBadge">0 / 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set Progress Bar -->
+        <div class="mt-2.5 w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
+          <div id="setProgressBar" class="h-full bg-red-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Exercise Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <!-- Set Header & Toolbar -->
+      <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xs p-5 sm:p-6 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="currentSetBadge" class="px-2.5 py-0.5 rounded-lg bg-red-50 text-red-800 border border-red-200/70 text-xs font-bold">
+                SET 51
+              </span>
+              <span id="currentSetCount" class="text-xs font-medium text-stone-400">35 Questions</span>
+            </div>
+            <h2 id="currentSetTitle" class="text-xl sm:text-2xl font-bold text-stone-900">
+              Vocab Practice Part 17 · Set 2
+            </h2>
+            <p id="currentSetSubtitle" class="text-xs sm:text-sm text-stone-500 mt-0.5">
+              Source: VOCAB PRACTICE 17.docx
+            </p>
+          </div>
+
+          <!-- Toolbar Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="studyModeBtn" type="button" class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/80 text-indigo-900 font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span id="studyModeDot" class="w-2 h-2 rounded-full bg-indigo-400"></span>
+              <span>Study Mode: Off</span>
+            </button>
+
+            <button id="resetSetBtn" type="button" class="px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
+              Reset &amp; Reshuffle
+            </button>
+
+            <button id="nextSetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
+              Next Set →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="questionsContainer" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Bottom Set Footer Navigation -->
+      <div class="mt-8 pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <button id="bottomBackBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-semibold text-sm transition-colors cursor-pointer">
+          ← Back to All Sets
+        </button>
+
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <button id="scrollTopBtn" type="button" class="px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-600 font-medium text-sm transition-colors cursor-pointer">
+            ↑ Top
+          </button>
+          <button id="bottomNextSetBtn" type="button" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer">
+            Next Set →
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal (Replaces alert/confirm) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-stone-200 max-w-sm w-full p-6 shadow-xl">
+      <h3 id="modalTitle" class="text-lg font-bold text-stone-900 mb-2">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-stone-600 mb-5 leading-relaxed">Are you sure?</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 font-medium text-sm cursor-pointer">
+          Cancel
+        </button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white font-semibold text-sm cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Complete 710-Question Dataset across Sets 51–60
+     * Format per item: [japaneseSentence, englishTranslation, [opt0, opt1, opt2], correctIndex]
+     */
+    const PRACTICE_SETS = [
+      {
+        id: 51,
+        slug: "practice-51",
+        badge: "SET 51",
+        title: "Vocab Practice Part 17 · Set 2",
+        subtitle: "Q36–70 · Verbs, Adjectives, Counters & Everyday Expressions",
+        items: [
+          ["かみを ___。", "Cut the paper.", ["つかいます", "きります", "のみます"], 1],
+          ["はさみを ___。", "I use scissors.", ["ふります", "みつけます", "つかいます"], 2],
+          ["この はなは とても ___。", "This flower is very pretty.", ["きれいです", "おおきいです", "むずかしいです"], 0],
+          ["この かばんは とても ___。", "This bag is very big.", ["あかるいです", "おおきいです", "やさしいです"], 1],
+          ["___ が ごはんを つくりました。", "My mother made the meal.", ["おねえさん", "おかあさん", "がいこくじん"], 1],
+          ["あには ___。", "My older brother is a ___.", ["だいがくせい", "どうぶつ", "ぶかつ"], 0],
+          ["ともだちが わたしを ___。", "My friend helped me.", ["さがしました", "てつだいました", "おくりました"], 1],
+          ["わたしは みずを ___。", "I drink water.", ["のります", "のみます", "あるきます"], 1],
+          ["___ は さむいです。", "The ___ is cold.", ["よる", "ふゆ", "ゆうがた"], 1],
+          ["でんしゃに ___。", "I ride the train.", ["のります", "のみます", "はじまります"], 0],
+          ["うさぎが ___ を たべています。", "The rabbit is eating ___.", ["かわ", "くさ", "かみ"], 1],
+          ["___ に ごはんを たべました。", "I ate dinner in the ___.", ["あさ", "よる", "ゆうがた"], 2],
+          ["はなを ___ かいました。", "I bought one flower.", ["ふたつ", "いちりん", "ご"], 1],
+          ["わたしの ___ は やさしいです。", "My older sister is kind.", ["おねえさん", "おかあさん", "こいぬ"], 0],
+          ["___ くつを かいました。", "I bought new shoes.", ["おおきい", "あたらしい", "むずかしい"], 1],
+          ["みちで ___。", "I fell on the road.", ["のぼりました", "ころびました", "あるきました"], 1],
+          ["まどから ひかりが ___。", "Light came through the window.", ["のこりました", "でました", "のぼりました"], 1],
+          ["にほんごを はなして ___。", "Try speaking Japanese.", ["のみます", "みます", "おもいます"], 1],
+          ["げつようび ___ じゅぎょうが はじまります。", "Classes start from Monday.", ["に", "から", "と"], 1],
+          ["___ が はじまります。", "The class is starting.", ["しけん", "じゅぎょう", "しあい"], 1],
+          ["えいがが もうすぐ ___。", "The movie will start soon.", ["はじまります", "おわります", "のぼります"], 0],
+          ["あした ___ が あります。", "There is an exam tomorrow.", ["じゅぎょう", "しけん", "ゆめ"], 1],
+          ["がっこうの ___ に はいりました。", "I joined the school club.", ["かつどう", "ぶかつ", "ぶんか"], 1],
+          ["きょうは ___ が おおいです。", "There are many activities today.", ["かつどう", "めんせつ", "え"], 0],
+          ["あした べんきょうする ___。", "I decided to study tomorrow.", ["でしょう", "つもり", "ことにしました"], 2],
+          ["あした いきます___。", "I will go tomorrow.", ["から", "でしょう", "だけ"], 1],
+          ["にちようびは ___。", "I rest on Sunday.", ["あるきます", "のります", "やすみます"], 2],
+          ["やきゅうの ___ を みました。", "I watched a baseball game.", ["しあい", "かつどう", "ぶん"], 0],
+          ["けんこう ___ うんどうします。", "I exercise for my health.", ["と", "のために", "だけ"], 1],
+          ["きつねは とても ___。", "The fox is very clever.", ["あかるいです", "かしこいです", "むずかしいです"], 1],
+          ["うさぎは かわいい ___。", "The rabbit is a cute animal.", ["ぶんか", "くに", "どうぶつ"], 2],
+          ["わたしの ___ は せんせいに なることです。", "My dream is to become a teacher.", ["ゆめ", "てがみ", "え"], 0],
+          ["いしゃに ___。", "I want to become a doctor.", ["いきます", "なります", "あります"], 1],
+          ["ともだちに ___ を かきました。", "I wrote a letter to my friend.", ["ぶん", "てがみ", "え"], 1],
+          ["ははに はがきを ___。", "I sent a postcard to my mother.", ["かりました", "おくりました", "つかいました"], 1]
+        ]
+      },
+      {
+        id: 52,
+        slug: "practice-52",
+        badge: "SET 52",
+        title: "Vocab Practice Part 18 · Set 3",
+        subtitle: "Q71–105 · Reservations, Daily Routines, Places & Descriptions",
+        items: [
+          ["らいしゅう ほてるを ___。", "I will reserve a hotel next week.", ["かります", "よやくします", "おくります"], 1],
+          ["おかねが ___。", "I don't have money.", ["あります", "ないです", "やさしいです"], 1],
+          ["ともだちから ほんを ___。", "I borrowed a book from my friend.", ["おくりました", "よやくしました", "かりました"], 2],
+          ["きょうの ___ は あついです。", "Today's weather is hot.", ["てんき", "くに", "じかん"], 0],
+          ["よていを ___。", "I confirmed the schedule.", ["よやくしました", "かくにんしました", "かりました"], 1],
+          ["___ で やさいを かいました。", "I bought vegetables at the market.", ["のうじょう", "いちば", "かわ"], 1],
+          ["わたしは ___ が すきです。", "I like fruit.", ["やさい", "くだもの", "みず"], 1],
+          ["___ ともだちに あいました。", "I met my friend yesterday.", ["きのう", "あした", "きょう"], 0],
+          ["___ を たべました。", "I ate lunch.", ["ゆうしょく", "ひるごはん", "あさ"], 1],
+          ["わたしは ___ が すきです。", "I like kimbap.", ["りんご", "おんがく", "きんぱ"], 2],
+          ["___ で さかなを みました。", "I saw fish in the river.", ["かわ", "にわ", "そら"], 0],
+          ["いぬが ___ を はしっています。", "The dog is running in the yard.", ["こうえん", "にわ", "かわ"], 1],
+          ["こどもたちが こうえんを ___。", "The children are walking around the park.", ["はしります", "あるきまわります", "きえます"], 1],
+          ["わたしは がっこうに ___。", "I attend school.", ["のります", "さがします", "かよいます"], 2],
+          ["かぞくと ___ りょこうします。", "I travel together with my family.", ["よく", "いっしょに", "だけ"], 1],
+          ["なつに ___ に いきます。", "I go on a trip in summer.", ["めんせつ", "ぶんか", "りょこう"], 2],
+          ["___ きてください。", "Please come quickly.", ["はやく", "ゆっくり", "よく"], 0],
+          ["___ はいってください。", "Please come inside.", ["そとへ", "なかへ", "うえへ"], 1],
+          ["がっこうに ___。", "I was late for school.", ["はじまりました", "おくれました", "のこりました"], 1],
+          ["___ を おってください。", "Please fold the paper.", ["え", "かみ", "てがみ"], 1],
+          ["___ を のみました。", "I took medicine.", ["みず", "くすり", "おんがく"], 1],
+          ["いしゃが くすりを ___。", "The doctor prescribed medicine.", ["つかいました", "かりました", "しょほうしました"], 2],
+          ["とても ___ はなしでした。", "It was a very interesting story.", ["おもしろい", "むずかしい", "あかるい"], 0],
+          ["___ ともだちです。", "We have been friends for a long time.", ["よく", "ながいあいだ", "だけ"], 1],
+          ["わたしは ___ を かきます。", "I draw pictures.", ["ぶん", "てがみ", "え"], 2],
+          ["こどもが えを ___。", "The child draws a picture.", ["よみます", "のみます", "えがきます"], 2],
+          ["りんごを ___ ください。", "Please give me two apples.", ["いちりん", "ふたつ", "ご"], 1],
+          ["___ はなしてください。", "Please speak loudly.", ["よく", "ゆっくり", "おおきなこえで"], 2],
+          ["___ が ありません。", "I don't have time.", ["てんき", "ゆめ", "じかん"], 2],
+          ["にほんは うつくしい ___。", "Japan is a beautiful country.", ["くに", "ぶんか", "のうじょう"], 0],
+          ["___ で うしを かっています。", "They raise cows on the farm.", ["いちば", "のうじょう", "にわ"], 1],
+          ["あした けっかを ___。", "I will give a presentation tomorrow.", ["よやくします", "はっぴょうします", "かくにんします"], 1],
+          ["この もんだいは とても ___。", "This problem is very difficult.", ["やさしいです", "むずかしいです", "あかるいです"], 1],
+          ["この ___ を よんでください。", "Please read this sentence.", ["ことば", "ぶん", "え"], 1],
+          ["この しけんは とても ___。", "This exam is very easy.", ["むずかしいです", "やさしいです", "おおきいです"], 1]
+        ]
+      },
+      {
+        id: 53,
+        slug: "practice-53",
+        badge: "SET 53",
+        title: "Japanese Vocab Practice 1 · Part 1",
+        subtitle: "Q1–40 · Classroom, Playground, Reading & Everyday Hiragana",
+        items: [
+          ["つぎの ___ を よんでください。", "Please read the following question.", ["ぶんしょう", "もんだい", "こども"], 1],
+          ["こども___が うんどうじょうで あそんでいます。", "The children are playing on the playground.", ["たち", "ぶんしょう", "もんだい"], 0],
+          ["わたしは かんこくしんぶんを ___ます。", "I read Korean newspapers.", ["たべ", "よみ", "あそび"], 1],
+          ["しつもんに ___えてください。", "Please answer the question.", ["よ", "こた", "あ"], 1],
+          ["つぎの ___ を よんでください。", "Please read the following passage.", ["もんだい", "ぶんしょう", "しつもん"], 1],
+          ["がくせいたちが せきに ___。", "The students sat down in their seats.", ["よみました", "あそびました", "すわりました"], 2],
+          ["ここに ___ください。", "Please sit here.", ["よんで", "すわって", "あそんで"], 1],
+          ["あの___は とても かわいいです。", "That child is very cute.", ["こ", "いぬ", "がくせい"], 0],
+          ["こどもたちが こうえんで ___まわっています。", "The children are running around in the park.", ["よみ", "はしり", "たべ"], 1],
+          ["わたしは ___が すきです。", "I like cucumbers.", ["りんご", "きゅうり", "にんじん"], 1],
+          ["___の もんだいを よんでください。", "Please read the following question.", ["つぎ", "さいご", "まえ"], 0],
+          ["こどもたちが ___で あそんでいます。", "The children are playing on the playground.", ["こうえん", "うんどうじょう", "がっこう"], 1],
+          ["わたしは ___しんぶんを よみます。", "I read Korean newspapers.", ["にほん", "かんこく", "ちゅうごく"], 1],
+          ["___に こたえてください。", "Please answer the question.", ["もんだい", "しつもん", "ぶんしょう"], 1],
+          ["つぎの ぶんしょうを ___。", "Please read the following passage.", ["かいてください", "よんでください", "おぼえてください"], 1],
+          ["___たちが せきに すわりました。", "The students sat down in their seats.", ["がくせい", "せんせい", "こども"], 0],
+          ["ここに すわって___。", "Please sit here.", ["います", "ください", "しました"], 1],
+          ["あのこは とても ___。", "That child is very cute.", ["おおきいです", "かわいいです", "しずかです"], 1],
+          ["こどもたちが ___で はしりまわっています。", "The children are running around in the park.", ["がっこう", "こうえん", "へや"], 1],
+          ["わたしは きゅうりが ___。", "I like cucumbers.", ["きらいです", "すきです", "おいしいです"], 1],
+          ["つぎの もんだいを ___。", "Please read the following question.", ["よんでください", "かいてください", "こたえてください"], 0],
+          ["こどもたちが うんどうじょうで ___。", "The children are playing on the playground.", ["よんでいます", "あそんでいます", "ねています"], 1],
+          ["わたしは かんこく___を よみます。", "I read Korean newspapers.", ["しんぶん", "えいが", "ほん"], 0],
+          ["しつもんに こたえて___。", "Please answer the question.", ["いました", "ください", "あります"], 1],
+          ["つぎの ___ を よんでください。", "Please read the following passage.", ["ぶんしょう", "えいが", "こえ"], 0],
+          ["がくせいたちが ___に すわりました。", "The students sat down in their seats.", ["いす", "せき", "へや"], 1],
+          ["___に すわってください。", "Please sit here.", ["そこ", "ここ", "あそこ"], 1],
+          ["あのこは とても ___です。", "That child is very cute.", ["かわいい", "つよい", "さむい"], 0],
+          ["こどもたちが こうえんで はしり___。", "The children are running around in the park.", ["よみます", "まわっています", "かきます"], 1],
+          ["わたしは きゅうりが ___。", "I like cucumbers.", ["すきです", "あります", "います"], 0],
+          ["つぎの ___ を よんでください。", "Please read the following question.", ["もんだい", "え", "こども"], 0],
+          ["こども___が こうえんで はしりまわっています。", "The children are running around in the park.", ["たち", "です", "だけ"], 0],
+          ["わたしは ___を よみます。", "I read Korean newspapers.", ["かんこくしんぶん", "えいが", "おんがく"], 0],
+          ["___に こたえてください。", "Please answer the question.", ["しつもん", "ほん", "え"], 0],
+          ["つぎの ぶんしょうを ___。", "Please read the following passage.", ["よんでください", "たべてください", "のんでください"], 0],
+          ["がくせいたちが ___ました。", "The students sat down in their seats.", ["すわり", "よみ", "あそび"], 0],
+          ["___に すわってください。", "Please sit here.", ["ここ", "あした", "きのう"], 0],
+          ["あの ___ は とても かわいいです。", "That child is very cute.", ["こ", "ひと", "せんせい"], 0],
+          ["こどもたちが ___ではしりまわっています。", "The children are running around in the park.", ["こうえん", "がっこう", "えき"], 0],
+          ["わたしは ___が すきです。", "I like cucumbers.", ["きゅうり", "にく", "さかな"], 0]
+        ]
+      },
+      {
+        id: 54,
+        slug: "practice-54",
+        badge: "SET 54",
+        title: "Japanese Vocab Practice 1 · Part 2",
+        subtitle: "Q1–40 · Bonds, Friendship, Practice, Shopping & Hiragana/Katakana",
+        items: [
+          ["きょうだいの ___ が とても つよいです。", "The bond between the siblings is very strong.", ["ゆうじょう", "きずな", "れんしゅう"], 1],
+          ["ワタシタチハ ナガイ ___ ヲ モッテイマス。", "We have a long-lasting friendship.", ["ユウジョウ", "キズナ", "オンガク"], 0],
+          ["まいにち かんこくごを ___ します。", "I practice speaking Korean every day.", ["れんしゅう", "べんきょう", "えらん"], 0],
+          ["ワタシハ ___ ヲ ヨミマス。", "I read books.", ["シンブン", "ホン", "エイガ"], 1],
+          ["ともだちに ___ えいがを みました。", "I met a friend and watched a movie.", ["あって", "よんで", "きいて"], 0],
+          ["リンゴヲ ___。ギュウニュウモ カイマシタ。", "I bought apples, and I also bought milk.", ["タベマシタ", "カイマシタ", "ノミマシタ"], 1],
+          ["わたしは おんがくを よく ___ます。", "I often listen to music.", ["み", "きき", "よみ"], 1],
+          ["セツメイヲ キイテ シツモンニ ___ クダサイ。", "Listen to the explanation and answer the question.", ["ヨンデ", "コタエテ", "カイテ"], 1],
+          ["かんこくごには いくつかの ___ が あります。", "There are several vowels in Korean.", ["ぼいん", "しいん", "おんがく"], 0],
+          ["メニューカラ リョウリヲ ___ クダサイ。", "Please choose a dish from the menu.", ["エランデ", "タベテ", "カッテ"], 0],
+          ["きょうだいの きずなが とても ___です。", "The bond between the siblings is very strong.", ["よわい", "つよい", "ながい"], 1],
+          ["ワタシタチハ ___ ユウジョウヲ モッテイマス。", "We have a long-lasting friendship.", ["アタラシイ", "ナガイ", "ミジカイ"], 1],
+          ["まいにち ___を れんしゅうします。", "I practice speaking Korean every day.", ["にほんご", "かんこくご", "えいご"], 1],
+          ["ワタシハ ホンヲ ___。", "I read books.", ["ヨミマス", "キキマス", "ミマス"], 0],
+          ["ともだちに あって ___を みました。", "I met a friend and watched a movie.", ["ほん", "えいが", "しんぶん"], 1],
+          ["りんごを かいました。___も かいました。", "I bought apples, and I also bought milk.", ["ぎゅうにゅう", "みず", "おちゃ"], 0],
+          ["ワタシハ ___ ヲ ヨク キキマス。", "I often listen to music.", ["オンガク", "エイガ", "ホン"], 0],
+          ["せつめいを きいて ___に こたえてください。", "Listen to the explanation and answer the question.", ["もんだい", "しつもん", "ぶんしょう"], 1],
+          ["カンコクゴニハ イクツカノ ___ ガ アリマス。", "There are several vowels in Korean.", ["ボイン", "シイン", "モジ"], 0],
+          ["メニューから ___を えらんでください。", "Please choose a dish from the menu.", ["のみもの", "りょうり", "くだもの"], 1],
+          ["___ の きずなが とても つよいです。", "The bond between the siblings is very strong.", ["ともだち", "きょうだい", "せんせい"], 1],
+          ["ワタシタチハ ナガイ ユウジョウヲ ___。", "We have a long-lasting friendship.", ["モッテイマス", "ミマス", "ヨミマス"], 0],
+          ["まいにち かんこくごを れんしゅう___。", "I practice speaking Korean every day.", ["します", "です", "でした"], 0],
+          ["わたしは ___を よみます。", "I read books.", ["しんぶん", "ほん", "ざっし"], 1],
+          ["トモダチニ アッテ ___ ヲ ミマシタ。", "I met a friend and watched a movie.", ["エイガ", "ホン", "テレビ"], 0],
+          ["りんごを ___。ぎゅうにゅうも かいました。", "I bought apples, and I also bought milk.", ["のみました", "かいました", "つくりました"], 1],
+          ["ワタシハ オンガクヲ ___ キキマス。", "I often listen to music.", ["タマニ", "ヨク", "ゼンゼン"], 1],
+          ["せつめいを ___て しつもんに こたえてください。", "Listen to the explanation and answer the question.", ["よんで", "きい", "み"], 1],
+          ["かんこくごには ___が あります。", "There are several vowels in Korean.", ["ぼいん", "しいん", "たんご"], 0],
+          ["メニューカラ リョウリヲ エランデ___。", "Please choose a dish from the menu.", ["イマス", "クダサイ", "シマス"], 1],
+          ["きょうだいの きずなが ___ つよいです。", "The bond between the siblings is very strong.", ["とても", "あまり", "すこし"], 0],
+          ["ワタシタチハ ナガイ ユウジョウヲ ___。", "We have a long-lasting friendship.", ["モッテイマス", "ツクリマス", "カキマス"], 0],
+          ["___ かんこくごを れんしゅうします。", "I practice speaking Korean every day.", ["きょう", "まいにち", "あした"], 1],
+          ["ワタシハ ホンヲ ヨミ___。", "I read books.", ["マス", "タイ", "マセン"], 0],
+          ["ともだちに あって えいがを ___。", "I met a friend and watched a movie.", ["よみました", "みました", "ききました"], 1],
+          ["リンゴヲ カイマシタ。___ モ カイマシタ。", "I bought apples, and I also bought milk.", ["ギュウニュウ", "パン", "タマゴ"], 0],
+          ["わたしは ___を よく ききます。", "I often listen to music.", ["おんがく", "えいが", "しんぶん"], 0],
+          ["セツメイヲ キイテ ___ ニ コタエテクダサイ。", "Listen to the explanation and answer the question.", ["ブンショウ", "シツモン", "モンダイ"], 1],
+          ["カンコクゴニハ イクツカノ ボインガ ___。", "There are several vowels in Korean.", ["アリマス", "イマス", "ミマス"], 0],
+          ["メニューから りょうりを ___ください。", "Please choose a dish from the menu.", ["たべて", "えらんで", "よんで"], 1]
+        ]
+      },
+      {
+        id: 55,
+        slug: "practice-55",
+        badge: "SET 55",
+        title: "Japanese Vocab Practice 2 · Part 1",
+        subtitle: "Q1–40 · Selecting Answers, School Buildings, Diaries & Daily Habits",
+        items: [
+          ["ただしい こたえを ___でください。", "Please select the correct answer.", ["よん", "えらん", "かい"], 1],
+          ["テキセツナ ___ ヲ カイテクダサイ。", "Please write the appropriate word.", ["タンゴ", "モジ", "コタエ"], 0],
+          ["たいせつなのは ___です。", "What is important is health.", ["けんこう", "おかね", "じかん"], 0],
+          ["コレハ ワタシノ ___ デス。", "This is my bag.", ["カサ", "カバン", "クツ"], 1],
+          ["あれは わたしたちの がっこうの ___です。", "That is our school building.", ["たてもの", "こうえん", "へや"], 0],
+          ["イチバンノ モンダイヲ ___クダサイ。", "Please solve question number 1.", ["ヨンデ", "トイテ", "カイテ"], 1],
+          ["にばんの がくせいが ___します。", "Student number 2 will give a presentation.", ["はっぴょう", "べんきょう", "れんしゅう"], 0],
+          ["ワタシハ ニッキヲ ___マス。", "I write a diary.", ["ヨミ", "カキ", "ミ"], 1],
+          ["なまえを ___ください。", "Please write your name.", ["えらんで", "かいて", "よんで"], 1],
+          ["マイニチ ハヲ ___。", "I brush my teeth every day.", ["タベマス", "ミガキマス", "アライマス"], 1],
+          ["___ こたえを えらんでください。", "Please select the correct answer.", ["むずかしい", "ただしい", "あたらしい"], 1],
+          ["てきせつな ___を かいてください。", "Please write the appropriate word.", ["たんご", "ほん", "え"], 0],
+          ["タイセツナノハ ___ デス。", "What is important is health.", ["ケンコウ", "オカネ", "シゴト"], 0],
+          ["これは わたしの ___です。", "This is my bag.", ["かばん", "くつ", "ぼうし"], 0],
+          ["アレハ ワタシタチノ ガッコウノ ___ デス。", "That is our school building.", ["タテモノ", "ヘヤ", "ミチ"], 0],
+          ["いちばんの ___を といてください。", "Please solve question number 1.", ["しつもん", "もんだい", "ぶんしょう"], 1],
+          ["ニバンノ ___ ガ ハッピョウシマス。", "Student number 2 will give a presentation.", ["センセイ", "ガクセイ", "トモダチ"], 1],
+          ["わたしは ___を かきます。", "I write a diary.", ["にっき", "えいが", "おんがく"], 0],
+          ["ナマエヲ ___ クダサイ。", "Please write your name.", ["カイテ", "ヨンデ", "エランデ"], 0],
+          ["まいにち ___を みがきます。", "I brush my teeth every day.", ["て", "は", "かお"], 1],
+          ["ただしい こたえを ___ください。", "Please select the correct answer.", ["かいて", "えらんで", "よんで"], 1],
+          ["テキセツナ タンゴヲ ___クダサイ。", "Please write the appropriate word.", ["カイテ", "エランデ", "ヨンデ"], 0],
+          ["たいせつなのは ___です。", "What is important is health.", ["おかね", "けんこう", "べんきょう"], 1],
+          ["コレハ ___ ノ カバンデス。", "This is my bag.", ["ワタシ", "アナタ", "カレ"], 0],
+          ["あれは わたしたちの ___の たてものです。", "That is our school building.", ["がっこう", "こうえん", "まち"], 0],
+          ["イチバンノ モンダイヲ ___ クダサイ。", "Please solve question number 1.", ["カイテ", "トイテ", "ミテ"], 1],
+          ["にばんの がくせいが ___します。", "Student number 2 will give a presentation.", ["はっぴょう", "うんどう", "りょこう"], 0],
+          ["ワタシハ ニッキヲ カキ___。", "I write a diary.", ["マス", "タイ", "マセン"], 0],
+          ["___を かいてください。", "Please write your name.", ["じゅうしょ", "なまえ", "ばんごう"], 1],
+          ["マイニチ ハヲ ミガキ___。", "I brush my teeth every day.", ["マス", "タイ", "マセン"], 0],
+          ["___ こたえを えらんでください。", "Please select the correct answer.", ["タダシイ", "アタラシイ", "ムズカシイ"], 0],
+          ["てきせつな たんごを ___ください。", "Please write the appropriate word.", ["よんで", "かいて", "えらんで"], 1],
+          ["タイセツナノハ ケンコウ___。", "What is important is health.", ["デス", "デシタ", "ダッタ"], 0],
+          ["これは ___の かばんです。", "This is my bag.", ["わたし", "あなた", "かれ"], 0],
+          ["アレハ ワタシタチノ ガッコウノ ___ デス。", "That is our school building.", ["タテモノ", "ヘヤ", "トショカン"], 0],
+          ["いちばんの もんだいを ___。", "Please solve question number 1.", ["といてください", "よんでください", "かいてください"], 0],
+          ["ニバンノ ガクセイガ ___。", "Student number 2 will give a presentation.", ["ハッピョウシマス", "ベンキョウシマス", "カエリマス"], 0],
+          ["わたしは にっきを ___。", "I write a diary.", ["よみます", "かきます", "みます"], 1],
+          ["ナマエヲ カイテ___。", "Please write your name.", ["イマス", "クダサイ", "シマス"], 1],
+          ["まいにち はを ___ます。", "I brush my teeth every day.", ["あらい", "みがき", "たべ"], 1]
+        ]
+      },
+      {
+        id: 56,
+        slug: "practice-56",
+        badge: "SET 56",
+        title: "Japanese Vocab Practice 2 · Part 2",
+        subtitle: "Q1–40 · Family, Language Structure, Animals & Movement",
+        items: [
+          ["さんばんの ___ が ただしいです。", "Answer number 3 is correct.", ["もんだい", "こたえ", "ぶんしょう"], 1],
+          ["ワタシノ カゾクハ ___ デス。", "There are five people in my family.", ["ゴニン", "ヨニン", "ロクニン"], 0],
+          ["「ㄱ」ハ ___ デス。", "‘ㄱ’ is a consonant.", ["ボイン", "シイン", "モジ"], 1],
+          ["かんこくごの おんせつ ___ を まなびます。", "I learn the structure of Korean syllables.", ["こうぞう", "もじ", "ぶん"], 0],
+          ["コノ タテモノノ コウゾウハ トテモ ___ デス。", "The structure of this building is very complicated.", ["フクザツ", "カンタン", "キレイ"], 0],
+          ["あぶないから はやく ___ください。", "It's dangerous, so please go quickly.", ["よんで", "いって", "たべて"], 1],
+          ["サキニ ___ クダサイ。", "Please go first.", ["イッテ", "カエッテ", "キテ"], 0],
+          ["うちの ___ は とても かしこいです。", "Our dog is very smart.", ["ねこ", "いぬ", "とり"], 1],
+          ["ワタシハ カニガ スキナノデ ヨク ___マス。", "I like crab, so I eat it often.", ["タベ", "ノミ", "ミ"], 0],
+          ["わたしは かんこくごを ___でいます。", "I am learning Korean.", ["よん", "まなん", "きい"], 1],
+          ["さんばんの こたえが ___です。", "Answer number 3 is correct.", ["むずかしい", "ただしい", "あたらしい"], 1],
+          ["ワタシノ ___ ハ ゴニンデス。", "There are five people in my family.", ["カゾク", "トモダチ", "センセイ"], 0],
+          ["「ㄱ」は ___です。", "‘ㄱ’ is a consonant.", ["しいん", "ぼいん", "おんせつ"], 0],
+          ["カンコクゴノ オンセツコウゾウヲ ___マス。", "I learn the structure of Korean syllables.", ["マナビ", "ヨミ", "キキ"], 0],
+          ["この たてものの こうぞうは とても ___です。", "The structure of this building is very complicated.", ["ふくざつ", "かんたん", "しずか"], 0],
+          ["アブナイカラ ハヤク ___クダサイ。", "It's dangerous, so please go quickly.", ["イッテ", "キイテ", "ミテ"], 0],
+          ["さきに いってください。わたしは すこし ___で いきます。", "I'll go a little later.", ["まえ", "あと", "なか"], 1],
+          ["ウチノ イヌハ トテモ ___ デス。", "Our dog is very smart.", ["カシコイ", "オソイ", "ヨワイ"], 0],
+          ["わたしは ___が すきなので よく たべます。", "I like crab, so I eat it often.", ["えび", "かに", "さかな"], 1],
+          ["ワタシハ カンコクゴヲ ___デイマス。", "I am learning Korean.", ["マナン", "ヨン", "キイ"], 0],
+          ["___ の こたえが ただしいです。", "Answer number 3 is correct.", ["さんばん", "よんばん", "ごばん"], 0],
+          ["わたしの かぞくは ___です。", "There are five people in my family.", ["ごにん", "さんにん", "よにん"], 0],
+          ["「ㄱ」ハ シイン___。", "‘ㄱ’ is a consonant.", ["デス", "デシタ", "ダッタ"], 0],
+          ["かんこくごの ___こうぞうを まなびます。", "I learn the structure of Korean syllables.", ["おんせつ", "たんご", "もじ"], 0],
+          ["コノ ___ ノ コウゾウハ トテモ フクザツデス。", "The structure of this building is very complicated.", ["タテモノ", "ガッコウ", "ヘヤ"], 0],
+          ["あぶないから ___ いってください。", "It's dangerous, so please go quickly.", ["おそく", "はやく", "ゆっくり"], 1],
+          ["サキニ イッテクダサイ。ワタシハ スコシ アトデ ___。", "I'll go a little later.", ["イキマス", "キマス", "カエリマス"], 0],
+          ["うちの いぬは とても ___です。", "Our dog is very smart.", ["かしこい", "おおきい", "しろい"], 0],
+          ["ワタシハ カニガ スキナノデ ___ タベマス。", "I like crab, so I eat it often.", ["タマニ", "ヨク", "アマリ"], 1],
+          ["わたしは ___を まなんでいます。", "I am learning Korean.", ["にほんご", "かんこくご", "えいご"], 1],
+          ["サンバンノ ___ ガ タダシイデス。", "Answer number 3 is correct.", ["コタエ", "モンダイ", "ブンショウ"], 0],
+          ["ワタシノ カゾクハ ゴニン___。", "There are five people in my family.", ["デス", "デシタ", "ダッタ"], 0],
+          ["「ㄱ」は ___です。", "‘ㄱ’ is a consonant.", ["ぼいん", "しいん", "ことば"], 1],
+          ["カンコクゴノ オンセツコウゾウヲ ___マス。", "I learn the structure of Korean syllables.", ["キキ", "マナビ", "ヨミ"], 0],
+          ["この たてものの ___は とても ふくざつです。", "The structure of this building is very complicated.", ["こうぞう", "へや", "かべ"], 0],
+          ["アブナイカラ ハヤク イッテ___。", "It's dangerous, so please go quickly.", ["クダサイ", "イマス", "シマス"], 0],
+          ["さきに ___ください。", "Please go first.", ["きて", "いって", "かえって"], 1],
+          ["ウチノ ___ ハ トテモ カシコイデス。", "Our dog is very smart.", ["ネコ", "イヌ", "ウマ"], 1],
+          ["わたしは かにが すきなので よく ___ます。", "I like crab, so I eat it often.", ["のみ", "たべ", "よみ"], 1],
+          ["ワタシハ カンコクゴヲ マナンデ___。", "I am learning Korean.", ["イマス", "シマス", "ミマス"], 0]
+        ]
+      },
+      {
+        id: 57,
+        slug: "practice-57",
+        badge: "SET 57",
+        title: "Japanese Vocab Practice 3 · Parts 1 & 2",
+        subtitle: "80 Questions · Food, Drinks, Nature, Sky, Music & Interviews",
+        items: [
+          ["きょうは なにを ___いますか。", "What are you doing today?", ["たべて", "して", "よんで"], 1],
+          ["ハイ、___。", "Yes, I understand.", ["ワカリマシタ", "ミマシタ", "キキマシタ"], 0],
+          ["たべものを ___ たべました。", "I ate all the food.", ["すべて", "すこし", "もっと"], 0],
+          ["ミズヲ ___ クダサイ。", "Please give me more water.", ["モット", "スコシ", "タクサン"], 0],
+          ["ともだちが わたしに ___を くれました。", "My friend gave me a gift.", ["ぷれぜんと", "ほん", "かばん"], 0],
+          ["コーヒーヲ ___ クダサイ。", "Please give me a cup of coffee.", ["イッパイ", "ニハイ", "サンバイ"], 0],
+          ["きむちを ___ください。", "Please give me a little more kimchi.", ["もうすこし", "たくさん", "ぜんぶ"], 0],
+          ["ワタシモ カンコクゴヲ ___シマス。", "I also study Korean.", ["ベンキョウ", "リョコウ", "ウンドウ"], 0],
+          ["なにを ___いますか。", "What are you doing?", ["して", "よんで", "のんで"], 0],
+          ["イマ ナニヲ ___イマスカ。", "What are you doing now?", ["シテ", "タベテ", "ヨンデ"], 0],
+          ["きょうは ___を していますか。", "What are you doing today?", ["だれ", "なに", "どこ"], 1],
+          ["___、ワカリマシタ。", "Yes, I understand.", ["イイエ", "ハイ", "モウ"], 1],
+          ["タベモノヲ スベテ ___マシタ。", "I ate all the food.", ["タベ", "ノミ", "ヨミ"], 0],
+          ["みずを もっと ___。", "Please give me more water.", ["ください", "あります", "います"], 0],
+          ["トモダチガ ワタシニ プレゼントヲ ___マシタ。", "My friend gave me a gift.", ["モライ", "クレ", "アゲ"], 1],
+          ["こーひーを ___ください。", "Please give me a cup of coffee.", ["いっぱい", "にはい", "さんばい"], 0],
+          ["キムチヲ モウ ___ クダサイ。", "Please give me a little more kimchi.", ["タクサン", "スコシ", "ゼンブ"], 1],
+          ["わたしも ___を べんきょうします。", "I also study Korean.", ["えいご", "かんこくご", "にほんご"], 1],
+          ["ナニヲ ___イマスカ。", "What are you doing?", ["ヨンデ", "シテ", "ノンデ"], 1],
+          ["いま ___を していますか。", "What are you doing now?", ["だれ", "なに", "どこ"], 1],
+          ["きょうは なにを して___か。", "What are you doing today?", ["います", "いました", "いません"], 0],
+          ["ハイ、___マシタ。", "Yes, I understand.", ["ミ", "ワカリ", "キキ"], 1],
+          ["たべものを すべて ___ました。", "I ate all the food.", ["よみ", "たべ", "のみ"], 1],
+          ["ミズヲ モット ___。", "Please give me more water.", ["クダサイ", "アリマス", "イマス"], 0],
+          ["ともだちが ___に ぷれぜんとを くれました。", "My friend gave me a gift.", ["わたし", "あなた", "かれ"], 0],
+          ["コーヒーヲ イッパイ ___。", "Please give me a cup of coffee.", ["クダサイ", "シマス", "イマス"], 0],
+          ["きむちを ___ ください。", "Please give me a little more kimchi.", ["もうすこし", "もっとも", "ぜんぶ"], 0],
+          ["ワタシモ ___ ヲ ベンキョウシマス。", "I also study Korean.", ["カンコクゴ", "エイガ", "オンガク"], 0],
+          ["なにを して___か。", "What are you doing?", ["います", "いました", "いません"], 0],
+          ["イマ ___ ヲ シテイマスカ。", "What are you doing now?", ["ドコ", "ナニ", "ダレ"], 1],
+          ["___は なにを していますか。", "What are you doing today?", ["あした", "きょう", "きのう"], 1],
+          ["ハイ、ワカリ___。", "Yes, I understand.", ["マシタ", "マス", "タイ"], 0],
+          ["タベモノヲ ___ タベマシタ。", "I ate all the food.", ["モット", "スベテ", "スコシ"], 1],
+          ["みずを ___ください。", "Please give me more water.", ["もっと", "あまり", "ぜんぶ"], 0],
+          ["トモダチガ ワタシニ ___ヲ クレマシタ。", "My friend gave me a gift.", ["プレゼント", "カサ", "クツ"], 0],
+          ["こーひーを いっぱい ___。", "Please give me a cup of coffee.", ["ください", "あります", "います"], 0],
+          ["キムチヲ モウスコシ ___。", "Please give me a little more kimchi.", ["アリマス", "クダサイ", "シマス"], 1],
+          ["わたしも かんこくごを ___します。", "I also study Korean.", ["れんしゅう", "べんきょう", "りょこう"], 1],
+          ["ナニヲ シテイマス___。", "What are you doing?", ["カ", "ネ", "ヨ"], 0],
+          ["いま なにを ___いますか。", "What are you doing now?", ["たべて", "して", "よんで"], 1],
+          // Part 2 (40 items)
+          ["しゅうまつに ___します。", "I exercise on weekends.", ["べんきょう", "うんどう", "りょこう"], 1],
+          ["ボクジョウデ ___ ヲ カッテイマス。", "They raise cows on the farm.", ["ウマ", "ウシ", "ブタ"], 1],
+          ["あさに とりが ___います。", "Birds sing in the morning.", ["たべ", "うた", "とび"], 1],
+          ["ヒガ キエテ ハイダケガ ___マシタ。", "The fire went out and only ashes remained.", ["ノコリ", "キエ", "アリ"], 0],
+          ["たいようが ___から のぼります。", "The sun rises in the east.", ["にし", "ひがし", "みなみ"], 1],
+          ["コンヤハ ツキガ トテモ ___ デス。", "The moon is very bright tonight.", ["アカルイ", "クライ", "アオイ"], 0],
+          ["そらに ___が たくさん みえます。", "There are many stars visible in the sky.", ["つき", "ほし", "たいよう"], 1],
+          ["アノ カシュハ ウタガ ___ デス。", "That singer sings well.", ["ヘタ", "ウマイ", "オソイ"], 1],
+          ["ともだちと ___を うたいます。", "I sing songs with my friends.", ["おんがく", "うた", "えいが"], 1],
+          ["メンセツニイクタメニ ___ ヲ カイマシタ。", "I bought dress shoes for a job interview.", ["カバン", "クツ", "ボウシ"], 1],
+          ["___に うんどうします。", "I exercise on weekends.", ["しゅうまつ", "まいにち", "へいじつ"], 0],
+          ["ぼくじょうで うしを ___います。", "They raise cows on the farm.", ["のんで", "かって", "よんで"], 1],
+          ["アサニ トリガ ___マス。", "Birds sing in the morning.", ["ウタイ", "ハシリ", "ネ"], 0],
+          ["ひが きえて ___だけが のこりました。", "The fire went out and only ashes remained.", ["はい", "みず", "つち"], 0],
+          ["タイヨウガ ヒガシカラ ___マス。", "The sun rises in the east.", ["ノボリ", "オリ", "ハシリ"], 0],
+          ["こんやは つきが とても ___です。", "The moon is very bright tonight.", ["あかるい", "くらい", "あつい"], 0],
+          ["ソラニ ホシガ ___ ミエマス。", "There are many stars visible in the sky.", ["スコシ", "タクサン", "ゼンゼン"], 1],
+          ["あの かしゅは ___が うまいです。", "That singer sings well.", ["うた", "え", "りょうり"], 0],
+          ["トモダチト ウタヲ ___マス。", "I sing songs with my friends.", ["タベ", "ウタイ", "ヨミ"], 1],
+          ["めんせつに いくために くつを ___ました。", "I bought dress shoes for a job interview.", ["よみ", "かい", "み"], 1],
+          ["シュウマツニ ___シマス。", "I exercise on weekends.", ["ウンドウ", "ベンキョウ", "リョコウ"], 0],
+          ["ぼくじょうで ___を かっています。", "They raise cows on the farm.", ["うし", "うま", "ひつじ"], 0],
+          ["あさに ___が うたいます。", "Birds sing in the morning.", ["いぬ", "とり", "ねこ"], 1],
+          ["ヒガ キエテ ハイダケガ ___マシタ。", "The fire went out and only ashes remained.", ["キエ", "ノコリ", "ハジマリ"], 1],
+          ["たいようが ひがしから ___ます。", "The sun rises in the east.", ["のぼり", "おり", "はいり"], 0],
+          ["コンヤハ ___ ガ トテモ アカルイデス。", "The moon is very bright tonight.", ["ホシ", "ツキ", "ソラ"], 1],
+          ["そらに ほしが ___みえます。", "There are many stars visible in the sky.", ["よく", "たくさん", "あまり"], 1],
+          ["アノ カシュハ ウタガ ___デス。", "That singer sings well.", ["ヘタ", "ウマイ", "ニガテ"], 1],
+          ["ともだちと うたを ___ます。", "I sing songs with my friends.", ["うたい", "よみ", "のみ"], 0],
+          ["メンセツニイクタメニ クツヲ ___マシタ。", "I bought dress shoes for a job interview.", ["カイ", "ツクリ", "モチ"], 0],
+          ["しゅうまつに うんどう___。", "I exercise on weekends.", ["します", "です", "でした"], 0],
+          ["ボクジョウデ ウシヲ カッテ___。", "They raise cows on the farm.", ["イマス", "アリマス", "シマス"], 0],
+          ["あさに とりが うたい___。", "Birds sing in the morning.", ["ます", "たい", "でした"], 0],
+          ["ヒガ キエテ ___ダケガ ノコリマシタ。", "The fire went out and only ashes remained.", ["ハイ", "ミズ", "ツチ"], 0],
+          ["たいようが ___から のぼります。", "The sun rises in the east.", ["ひがし", "にし", "きた"], 0],
+          ["コンヤハ ツキガ トテモ ___。", "The moon is very bright tonight.", ["アカルイデス", "クライデス", "アツイデス"], 0],
+          ["そらに ほしが たくさん ___ます。", "There are many stars visible in the sky.", ["みえ", "あります", "とび"], 0],
+          ["アノ ___ ハ ウタガ ウマイデス。", "That singer sings well.", ["カシュ", "センセイ", "ガクセイ"], 0],
+          ["ともだちと ___を うたいます。", "I sing songs with my friends.", ["うた", "え", "ほん"], 0],
+          ["めんせつに いくために ___を かいました。", "I bought dress shoes for a job interview.", ["かばん", "くつ", "とけい"], 1]
+        ]
+      },
+      {
+        id: 58,
+        slug: "practice-58",
+        badge: "SET 58",
+        title: "Japanese Vocab Practice 4 · Parts 1 & 2",
+        subtitle: "80 Questions · Parks, Health, Culture, Tools & Daily Conversations",
+        items: [
+          ["こうえんに ___がおおいです。", "There are many trees in the park.", ["はな", "き", "くさ"], 1],
+          ["シツレイデスガ ___ デスカ。", "Excuse me, how old are you?", ["オナマエ", "オイクツ", "オシゴト"], 1],
+          ["あのひとは ___ですか。", "Who is that person?", ["なに", "だれ", "どこ"], 1],
+          ["アシガ イタクテ タクサン ___マセンデシタ。", "My leg hurt, so I couldn't walk much.", ["タベ", "アルケ", "ヨメ"], 1],
+          ["まいあさ ___をききます。", "I listen to the radio every morning.", ["テレビ", "らじお", "おんがく"], 1],
+          ["アタマガ イタクテ ___ニ イキマシタ。", "I went to the hospital because I had a headache.", ["ガッコウ", "ビョウイン", "ギンコウ"], 1],
+          ["ひざしがつよくて ___をかぶりました。", "I wore a hat because the sunlight was strong.", ["ぼうし", "くつ", "てぶくろ"], 0],
+          ["アサニ ___ ヲ タベマシタ。", "I ate a banana in the morning.", ["リンゴ", "バナナ", "ミカン"], 1],
+          ["わたしは ___でがっこうにいきます。", "I go to school by bus.", ["くるま", "ばす", "じてんしゃ"], 1],
+          ["ドウブツエンデ ___ ヲ ミマシタ。", "I saw a lion at the zoo.", ["ゾウ", "シシ", "サル"], 1],
+          ["___にきがおおいです。", "There are many trees in the park.", ["こうえん", "がっこう", "まち"], 0],
+          ["しつれいですが ___ですか。", "Excuse me, how old are you?", ["おいくつ", "おなまえ", "おしごと"], 0],
+          ["アノヒトハ ___ デスカ。", "Who is that person?", ["ドコ", "ダレ", "ナニ"], 1],
+          ["あしがいたくて たくさん ___ませんでした。", "My leg hurt, so I couldn't walk much.", ["あるけ", "はしれ", "およげ"], 0],
+          ["マイアサ ラジオヲ ___マス。", "I listen to the radio every morning.", ["ミ", "キキ", "ヨミ"], 1],
+          ["あたまがいたくて ___にいきました。", "I went to the hospital because I had a headache.", ["びょういん", "がっこう", "こうえん"], 0],
+          ["ヒザシガ ツヨクテ ___ ヲ カブリマシタ。", "I wore a hat because the sunlight was strong.", ["クツ", "ボウシ", "カサ"], 1],
+          ["あさに ___をたべました。", "I ate a banana in the morning.", ["みかん", "ばなな", "りんご"], 1],
+          ["ワタシハ バスデ ___ニ イキマス。", "I go to school by bus.", ["ガッコウ", "ギンコウ", "ビョウイン"], 0],
+          ["どうぶつえんで ___をみました。", "I saw a lion at the zoo.", ["しし", "とり", "ねこ"], 0],
+          ["コウエンニ キガ ___デス。", "There are many trees in the park.", ["オオイ", "スクナイ", "ナイ"], 0],
+          ["しつれいですがおいくつ ___。", "Excuse me, how old are you?", ["ですか", "でした", "します"], 0],
+          ["あの ___はだれですか。", "Who is that person?", ["ひと", "いぬ", "とり"], 0],
+          ["アシガ イタクテ タクサン アルケマセン___。", "My leg hurt, so I couldn't walk much.", ["デシタ", "デス", "マス"], 0],
+          ["まいあさ らじおを ___ます。", "I listen to the radio every morning.", ["きき", "み", "よみ"], 0],
+          ["アタマガ イタクテ ビョウインニ ___マシタ。", "I went to the hospital because I had a headache.", ["イキ", "キキ", "ミ"], 0],
+          ["ひざしが ___くてぼうしをかぶりました。", "I wore a hat because the sunlight was strong.", ["よわ", "つよ", "あかる"], 1],
+          ["アサニ バナナヲ ___マシタ。", "I ate a banana in the morning.", ["タベ", "ノミ", "カイ"], 0],
+          ["わたしはばすで ___にいきます。", "I go to school by bus.", ["がっこう", "えき", "うみ"], 0],
+          ["ドウブツエンデ シシヲ ___マシタ。", "I saw a lion at the zoo.", ["キキ", "ミ", "ヨミ"], 1],
+          ["こうえんにきが ___です。", "There are many trees in the park.", ["おおい", "すくない", "ない"], 0],
+          ["シツレイデスガ オイクツ ___。", "Excuse me, how old are you?", ["デスカ", "デシタ", "シマス"], 0],
+          ["あのひとはだれ ___。", "Who is that person?", ["ですか", "でした", "します"], 0],
+          ["アシガ イタクテ タクサン ___マセンデシタ。", "My leg hurt, so I couldn't walk much.", ["ハシレ", "アルケ", "オヨゲ"], 1],
+          ["まいあさらじおを ___ます。", "I listen to the radio every morning.", ["きき", "のみ", "かき"], 0],
+          ["アタマガ イタクテ ___ ニ イキマシタ。", "I went to the hospital because I had a headache.", ["ビョウイン", "コウエン", "トショカン"], 0],
+          ["ひざしがつよくて ___をかぶりました。", "I wore a hat because the sunlight was strong.", ["ぼうし", "くつ", "かばん"], 0],
+          ["アサニ ___ ヲ タベマシタ。", "I ate a banana in the morning.", ["リンゴ", "バナナ", "ブドウ"], 1],
+          ["わたしはばすでがっこうに ___ます。", "I go to school by bus.", ["いき", "きき", "のみ"], 0],
+          ["どうぶつえんでししを ___ました。", "I saw a lion at the zoo.", ["よみ", "み", "かき"], 1],
+          // Part 2 (40 items)
+          ["おれんじじゅーすを ___ください。", "Please give me a glass of orange juice.", ["いっぱい", "ひとつ", "すこし"], 0],
+          ["チズヲミテ ___ ヲ ミツケマシタ。", "I found the way by looking at a map.", ["イエ", "ミチ", "クルマ"], 1],
+          ["りんごを ___ください。", "Please give me one apple.", ["ふたつ", "ひとつ", "みっつ"], 1],
+          ["ワタシハ カンコクゴヲ ___ンデイマス。", "I am learning Korean.", ["ヨ", "マナ", "カ"], 1],
+          ["いっしょに ___しましょう。", "Let's study together.", ["あそび", "べんきょう", "りょこう"], 1],
+          ["キョウハ カンコクノ ___ ヲ マナビマショウ。", "Let's learn about Korean culture today.", ["ブンカ", "レキシ", "チズ"], 0],
+          ["この ___はどうやってよみますか。", "How do you read this letter/character?", ["もじ", "ことば", "ぶん"], 0],
+          ["ガイコクジンガ ___ ヲ マナンデイマス。", "Foreigners are learning Hangul.", ["ニホンゴ", "ハングル", "エイゴ"], 1],
+          ["こいぬが ___をふっています。", "The puppy is wagging its tail.", ["みみ", "しっぽ", "あし"], 1],
+          ["キヲキルタメニ ___ ヲ ツカイマシタ。", "I used an axe to cut the tree.", ["ノコギリ", "オノ", "ハサミ"], 1],
+          ["オレンジジュースヲ ___クダサイ。", "Please give me a glass of orange juice.", ["イッパイ", "ヒトツ", "ミッツ"], 0],
+          ["ちずをみて ___をみつけました。", "I found the way by looking at a map.", ["みち", "いえ", "えき"], 0],
+          ["リンゴヲ ヒトツ___。", "Please give me one apple.", ["クダサイ", "シマス", "イキマス"], 0],
+          ["わたしはかんこくごを ___んでいます。", "I am learning Korean.", ["よ", "まな", "の"], 1],
+          ["イッショニ ___シマショウ。", "Let's study together.", ["リョコウ", "ベンキョウ", "ウンドウ"], 1],
+          ["きょうはかんこくの ___をまなびましょう。", "Let's learn about Korean culture today.", ["ぶんか", "れきし", "ことば"], 0],
+          ["コノ モジハ ドウヤッテ ___マスカ。", "How do you read this letter/character?", ["カキ", "ヨミ", "ハナシ"], 1],
+          ["がいこくじんが ___をまなんでいます。", "Foreigners are learning Hangul.", ["はんぐる", "にほんご", "えいご"], 0],
+          ["コイヌガ シッポヲ ___テイマス。", "The puppy is wagging its tail.", ["フッ", "モッ", "ノッ"], 0],
+          ["きをきるためにおのを ___いました。", "I used an axe to cut the tree.", ["の", "つか", "も"], 1],
+          ["おれんじじゅーすをいっぱい ___。", "Please give me a glass of orange juice.", ["ください", "あります", "のみます"], 0],
+          ["チズヲ ___ ミチヲ ミツケマシタ。", "I found the way by looking at a map.", ["ヨンデ", "ミテ", "カイテ"], 1],
+          ["りんごをひとつ ___。", "Please give me one apple.", ["ください", "のみます", "あります"], 0],
+          ["ワタシハ ___ ヲ マナンデイマス。", "I am learning Korean.", ["エイゴ", "カンコクゴ", "チュウゴクゴ"], 1],
+          ["いっしょにべんきょう ___。", "Let's study together.", ["しましょう", "しました", "します"], 0],
+          ["キョウハ カンコクノ ブンカヲ ___マショウ。", "Let's learn about Korean culture today.", ["ヨミ", "マナビ", "キキ"], 1],
+          ["このもじはどうやって ___ますか。", "How do you read this letter/character?", ["よみ", "かき", "はなし"], 0],
+          ["ガイコクジンガ ハングルヲ ___ンデイマス。", "Foreigners are learning Hangul.", ["ヨ", "マナ", "ノ"], 1],
+          ["こいぬがしっぽを ___ています。", "The puppy is wagging its tail.", ["ふっ", "のっ", "もっ"], 0],
+          ["キヲキルタメニ オノヲ ___イマシタ。", "I used an axe to cut the tree.", ["ツカ", "ノミ", "カキ"], 0],
+          ["オレンジジュースヲ イッパイ ___。", "Please give me a glass of orange juice.", ["クダサイ", "ノミマス", "アリマス"], 0],
+          ["ちずを ___みちをみつけました。", "I found the way by looking at a map.", ["みて", "よんで", "かいて"], 0],
+          ["リンゴヲ ___ クダサイ。", "Please give me one apple.", ["ミッツ", "ヒトツ", "フタツ"], 1],
+          ["わたしは ___をまなんでいます。", "I am learning Korean.", ["えいご", "かんこくご", "にほんご"], 1],
+          ["イッショニ ベンキョウ ___。", "Let's study together.", ["シマショウ", "シマシタ", "シマス"], 0],
+          ["きょうは ___のぶんかをまなびましょう。", "Let's learn about Korean culture today.", ["にほん", "かんこく", "ちゅうごく"], 1],
+          ["コノ モジハ ___ ヨミマスカ。", "How do you read this letter/character?", ["ドウヤッテ", "イツ", "ドコデ"], 0],
+          ["がいこくじんがはんぐるを ___でいます。", "Foreigners are learning Hangul.", ["よん", "まなん", "のん"], 1],
+          ["コイヌガ ___ ヲ フッテイマス。", "The puppy is wagging its tail.", ["アシ", "シッポ", "ミミ"], 1],
+          ["きをきるために ___をつかいました。", "I used an axe to cut the tree.", ["はさみ", "おの", "かさ"], 1]
+        ]
+      },
+      {
+        id: 59,
+        slug: "practice-59",
+        badge: "SET 59",
+        title: "Japanese Vocab Practice 5 & 6",
+        subtitle: "160 Questions · Family, Seasons, Days of the Week, Health & Errands",
+        items: [
+          // Practice 5 Part 1 (40 items)
+          ["おとうとがきれいな ___ をかいました。", "My younger brother bought a pretty hairband.", ["へあばんど", "べると", "こーひー"], 0],
+          ["ズボンガオオキカッタノデ ___ ヲシマシタ。", "I wore a belt because the pants were big.", ["ベルト", "スキー", "キス"], 0],
+          ["こどもがおかあさんに ___ をしました。", "The child gave a kiss to the mother.", ["きす", "へあばんど", "くさ"], 0],
+          ["オトウサンハ ___ ニイキマシタ。", "Dad went to work.", ["ガッコウ", "カイシャ", "コウエン"], 1],
+          ["わたしのおにいさんは ___ です。", "My older brother is a university student.", ["だいがくせい", "かいしゃいん", "せんせい"], 0],
+          ["アニガワタシヲ ___ テクレマシタ。", "My older brother helped me.", ["ミ", "タスケ", "オシエ"], 1],
+          ["おじさん、この ___ はただしいですか。", "Sir, is this the right way?", ["みち", "くさ", "うさぎ"], 0],
+          ["アサニ ___ ヲノミマス。", "I drink coffee in the morning.", ["コーヒー", "ジュース", "ミズ"], 0],
+          ["ふゆにともだちと ___ をしました。", "I went skiing with friends in winter.", ["すきー", "べると", "きす"], 0],
+          ["ウサギガ ___ ヲタベテイマス。", "The rabbit is eating grass.", ["クサ", "ニク", "サカナ"], 0],
+          ["イモウトガキレイナ ___ ヲカイマシタ。", "My younger sister bought a pretty hairband.", ["ベルト", "ヘアバンド", "ボウシ"], 1],
+          ["ずぼんがおおきかったので ___ をしました。", "I wore a belt because the pants were big.", ["すきー", "べると", "こーひー"], 1],
+          ["コドモガオカアサンニ ___ ヲシマシタ。", "The child gave a kiss to the mother.", ["ハグ", "キス", "アイサツ"], 1],
+          ["おとうさんは ___ にいきました。", "Dad went to work.", ["かいしゃ", "がっこう", "うみ"], 0],
+          ["ワタシノオニイサンハ ___ デス。", "My older brother is a university student.", ["センセイ", "ダイガクセイ", "イシャ"], 1],
+          ["あにがわたしを ___ てくれました。", "My older brother helped me.", ["たすけ", "よん", "のせ"], 0],
+          ["オジサン、コノ ___ ハタダシイデスカ。", "Sir, is this the right way?", ["ミチ", "カサ", "ヘヤ"], 0],
+          ["あさに ___ をのみます。", "I drink coffee in the morning.", ["こーひー", "おちゃ", "ぎゅうにゅう"], 0],
+          ["フユニトモダチト ___ ヲシマシタ。", "I went skiing with friends in winter.", ["スキー", "サッカー", "ヤキュウ"], 0],
+          ["うさぎが ___ をたべています。", "The rabbit is eating grass.", ["くさ", "はな", "くだもの"], 0],
+          ["おとうとが ___ をかいました。", "My younger brother bought a pretty hairband.", ["へあばんど", "ぼうし", "めがね"], 0],
+          ["ズボンガ ___ ノデベルトヲシマシタ。", "I wore a belt because the pants were big.", ["チイサカッタ", "オオキカッタ", "アタラシカッタ"], 1],
+          ["こどもが ___ にきすをしました。", "The child gave a kiss to the mother.", ["おかあさん", "おとうさん", "ともだち"], 0],
+          ["オトウサンハカイシャニ ___。", "Dad went to work.", ["ノミマシタ", "イキマシタ", "ネマシタ"], 1],
+          ["わたしの ___ はだいがくせいです。", "My older brother is a university student.", ["おにいさん", "おとうと", "おじさん"], 0],
+          ["アニガ ___ ヲタスケテクレマシタ。", "My older brother helped me.", ["ワタシ", "トモダチ", "イモウト"], 0],
+          ["おじさん、このみちは ___ ですか。", "Sir, is this the right way?", ["タダシイ", "ナガイ", "セマイ"], 0],
+          ["アサニコーヒーヲ ___。", "I drink coffee in the morning.", ["ノミマス", "タベマス", "カイマス"], 0],
+          ["ふゆにともだちとすきーを ___。", "I went skiing with friends in winter.", ["しました", "のみました", "よみました"], 0],
+          ["ウサギガクサヲ ___。", "The rabbit is eating grass.", ["タベテイマス", "ノンデイマス", "ミテイマス"], 0],
+          ["イモウトガキレイナヘアバンドヲ ___。", "My younger sister bought a pretty hairband.", ["カイマシタ", "ミマシタ", "ヨミマシタ"], 0],
+          ["ずぼんが ___ のでべるとをしました。", "I wore a belt because the pants were big.", ["おおきかった", "ちいさかった", "あたらしかった"], 0],
+          ["コドモガ ___ ニキスヲシマシタ。", "The child gave a kiss to the mother.", ["オカアサン", "トモダチ", "センセイ"], 0],
+          ["おとうさんはかいしゃに ___。", "Dad went to work.", ["いきました", "きました", "はしりました"], 0],
+          ["ワタシノオニイサンハダイガクセイ ___。", "My older brother is a university student.", ["デス", "マス", "デシタ"], 0],
+          ["あにがわたしをたすけて ___。", "My older brother helped me.", ["くれました", "あります", "いました"], 0],
+          ["オジサン、コノミチハ ___ デスカ。", "Sir, is this the right way?", ["タダシイ", "シズカ", "アカルイ"], 0],
+          ["あさにこーひーを ___。", "I drink coffee in the morning.", ["のみます", "たべます", "します"], 0],
+          ["フユニトモダチトスキーヲ ___。", "I went skiing with friends in winter.", ["シマシタ", "カイマシタ", "モチマシタ"], 0],
+          ["うさぎがくさを ___。", "The rabbit is eating grass.", ["たべています", "よんでいます", "きいています"], 0],
+          // Practice 5 Part 2 (40 items)
+          ["___ はけんこうにいいです。", "Tomatoes are good for health.", ["ぶどう", "とまと", "ぴざ"], 1],
+          ["ユウハンニ ___ ヲタベマシタ。", "I ate pizza for dinner.", ["ブドウ", "スカート", "ピザ"], 2],
+          ["ぶどうを ___ かいました。", "I bought a bunch of grapes.", ["ひとふさ", "いっぱい", "ひとつ"], 0],
+          ["デンシャニノッテ ___ ニイキマシタ。", "I went to Busan by train.", ["トウキョウ", "プサン", "オオサカ"], 1],
+          ["おねえさんがあたらしい ___ をきました。", "My older sister wore a new skirt.", ["すかーと", "ぼうし", "しゃつ"], 0],
+          ["コロンデ ___ ガデマシタ。", "I fell down and bled.", ["ミズ", "チ", "アセ"], 1],
+          ["きょうは ___ がおおくふっています。", "It is raining heavily today.", ["ゆき", "あめ", "かぜ"], 1],
+          ["カンコクゴデ ___ ヲイッテミテクダサイ。", "Please say the days of the week in Korean.", ["ヨウビ", "ツキ", "トシ"], 0],
+          ["げつようびから ___ がはじまります。", "Classes start from Monday.", ["じゅぎょう", "やすみ", "しけん"], 0],
+          ["カヨウビニ ___ ガアリマス。", "There is an exam on Tuesday.", ["ジュギョウ", "シケン", "パーティー"], 1],
+          ["トマトハ ___ ニイイデス。", "Tomatoes are good for health.", ["ケンコウ", "シゴト", "ベンキョウ"], 0],
+          ["ゆうはんに ___ をたべました。", "I ate pizza for dinner.", ["ぴざ", "ぱん", "さかな"], 0],
+          ["ブドウヲヒトフサ ___。", "I bought a bunch of grapes.", ["カイマシタ", "タベマシタ", "ノミマシタ"], 0],
+          ["でんしゃに ___ ぷさんにいきました。", "I went to Busan by train.", ["のって", "あるいて", "とんで"], 0],
+          ["オネエサンガアタラシイ ___ ヲキマシタ。", "My older sister wore a new skirt.", ["スカート", "コート", "クツ"], 0],
+          ["ころんでちが ___。", "I fell down and bled.", ["のみました", "でました", "とびました"], 1],
+          ["キョウハアメガオオク ___。", "It is raining heavily today.", ["フッテイマス", "アリマス", "ミエマス"], 0],
+          ["かんこくごでようびを ___。", "Please say the days of the week in Korean.", ["いってみてください", "かいてください", "よんでください"], 0],
+          ["ゲツヨウビカラジュギョウガ ___。", "Classes start from Monday.", ["ハジマリマス", "オワリマス", "ヤスミマス"], 0],
+          ["かようびにしけんが ___。", "There is an exam on Tuesday.", ["あります", "います", "なります"], 0],
+          ["とまとはけんこうに ___ です。", "Tomatoes are good for health.", ["いい", "わるい", "あかい"], 0],
+          ["ユウハンニピザヲ ___。", "I ate pizza for dinner.", ["タベマシタ", "カイマシタ", "ヨミマシタ"], 0],
+          ["___ ヲヒトフサカイマシタ。", "I bought a bunch of grapes.", ["ブドウ", "リンゴ", "ミカン"], 0],
+          ["でんしゃにのって ___ にいきました。", "I went to Busan by train.", ["ぷさん", "きょうと", "なごや"], 0],
+          ["おねえさんが ___ すかーとをきました。", "My older sister wore a new skirt.", ["あたらしい", "ふるい", "あおい"], 0],
+          ["コロンデチガ ___。", "I fell down and bled.", ["デマシタ", "キマシタ", "アリマシタ"], 0],
+          ["きょうはあめが ___ ふっています。", "It is raining heavily today.", ["おおく", "すこし", "はやく"], 0],
+          ["カンコクゴデヨウビヲ ___。", "Please say the days of the week in Korean.", ["イッテミテクダサイ", "カイテクダサイ", "ミテクダサイ"], 0],
+          ["げつようびからじゅぎょうが ___。", "Classes start from Monday.", ["はじまります", "おわります", "やすみます"], 0],
+          ["カヨウビニシケンガ ___。", "There is an exam on Tuesday.", ["アリマス", "イキマス", "ハシリマス"], 0],
+          ["トマトハケンコウニ ___。", "Tomatoes are good for health.", ["イイデス", "ワルイデス", "シズカデス"], 0],
+          ["ゆうはんにぴざを ___。", "I ate pizza for dinner.", ["たべました", "のみました", "かいました"], 0],
+          ["ブドウヲ ___ カイマシタ。", "I bought a bunch of grapes.", ["ヒトフサ", "イッポン", "イチマイ"], 0],
+          ["デンシャニノッテプサンニ ___。", "I went to Busan by train.", ["イキマシタ", "キマシタ", "カエリマシタ"], 0],
+          ["おねえさんがあたらしいすかーとを ___。", "My older sister wore a new skirt.", ["きました", "ぬぎました", "かいました"], 0],
+          ["ころんで ___ がでました。", "I fell down and bled.", ["ち", "みず", "なみだ"], 0],
+          ["キョウハ ___ ガオオクフッテイマス。", "It is raining heavily today.", ["アメ", "ユキ", "カゼ"], 0],
+          ["かんこくごで ___ をいってみてください。", "Please say the days of the week in Korean.", ["ようび", "がくせい", "たんご"], 0],
+          ["ゲツヨウビカラ ___ ガハジマリマス。", "Classes start from Monday.", ["ジュギョウ", "ヤスミ", "リョコウ"], 0],
+          ["かようびに ___ があります。", "There is an exam on Tuesday.", ["しけん", "えいが", "かいぎ"], 0],
+          // Practice 6 Part 1 (40 items)
+          ["___ にはクラブかつどうをします。", "We have club activities on Wednesday.", ["げつようび", "すいようび", "きんようび"], 1],
+          ["モクヨウビニトモダチニアウ ___ ヲシマシタ。", "I arranged to meet a friend on Thursday.", ["シアイ", "ヤクソク", "リョコウ"], 1],
+          ["きんようびの ___ にえいがをみます。", "I will watch a movie on Friday evening.", ["ゆうがた", "あさ", "ひる"], 0],
+          ["ドヨウビハイエデ ___。", "I rest at home on Saturday.", ["ベンキョウシマス", "ヤスミマス", "ハタラキマス"], 1],
+          ["かんこくごには ___ があります。", "Korean has diphthongs.", ["にじゅうぼいん", "しいん", "たんご"], 0],
+          ["「ア」ハ ___ デス。", "‘ㅏ’ is a vowel.", ["シイン", "ボイン", "モジ"], 1],
+          ["やきゅうの ___ をみるのがすきです。", "I like watching baseball games.", ["しあい", "がっこう", "りょうり"], 0],
+          ["ケンコウノタメニ ___ ヲハジメマシタ。", "I started yoga for my health.", ["ヨガ", "ヤキュウ", "スキー"], 0],
+          ["きつねはとてもかしこい ___ です。", "The fox is a very clever animal.", ["どうぶつ", "ひと", "とり"], 0],
+          ["ユメハ ___ ニナルコトデス。", "My dream is to become a chef.", ["イシャ", "リョウリシ", "ガクセイ"], 1],
+          ["すいようびにはクラブ ___ をします。", "We have club activities on Wednesday.", ["かつどう", "やすみ", "しごと"], 0],
+          ["もくようびにともだちに ___ やくそくをしました。", "I arranged to meet a friend on Thursday.", ["あう", "はなす", "よぶ"], 0],
+          ["キンヨウビノユウガタニ ___ ヲミマス。", "I will watch a movie on Friday evening.", ["エイガ", "テレビ", "サッカー"], 0],
+          ["どようびは ___ でやすみます。", "I rest at home on Saturday.", ["いえ", "がっこう", "こうえん"], 0],
+          ["カンコクゴニハニジュウボインガ ___。", "Korean has diphthongs.", ["アリマス", "イマス", "ナリマス"], 0],
+          ["「あ」は ___ です。", "‘ㅏ’ is a vowel.", ["ぼいん", "しいん", "ことば"], 0],
+          ["ヤキュウノシアイヲミルノガ ___ デス。", "I like watching baseball games.", ["キライ", "スキ", "ジョウズ"], 1],
+          ["けんこうのために ___ をはじめました。", "I started yoga for my health.", ["よが", "すもう", "すいえい"], 0],
+          ["キツネハトテモ ___ ドウブツデス。", "The fox is a very clever animal.", ["カシコイ", "オソイ", "オモイ"], 0],
+          ["ゆめはりょうりしに ___ ことです。", "My dream is to become a chef.", ["なる", "いく", "のる"], 0],
+          ["___ ニハクラブカツドウヲシマス。", "We have club activities on Wednesday.", ["スイヨウビ", "ドヨウビ", "カヨウビ"], 0],
+          ["もくようびにともだちにあう ___ をしました。", "I arranged to meet a friend on Thursday.", ["やくそく", "えいが", "しゅくだい"], 0],
+          ["きんようびのゆうがたに ___ をみます。", "I will watch a movie on Friday evening.", ["えいが", "ほん", "ざっし"], 0],
+          ["ドヨウビハ ___ デヤスミマス。", "I rest at home on Saturday.", ["イエ", "ガッコウ", "トショカン"], 0],
+          ["かんこくごにはにじゅうぼいんが ___。", "Korean has diphthongs.", ["あります", "います", "なります"], 0],
+          ["「ア」はぼいん ___。", "‘ㅏ’ is a vowel.", ["です", "でした", "ます"], 0],
+          ["___ のしあいをみるのがすきです。", "I like watching baseball games.", ["やきゅう", "てにす", "ごるふ"], 0],
+          ["ケンコウノタメニヨガヲ ___。", "I started yoga for my health.", ["ハジメマシタ", "オワリマシタ", "ヤメマシタ"], 0],
+          ["きつねはとてもかしこいどうぶつ ___。", "The fox is a very clever animal.", ["です", "でした", "ます"], 0],
+          ["ユメハリョウリシニナル ___ デス。", "My dream is to become a chef.", ["コト", "ヒト", "モノ"], 0],
+          ["すいようびには ___ をします。", "We have club activities on Wednesday.", ["クラブカツドウ", "リョコウ", "ベンキョウ"], 0],
+          ["モクヨウビニトモダチニ ___ ヤクソクヲシマシタ。", "I arranged to meet a friend on Thursday.", ["アウ", "ミル", "カク"], 0],
+          ["キンヨウビノ ___ ニエイガヲミマス。", "I will watch a movie on Friday evening.", ["ユウガタ", "アサ", "ヨルジュウ"], 0],
+          ["どようびはいえで ___。", "I rest at home on Saturday.", ["やすみます", "はたらきます", "あそびます"], 0],
+          ["カンコクゴニハ ___ ガアリマス。", "Korean has diphthongs.", ["ニジュウボイン", "ヒト", "ブン"], 0],
+          ["「あ」は ___ です。", "‘ㅏ’ is a vowel.", ["ぼいん", "しいん", "ぶん"], 0],
+          ["ヤキュウノシアイヲ ___ ノガスキデス。", "I like watching baseball games.", ["ミル", "カク", "ノム"], 0],
+          ["けんこうのためによがを ___。", "I started yoga for my health.", ["はじめました", "かいました", "みました"], 0],
+          ["キツネハトテモカシコイ ___ デス。", "The fox is a very clever animal.", ["ドウブツ", "トリ", "サカナ"], 0],
+          ["ゆめは ___ になることです。", "My dream is to become a chef.", ["りょうりし", "がくせい", "せんせい"], 0],
+          // Practice 6 Part 2 (40 items)
+          ["まいあさ ___ をのみます。", "I drink milk every morning.", ["みず", "ぎゅうにゅう", "こーひー"], 1],
+          ["テガミヲオクルタメニ ___ ヲカイマシタ。", "I bought a stamp to send a letter.", ["キップ", "キッテ", "ティッシュ"], 1],
+          ["そうるいきの ___ をよやくしました。", "I reserved a ticket to Seoul.", ["きって", "きっぷ", "てがみ"], 1],
+          ["ティッシュガナカッタノデチョット ___。", "I borrowed some tissue because there was none.", ["カリマシタ", "カイマシタ", "ノミマシタ"], 0],
+          ["にゅーすをみて ___ をかくにんしました。", "I checked the weather by watching the news.", ["てんき", "よてい", "じかん"], 0],
+          ["リンゴヲ ___。", "I eat apples.", ["カイマス", "タベマス", "ノミマス"], 1],
+          ["いちばで ___ をかいます。", "I buy fruit at the market.", ["やさい", "くだもの", "ぎゅうにゅう"], 1],
+          ["キノウアタラシイ ___ ヲカイマシタ。", "I bought a new bag yesterday.", ["カバン", "クツ", "ボウシ"], 0],
+          ["わたしは ___ です。", "I am a student.", ["せんせい", "がくせい", "いしゃ"], 1],
+          ["ユウガタニ ___ ヲタベマシタ。", "I ate chicken in the evening.", ["サカナ", "チキン", "パン"], 1],
+          ["マイアサギュウニュウヲ ___。", "I drink milk every morning.", ["ノミマス", "タベマス", "カイマス"], 0],
+          ["てがみをおくるために ___ をかいました。", "I bought a stamp to send a letter.", ["きって", "きっぷ", "ちず"], 0],
+          ["ソウルイキノキップヲ ___。", "I reserved a ticket to Seoul.", ["ヨヤクシマシタ", "カリマシタ", "ツカイマシタ"], 0],
+          ["てぃっしゅがなかったのでちょっと ___。", "I borrowed some tissue because there was none.", ["かりました", "かいました", "もらいました"], 0],
+          ["ニュースヲミテ ___ ヲカクニンシマシタ。", "I checked the weather by watching the news.", ["ヨテイ", "テンキ", "ジカン"], 1],
+          ["りんごを ___。", "I eat apples.", ["たべます", "のみます", "よみます"], 0],
+          ["イチバデクダモノヲ ___。", "I buy fruit at the market.", ["カイマス", "ミマス", "ノミマス"], 0],
+          ["きのうあたらしい ___ をかいました。", "I bought a new bag yesterday.", ["ぼうし", "かばん", "くつ"], 1],
+          ["ワタシハ ___ デス。", "I am a student.", ["イシャ", "ガクセイ", "カイシャイン"], 1],
+          ["ゆうがたにちきんを ___。", "I ate chicken in the evening.", ["のみました", "たべました", "かいました"], 1],
+          ["___ をのみます。", "I drink milk every morning.", ["ぎゅうにゅう", "おちゃ", "じゅーす"], 0],
+          ["テガミヲ ___ タメニキッテヲカイマシタ。", "I bought a stamp to send a letter.", ["オクル", "ヨム", "カク"], 0],
+          ["そうるいきのきっぷを ___ しました。", "I reserved a ticket to Seoul.", ["よやく", "れんしゅう", "べんきょう"], 0],
+          ["ティッシュガナカッタノデ ___ カリマシタ。", "I borrowed some tissue because there was none.", ["タクサン", "チョット", "マイニチ"], 1],
+          ["___ をみててんきをかくにんしました。", "I checked the weather by watching the news.", ["にゅーす", "えいが", "ほん"], 0],
+          ["リンゴヲタベ ___。", "I eat apples.", ["マス", "デス", "ダ"], 0],
+          ["いちばでくだものを ___。", "I buy fruit at the market.", ["かいます", "のみます", "ききます"], 0],
+          ["キノウ ___ カバンヲカイマシタ。", "I bought a new bag yesterday.", ["アタラシイ", "フルイ", "オモイ"], 0],
+          ["わたしはがくせい ___。", "I am a student.", ["でした", "です", "ます"], 1],
+          ["ユウガタニチキンヲ ___。", "I ate chicken in the evening.", ["タベマシタ", "ノミマシタ", "カイマシタ"], 0],
+          ["マイアサ ___ ヲノミマス。", "I drink milk every morning.", ["ギュウニュウ", "コーヒー", "ミズ"], 0],
+          ["てがみをおくるためにきってを ___。", "I bought a stamp to send a letter.", ["かいました", "もらいました", "みました"], 0],
+          ["ソウルイキノ ___ ヲヨヤクシマシタ。", "I reserved a ticket to Seoul.", ["キップ", "キッテ", "テガミ"], 0],
+          ["てぃっしゅがなかったので ___ かりました。", "I borrowed some tissue because there was none.", ["ちょっと", "とても", "まだ"], 0],
+          ["ニュースをみててんきを ___ しました。", "I checked the weather by watching the news.", ["かくにん", "れんしゅう", "よやく"], 0],
+          ["___ をたべます。", "I eat apples.", ["りんご", "ぱん", "にく"], 0],
+          ["イチバデ ___ ヲカイマス。", "I buy fruit at the market.", ["クダモノ", "ギュウニュウ", "サカナ"], 0],
+          ["きのうあたらしいかばんを ___。", "I bought a new bag yesterday.", ["かいました", "かしました", "おきました"], 0],
+          ["ワタシハガクセイ ___。", "I am a student.", ["デス", "ダ", "マシタ"], 0],
+          ["___ ヲタベマシタ。", "I ate chicken in the evening.", ["チキン", "パスタ", "スープ"], 0]
+        ]
+      },
+      {
+        id: 60,
+        slug: "practice-60",
+        badge: "SET 60",
+        title: "Japanese Vocab Practice 7 & 8",
+        subtitle: "160 Questions · Numbers, Farms, Hospital, Meals & Family",
+        items: [
+          // Practice 7 Part 1 (40 items)
+          ["あの ___ はえをじょうずにかきます。", "That painter draws well.", ["がくせい", "がか", "いしゃ"], 1],
+          ["リンゴヲ ___ クダサイ。", "Please give me two apples.", ["ヒトツ", "フタツ", "ミッツ"], 1],
+          ["おんがくをおおきくきいたので ___ がいたいです。", "My ears hurt because I listened to loud music.", ["あたま", "みみ", "め"], 1],
+          ["トケイヲミテ ___ ヲカクニンシマシタ。", "I checked the time by looking at the clock.", ["ジカン", "ヨテイ", "テンキ"], 0],
+          ["せかいのいろいろな ___ をりょこうしたいです。", "I want to travel to many countries in the world.", ["まち", "くに", "みせ"], 1],
+          ["ノウジョウデ ___ ヲカッテイマス。", "They raise pigs on the farm.", ["ウシ", "ブタ", "ウマ"], 1],
+          ["ぶたにくが ___ です。", "I like pork.", ["きらい", "すき", "じょうず"], 1],
+          ["サムカッタノデ ___ ヲキマシタ。", "I wore a sweater because it was cold.", ["セーター", "スカート", "ボウシ"], 0],
+          ["いちばんのがくせいから ___ してください。", "Student number 1, please present first.", ["はっぴょう", "れんしゅう", "べんきょう"], 0],
+          ["コンカイノシケンハチョット ___ デス。", "This exam was a bit difficult.", ["ムズカシカッタ", "ヤサシカッタ", "オモシロカッタ"], 0],
+          ["アノガカハエヲジョウズニ ___。", "That painter draws well.", ["カキマス", "ヨミマス", "ミマス"], 0],
+          ["りんごを ___ ください。", "Please give me two apples.", ["ふたつ", "よっつ", "いつつ"], 0],
+          ["オンガクヲオオキクキイタノデ ___ ガイタイデス。", "My ears hurt because I listened to loud music.", ["メ", "ミミ", "クチ"], 1],
+          ["とけいをみて ___ をかくにんしました。", "I checked the time by looking at the clock.", ["じかん", "てんき", "なまえ"], 0],
+          ["セカイノイロイロナクニヲ ___ シタイデス。", "I want to travel to many countries in the world.", ["ベンキョウ", "リョコウ", "シゴト"], 1],
+          ["のうじょうでぶたを ___。", "They raise pigs on the farm.", ["かっています", "たべています", "のんでいます"], 0],
+          ["ブタニクガ ___ デス。", "I like pork.", ["スキ", "キライ", "シズカ"], 0],
+          ["さむかったので ___ をきました。", "I wore a sweater because it was cold.", ["せーたー", "こーと", "ぼうし"], 0],
+          ["イチバンノガクセイカラ ___ シテクダサイ。", "Student number 1, please present first.", ["ハッピョウ", "ベンキョウ", "レンシュウ"], 0],
+          ["こんかいのしけんはちょっと ___ です。", "This exam was a bit difficult.", ["むずかしかった", "やさしかった", "おもしろかった"], 0],
+          ["___ はえをじょうずにかきます。", "That painter draws well.", ["あのがか", "あのおとこ", "あのせんせい"], 0],
+          ["リンゴヲフタツ ___。", "Please give me two apples.", ["クダサイ", "タベマス", "カイマス"], 0],
+          ["おんがくをおおきくきいたのでみみが ___ です。", "My ears hurt because I listened to loud music.", ["いたい", "あかい", "きれい"], 0],
+          ["トケイヲミテジカンヲ ___ シマシタ。", "I checked the time by looking at the clock.", ["カクニン", "ベンキョウ", "レンシュウ"], 0],
+          ["せかいの ___ な くにをりょこうしたいです。", "I want to travel to many countries in the world.", ["おおきい", "いろいろ", "あたらしい"], 1],
+          ["ノウジョウデブタヲ ___。", "They raise pigs on the farm.", ["カッテイマス", "タベテイマス", "ミテイマス"], 0],
+          ["ぶたにくがすき ___。", "I like pork.", ["です", "ます", "でした"], 0],
+          ["サムカッタノデセーターヲ ___。", "I wore a sweater because it was cold.", ["キマシタ", "ヌギマシタ", "カイマシタ"], 0],
+          ["いちばんの ___ からはっぴょうしてください。", "Student number 1, please present first.", ["がくせい", "せんせい", "こうちょう"], 0],
+          ["コンカイノシケンハ ___ ムズカシカッタデス。", "This exam was a bit difficult.", ["トテモ", "チョット", "マッタク"], 1],
+          ["アノガカハ ___ ヲジョウズニカキマス。", "That painter draws well.", ["エ", "ホン", "シャシン"], 0],
+          ["りんごをふたつ ___。", "Please give me two apples.", ["ください", "あります", "います"], 0],
+          ["オンガクヲオオキクキイタノデミミガ ___ デス。", "My ears hurt because I listened to loud music.", ["イタイ", "タカイ", "ヒロイ"], 0],
+          ["とけいを ___ じかんをかくにんしました。", "I checked the time by looking at the clock.", ["みて", "きいて", "かいて"], 0],
+          ["セカイノイロイロナ ___ ヲリョコウシタイデス。", "I want to travel to many countries in the world.", ["クニ", "マチ", "ミセ"], 0],
+          ["のうじょうで ___ をかっています。", "They raise pigs on the farm.", ["ぶた", "うし", "とり"], 0],
+          ["ブタニクガスキ ___。", "I like pork.", ["デス", "マス", "ダ"], 0],
+          ["さむかったのでせーたーを ___。", "I wore a sweater because it was cold.", ["きました", "かいました", "みました"], 0],
+          ["イチバンノガクセイカラハッピョウ ___。", "Student number 1, please present first.", ["シテクダサイ", "シマス", "シマシタ"], 0],
+          ["こんかいのしけんはちょっとむずかしかった ___。", "This exam was a bit difficult.", ["です", "ます", "でした"], 0],
+          // Practice 7 Part 2 (40 items)
+          ["___ のこたえがただしいです。", "Number 3 is correct.", ["よんばん", "さんばん", "ごばん"], 1],
+          ["___ のもんだいをさきにといてください。", "Please solve question number 4 first.", ["よんばん", "はちばん", "ろくばん"], 0],
+          ["___ のがくせいがしつもんしました。", "Student number 5 asked a question.", ["ナナバン", "ゴバン", "ジュウバン"], 1],
+          ["___ のバスにのってください。", "Take bus number 6.", ["ハチバン", "ゴバン", "ロクバン"], 2],
+          ["___ のぶんしょうをよんでください。", "Please read sentence number 7.", ["ななばん", "はちばん", "よんばん"], 0],
+          ["___ のせきにすわってください。", "Please sit in seat number 8.", ["ナナバン", "ハチバン", "キュウバン"], 1],
+          ["___ のもんだいはやさしいです。", "Question number 9 is easy.", ["はちばん", "きゅうばん", "ごばん"], 1],
+          ["___ まですべてかいてください。", "Please write up to number 10.", ["キュウバン", "ハチバン", "ジュウバン"], 2],
+          ["かんこくで ___ です。", "I want to study in Korea.", ["ベンキョウシマス", "べんきょうしたい", "ベンキョウシテ"], 1],
+          ["___ をみてみちをさがしてください。", "Please find the way by looking at a map.", ["ちず", "ぶんしょう", "もんだい"], 0],
+          ["さんばんの ___ がただしいです。", "Number 3 is correct.", ["コタエ", "こたえ", "モンダイ"], 1],
+          ["よんばんの ___ をさきにといてください。", "Please solve question number 4 first.", ["モンダイ", "コタエ", "チズ"], 0],
+          ["ごばんのがくせいが ___ しました。", "Student number 5 asked a question.", ["ベンキョウ", "シツモン", "ハッピョウ"], 1],
+          ["ろくばんの ___ にのってください。", "Take bus number 6.", ["チズ", "バス", "セキ"], 1],
+          ["ななばんの ___ をよんでください。", "Please read sentence number 7.", ["ぶんしょう", "ちず", "せき"], 0],
+          ["はちばんの ___ にすわってください。", "Please sit in seat number 8.", ["バス", "せき", "もんだい"], 1],
+          ["きゅうばんの ___ はやさしいです。", "Question number 9 is easy.", ["ぶんしょう", "ちず", "もんだい"], 2],
+          ["じゅうばんまですべて ___ ください。", "Please write up to number 10.", ["かいて", "よんで", "といて"], 0],
+          ["かんこくでべんきょう ___ です。", "I want to study in Korea.", ["シマス", "シタイ", "シテ"], 1],
+          ["ちずをみてみちを ___ ください。", "Please find the way by looking at a map.", ["といて", "よんで", "さがして"], 2],
+          ["さんばんのこたえが ___ です。", "Number 3 is correct.", ["ヤサシイ", "タダシイ", "ムズカシイ"], 1],
+          ["よんばんのもんだいを ___ にといてください。", "Please solve question number 4 first.", ["さき", "あと", "こんど"], 0],
+          ["ごばんのがくせいがしつもん ___。", "Student number 5 asked a question.", ["シテ", "シマシタ", "シマス"], 1],
+          ["ろくばんのバスに ___ ください。", "Take bus number 6.", ["オリテ", "イッテ", "ノッテ"], 2],
+          ["ななばんのぶんしょうを ___ ください。", "Please read sentence number 7.", ["かいて", "よんで", "さがして"], 1],
+          ["はちばんのせきに ___ ください。", "Please sit in seat number 8.", ["スワッテ", "タッテ", "アルイテ"], 0],
+          ["きゅうばんのもんだいは ___ です。", "Question number 9 is easy.", ["ムズカシイ", "やさしい", "タカイ"], 1],
+          ["じゅうばんまで ___ かいてください。", "Please write up to number 10.", ["チョット", "スベテ", "スコシ"], 1],
+          ["かんこくでべんきょうしたい ___。", "I want to study in Korea.", ["です", "ください", "ました"], 0],
+          ["ちずをみて ___ をさがしてください。", "Please find the way by looking at a map.", ["コタエ", "モンダイ", "みち"], 2],
+          ["___ のこたえがただしいです。", "Number 3 is correct.", ["ゴバン", "キュウバン", "サンバン"], 2],
+          ["___ のもんだいをさきにといてください。", "Please solve question number 4 first.", ["ゴバン", "ヨンバン", "ナナバン"], 1],
+          ["___ のがくせいがしつもんしました。", "Student number 5 asked a question.", ["ごばん", "さんばん", "はちばん"], 0],
+          ["___ のバスにのってください。", "Take bus number 6.", ["ゴバン", "ロクバン", "サンバン"], 1],
+          ["___ のぶんしょうをよんでください。", "Please read sentence number 7.", ["ヨンバン", "ロクバン", "ナナバン"], 2],
+          ["___ のせきにすわってください。", "Please sit in seat number 8.", ["ハチバン", "キュウバン", "ジュウバン"], 0],
+          ["___ のもんだいはやさしいです。", "Question number 9 is easy.", ["ハチバン", "キュウバン", "ナナバン"], 1],
+          ["___ まですべてかいてください。", "Please write up to number 10.", ["キュウバン", "ジュウバン", "ハチバン"], 1],
+          ["かんこくで ___ です。", "I want to study in Korea.", ["ベンキョウシマシタ", "ベンキョウシマス", "ベンキョウシタイ"], 2],
+          ["___ をみてみちをさがしてください。", "Please find the way by looking at a map.", ["モンダイ", "チズ", "ブンショウ"], 1],
+          // Practice 8 Part 1 (40 items)
+          ["___ きて！", "Come quickly!", ["おそく", "はやく", "ゆっくり"], 1],
+          ["ナカニ ___ キテクダサイ。", "Please come inside.", ["ハイッテ", "デテ", "スワッテ"], 0],
+          ["おなかがいたくて ___ にいきました。", "I went to the hospital because my stomach hurt.", ["がっこう", "びょういん", "こうえん"], 1],
+          ["ハイ、___。", "Yes, I understand.", ["ワカリマシタ", "ワスレマシタ", "キキマシタ"], 0],
+          ["なぜがっこうに ___ たんですか。", "Why were you late to school?", ["はいった", "おくれた", "ついた"], 1],
+          ["ハサミデ ___ ヲキッテクダサイ。", "Please cut the paper with scissors.", ["カミ", "キ", "ヌノ"], 0],
+          ["いしゃが ___ をだしてくれました。", "The doctor prescribed medicine.", ["くすり", "みず", "ぱん"], 0],
+          ["イスニ ___ クダサイ。", "Please sit on the chair.", ["タッテ", "スワッテ", "アルイテ"], 1],
+          ["おもしろい ___ をききました。", "I heard an interesting story.", ["はなし", "うた", "おと"], 0],
+          ["トモダチトナガク ___。", "I talked with a friend for a long time.", ["ハナシマシタ", "キキマシタ", "ヨミマシタ"], 0],
+          ["はやく ___！", "Come quickly!", ["きて", "かえって", "のって"], 0],
+          ["___ ハイッテキテクダサイ。", "Please come inside.", ["ソトニ", "ナカニ", "ウエニ"], 1],
+          ["オナカガイタクテ ___ ニイキマシタ。", "I went to the hospital because my stomach hurt.", ["ビョウイン", "ギンコウ", "トショカン"], 0],
+          ["はい、___。", "Yes, I understand.", ["わかりました", "わすれました", "たべました"], 0],
+          ["ナゼガッコウニオクレタ ___ カ。", "Why were you late to school?", ["デス", "ンデス", "マス"], 1],
+          ["はさみでかみを ___。", "Please cut the paper with scissors.", ["きってください", "よんでください", "かいてください"], 0],
+          ["イシャガクスリヲ ___。", "The doctor prescribed medicine.", ["ダシテクレマシタ", "ノミマシタ", "カイマシタ"], 0],
+          ["いすに ___ ください。", "Please sit on the chair.", ["すわって", "はしって", "のぼって"], 0],
+          ["オモシロイ ___ ヲキキマシタ。", "I heard an interesting story.", ["ハナシ", "エイガ", "シャシン"], 0],
+          ["ともだちとながく ___。", "I talked with a friend for a long time.", ["はなしました", "たべました", "あいました"], 0],
+          ["はやくきて ___", "Come quickly!", ["！", "です", "ました"], 0],
+          ["ナカニハイッテ ___。", "Please come inside.", ["キテクダサイ", "ミテクダサイ", "タベテクダサイ"], 0],
+          ["___ がいたくてびょういんにいきました。", "I went to the hospital because my stomach hurt.", ["おなか", "あし", "みみ"], 0],
+          ["ハイ、ワカリ ___。", "Yes, I understand.", ["マシタ", "マス", "デス"], 0],
+          ["なぜ ___ におくれたんですか。", "Why were you late to school?", ["がっこう", "びょういん", "かいしゃ"], 0],
+          ["ハサミデカミヲ ___。", "Please cut the paper with scissors.", ["キッテクダサイ", "カイテクダサイ", "ヨンデクダサイ"], 0],
+          ["いしゃがくすりを ___。", "The doctor prescribed medicine.", ["だしてくれました", "のみました", "つくりました"], 0],
+          ["イスニスワッテ ___。", "Please sit on the chair.", ["クダサイ", "イマス", "デス"], 0],
+          ["おもしろいはなしを ___。", "I heard an interesting story.", ["ききました", "よみました", "みました"], 0],
+          ["トモダチト ___ ハナシマシタ。", "I talked with a friend for a long time.", ["ナガク", "ハヤク", "スコシ"], 0],
+          ["___ キテ！", "Come quickly!", ["ハヤク", "オソク", "シズカニ"], 0],
+          ["なかに ___ きてください。", "Please come inside.", ["はいって", "でて", "のぼって"], 0],
+          ["オナカガ ___ テビョウインニイキマシタ。", "I went to the hospital because my stomach hurt.", ["イタク", "アカク", "オモク"], 0],
+          ["___、わかりました。", "Yes, I understand.", ["はい", "いいえ", "もしもし"], 0],
+          ["ナゼ ___ ニオクレタンデスカ。", "Why were you late to school?", ["ガッコウ", "エキ", "ウチ"], 0],
+          ["はさみで ___ をきってください。", "Please cut the paper with scissors.", ["かみ", "ほん", "さら"], 0],
+          ["イシャガ ___ ヲダシテクレマシタ。", "The doctor prescribed medicine.", ["クスリ", "ミズ", "ゴハン"], 0],
+          ["いすにすわって ___。", "Please sit on the chair.", ["ください", "います", "なります"], 0],
+          ["オモシロイハナシヲ ___。", "I heard an interesting story.", ["キキマシタ", "タベマシタ", "カキマシタ"], 0],
+          ["ともだちと ___ はなしました。", "I talked with a friend for a long time.", ["ながく", "はやく", "たくさん"], 0],
+          // Practice 8 Part 2 (40 items)
+          ["___ をたべます。", "I eat breakfast.", ["あさごはん", "ひるごはん", "ゆうはん"], 0],
+          ["ヒルゴハンニ ___ ヲタベマシタ。", "I ate kimbap for lunch.", ["スシ", "キムパプ", "パン"], 1],
+          ["かわで ___ をみました。", "I saw fish in the river.", ["とり", "さかな", "いぬ"], 1],
+          ["サカナヲヨク ___。", "I often eat fish.", ["ノミマス", "タベマス", "ミマス"], 1],
+          ["にわとりがにわで ___。", "The chicken is walking in the yard.", ["あるいています", "とんでいます", "およいでいます"], 0],
+          ["アノジョセイハカンコクゴガ ___ デス。", "That woman speaks Korean well.", ["ジョウズ", "ヘタ", "シズカ"], 0],
+          ["あのおとこはわたしの ___ です。", "That man is my friend.", ["ともだち", "せんせい", "ちち"], 0],
+          ["ツマハカイシャニ ___。", "My wife works at a company.", ["ハタライテイマス", "スンデイマス", "イキマス"], 0],
+          ["おっとと ___ にいきました。", "I went on a trip with my husband.", ["がっこう", "りょこう", "こうえん"], 1],
+          ["トモダチガウチニ ___。", "A friend comes to our house.", ["キマス", "カエリマス", "ハシリマス"], 0],
+          ["アサゴハンヲ ___。", "I eat breakfast.", ["タベマス", "ノミマス", "カイマス"], 0],
+          ["ひるごはんに ___ をたべました。", "I ate kimbap for lunch.", ["きむぱぷ", "おにぎり", "らーめん"], 0],
+          ["カワデサカナヲ ___。", "I saw fish in the river.", ["ミマシタ", "タベマシタ", "ツリマシタ"], 0],
+          ["さかなをよく ___。", "I often eat fish.", ["たべます", "よみます", "のみます"], 0],
+          ["ニワトリガニワデ ___。", "The chicken is walking in the yard.", ["アルイテイマス", "ネテイマス", "ウタッテイマス"], 0],
+          ["あのじょせいは ___ がじょうずです。", "That woman speaks Korean well.", ["えいご", "かんこくご", "にほんご"], 1],
+          ["アノオトコハ ___ ノトモダチデス。", "That man is my friend.", ["ワタシ", "アニ", "センセイ"], 0],
+          ["つまはかいしゃに ___。", "My wife works at a company.", ["はたらいています", "すんでいます", "ねています"], 0],
+          ["オットトリョコウニ ___。", "I went on a trip with my husband.", ["イキマシタ", "キマシタ", "ノリマシタ"], 0],
+          ["ともだちがうちに ___。", "A friend comes to our house.", ["きます", "かえります", "あります"], 0],
+          ["___ をたべます。", "I eat breakfast.", ["ひるごはん", "ゆうはん", "あさごはん"], 2],
+          ["ヒルゴハンニキムパプヲ ___。", "I ate kimbap for lunch.", ["ミマシタ", "タベマシタ", "カイマシタ"], 1],
+          ["かわでさかなを ___。", "I saw fish in the river.", ["みました", "のみました", "かいました"], 0],
+          ["サカナヲ ___ タベマス。", "I often eat fish.", ["トテモ", "ヨク", "スコシ"], 1],
+          ["にわとりが ___ であるいています。", "The chicken is walking in the yard.", ["にわ", "かわ", "やま"], 0],
+          ["アノジョセイハ ___ ガジョウズデス。", "That woman speaks Korean well.", ["エイゴ", "カンコクゴ", "チュウゴクゴ"], 1],
+          ["あのおとこはわたしのともだち ___。", "That man is my friend.", ["でした", "です", "ます"], 1],
+          ["ツマハ ___ ニハタライテイマス。", "My wife works at a company.", ["ガッコウ", "カイシャ", "ビョウイン"], 1],
+          ["おっととりょこうに ___。", "I went on a trip with my husband.", ["いきました", "きました", "あるきました"], 0],
+          ["トモダチガ ___ ニキマス。", "A friend comes to our house.", ["ウチ", "ガッコウ", "コウエン"], 0],
+          ["アサゴハンヲタベ ___。", "I eat breakfast.", ["デス", "マス", "ダ"], 1],
+          ["ひるごはんにきむぱぷを ___。", "I ate kimbap for lunch.", ["かいました", "たべました", "よみました"], 1],
+          ["カワデ ___ ヲミマシタ。", "I saw fish in the river.", ["トリ", "サカナ", "イヌ"], 1],
+          ["さかなを ___ たべます。", "I often eat fish.", ["あまり", "よく", "ぜんぜん"], 1],
+          ["ニワトリガ ___ デアルイテイマス。", "The chicken is walking in the yard.", ["ニワ", "ミチ", "ヘヤ"], 0],
+          ["あのじょせいはかんこくごが ___ です。", "That woman speaks Korean well.", ["へた", "じょうず", "しずか"], 1],
+          ["アノオトコハワタシノ ___ デス。", "That man is my friend.", ["トモダチ", "チチ", "オット"], 0],
+          ["つまは ___ にはたらいています。", "My wife works at a company.", ["かいしゃ", "がっこう", "こうえん"], 0],
+          ["オットト ___ ニイキマシタ。", "I went on a trip with my husband.", ["リョコウ", "シゴト", "カイモノ"], 0],
+          ["ともだちがうちに ___。", "A friend comes to our house.", ["あります", "います", "きます"], 2]
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "jp_vocab_sets_51_60_v1";
+
+    // App State
+    let appState = {
+      sets: {} // { [setId]: { answers: { [qIdx]: chosenOriginalOptIdx }, shuffles: { [qIdx]: [perm0, perm1, perm2] }, bestScore: number } }
+    };
+
+    let currentSetId = null;
+    let studyMode = false;
+    let pendingModalAction = null;
+
+    // ==================== PERSISTENCE & SHUFFLING ====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && parsed.sets) {
+            appState = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("Could not read localStorage:", e);
+      }
+
+      // Ensure every set has valid shuffle permutations
+      PRACTICE_SETS.forEach((set) => {
+        ensureSetState(set.id, set.items.length, false);
+      });
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Could not save to localStorage:", e);
+      }
+    }
+
+    function generatePermutation() {
+      const arr = [0, 1, 2];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function ensureSetState(setId, itemCount, forceReshuffle = false) {
+      if (!appState.sets[setId]) {
+        appState.sets[setId] = {
+          answers: {},
+          shuffles: {},
+          bestScore: 0
+        };
+      }
+      const s = appState.sets[setId];
+      if (!s.answers) s.answers = {};
+      if (!s.shuffles) s.shuffles = {};
+      if (typeof s.bestScore !== "number") s.bestScore = 0;
+
+      for (let i = 0; i < itemCount; i++) {
+        if (forceReshuffle || !Array.isArray(s.shuffles[i]) || s.shuffles[i].length !== 3) {
+          s.shuffles[i] = generatePermutation();
+        }
+      }
+    }
+
+    // ==================== STATS HELPERS ====================
+    function getSetStats(set) {
+      const s = appState.sets[set.id] || { answers: {}, bestScore: 0 };
+      const total = set.items.length;
+      let answered = 0;
+      let correct = 0;
+
+      set.items.forEach((item, idx) => {
+        if (s.answers && s.answers[idx] !== undefined) {
+          answered++;
+          if (s.answers[idx] === item[3]) {
+            correct++;
+          }
+        }
+      });
+
+      const bestScore = Math.max(s.bestScore || 0, correct);
+      return { total, answered, correct, bestScore };
+    }
+
+    function getOverallStats() {
+      let totalItems = 0;
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+
+      PRACTICE_SETS.forEach((set) => {
+        const st = getSetStats(set);
+        totalItems += st.total;
+        totalAnswered += st.answered;
+        totalCorrect += st.correct;
+      });
+
+      return { totalItems, totalAnswered, totalCorrect };
+    }
+
+    // ==================== FORMATTING HELPERS ====================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatEnglishPrompt(enText) {
+      const escaped = escapeHtml(enText);
+      return escaped.replace(/___/g, '<span class="en-blank-slot">___</span>');
+    }
+
+    function formatJapaneseSentence(jpText, qIdx, fillText, fillState) {
+      const escaped = escapeHtml(jpText);
+      let pillClass = "blank-pill";
+      let displayWord = "＿＿＿＿";
+
+      if (fillText) {
+        displayWord = escapeHtml(fillText);
+        if (fillState === "correct") pillClass += " filled-correct";
+        else if (fillState === "wrong") pillClass += " filled-wrong";
+        else if (fillState === "study") pillClass += " filled-study";
+      }
+
+      const pillHtml = `<span id="blank-pill-${qIdx}" class="${pillClass}">${displayWord}</span>`;
+      return escaped.replace(/___/g, pillHtml);
+    }
+
+    // ==================== MODAL HELPERS ====================
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      pendingModalAction = onConfirm;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+      pendingModalAction = null;
+    }
+
+    // ==================== RENDER FRONT PAGE ====================
+    function renderFrontPage() {
+      const { totalItems, totalAnswered, totalCorrect } = getOverallStats();
+      const pct = totalItems > 0 ? Math.round((totalAnswered / totalItems) * 100) : 0;
+      const acc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) + "%" : "—";
+
+      document.getElementById("overallAnsweredText").textContent = `${totalAnswered} / ${totalItems}`;
+      document.getElementById("overallAccuracyText").textContent = acc;
+      document.getElementById("overallProgressBar").style.width = `${pct}%`;
+
+      // Populate dropdown
+      const dropdown = document.getElementById("setDropdown");
+      dropdown.innerHTML = `<option value="">Select Practice Set (51–60)...</option>`;
+      let firstIncompleteSet = PRACTICE_SETS[0];
+      let foundIncomplete = false;
+
+      PRACTICE_SETS.forEach((set) => {
+        const st = getSetStats(set);
+        if (!foundIncomplete && st.answered < st.total) {
+          firstIncompleteSet = set;
+          foundIncomplete = true;
+        }
+        const opt = document.createElement("option");
+        opt.value = set.slug;
+        opt.textContent = `Set ${set.id}: ${set.title} (${st.answered}/${st.total})`;
+        dropdown.appendChild(opt);
+      });
+
+      const startLabel = document.getElementById("startResumeLabel");
+      const firstStats = getSetStats(firstIncompleteSet);
+      if (firstStats.answered > 0 && firstStats.answered < firstStats.total) {
+        startLabel.textContent = `Resume Set ${firstIncompleteSet.id}`;
+      } else {
+        startLabel.textContent = `Start Set ${firstIncompleteSet.id}`;
+      }
+      document.getElementById("startResumeBtn").dataset.targetSlug = firstIncompleteSet.slug;
+
+      // Render 2x5 Grid
+      const grid = document.getElementById("setGrid");
+      grid.innerHTML = "";
+
+      PRACTICE_SETS.forEach((set) => {
+        const st = getSetStats(set);
+        const setPct = Math.round((st.answered / st.total) * 100);
+        const isComplete = st.answered === st.total;
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "text-left bg-white hover:bg-stone-50/70 rounded-2xl border border-stone-200/90 hover:border-red-300 shadow-2xs hover:shadow-md p-5 transition-all flex flex-col justify-between group cursor-pointer";
+        card.onclick = () => {
+          window.location.hash = `#${set.slug}`;
+        };
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg ${isComplete ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-red-50 text-red-800 border-red-200/80'} border text-xs font-bold tracking-wide">
+                ${set.badge}
+              </span>
+              <span class="text-xs font-semibold ${isComplete ? 'text-emerald-700' : 'text-stone-500'}">
+                Best: ${st.bestScore} / ${st.total}
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-stone-900 group-hover:text-red-800 transition-colors">
+              ${escapeHtml(set.title)}
+            </h3>
+            <p class="text-xs text-stone-500 mt-1 line-clamp-1">
+              ${escapeHtml(set.subtitle)}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-stone-100">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-medium text-stone-600">${st.answered} of ${st.total} answered</span>
+              <span class="font-bold text-stone-800">${setPct}%</span>
+            </div>
+            <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+              <div class="h-full ${isComplete ? 'bg-emerald-600' : 'bg-red-700'} rounded-full transition-all duration-300" style="width: ${setPct}%"></div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ==================== RENDER EXERCISE VIEW ====================
+    function renderExerciseHeaderAndNav(set) {
+      const st = getSetStats(set);
+      const pct = Math.round((st.answered / st.total) * 100);
+
+      document.getElementById("liveScoreBadge").textContent = `Score: ${st.correct}`;
+      document.getElementById("liveAnsweredBadge").textContent = `${st.answered} / ${st.total}`;
+      document.getElementById("setProgressBar").style.width = `${pct}%`;
+
+      document.getElementById("currentSetBadge").textContent = set.badge;
+      document.getElementById("currentSetCount").textContent = `${set.items.length} Questions`;
+      document.getElementById("currentSetTitle").textContent = set.title;
+      document.getElementById("currentSetSubtitle").textContent = set.subtitle;
+
+      // Update Study Mode Button
+      const studyBtn = document.getElementById("studyModeBtn");
+      if (studyMode) {
+        studyBtn.className = "px-3.5 py-2 rounded-xl border border-indigo-600 bg-indigo-600 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs";
+        studyBtn.innerHTML = `<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span><span>Study Mode: On</span>`;
+      } else {
+        studyBtn.className = "px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/80 text-indigo-900 font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer";
+        studyBtn.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-400"></span><span>Study Mode: Off</span>`;
+      }
+
+      // Render Set Pill Strip
+      const strip = document.getElementById("setPillStrip");
+      strip.innerHTML = "";
+      PRACTICE_SETS.forEach((s) => {
+        const isCurrent = s.id === set.id;
+        const sStats = getSetStats(s);
+        const isDone = sStats.answered === sStats.total;
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = s.id;
+        pill.title = `Set ${s.id}: ${s.title}`;
+        pill.className = isCurrent
+          ? "shrink-0 px-3 py-1 rounded-lg bg-red-700 text-white font-bold text-xs shadow-2xs cursor-pointer"
+          : isDone
+          ? "shrink-0 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 font-semibold text-xs cursor-pointer"
+          : "shrink-0 px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 hover:bg-stone-200 font-medium text-xs cursor-pointer";
+        pill.onclick = () => {
+          window.location.hash = `#${s.slug}`;
+        };
+        strip.appendChild(pill);
+      });
+
+      // Populate Quick Dropdown Switcher
+      const navSelect = document.getElementById("navSetSelect");
+      navSelect.innerHTML = "";
+      PRACTICE_SETS.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s.slug;
+        opt.textContent = `Set ${s.id} (${s.items.length}Q)`;
+        if (s.id === set.id) opt.selected = true;
+        navSelect.appendChild(opt);
+      });
+
+      // Update Next Set button labels
+      const idx = PRACTICE_SETS.findIndex((s) => s.id === set.id);
+      const nextSet = PRACTICE_SETS[(idx + 1) % PRACTICE_SETS.length];
+      const nextLabel = idx === PRACTICE_SETS.length - 1 ? "Back to Set 51 →" : `Set ${nextSet.id} →`;
+      document.getElementById("nextSetBtn").textContent = nextLabel;
+      document.getElementById("bottomNextSetBtn").textContent = nextLabel;
+    }
+
+    function renderQuestions(set) {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      const sState = appState.sets[set.id];
+      const labels = ["a", "b", "c"];
+
+      set.items.forEach((item, qIdx) => {
+        const [jpSentence, enTranslation, rawOptions, correctOrigIdx] = item;
+        const perm = sState.shuffles[qIdx] || [0, 1, 2];
+        const chosenOrigIdx = sState.answers[qIdx];
+        const isAnswered = chosenOrigIdx !== undefined;
+        const isCorrect = isAnswered && chosenOrigIdx === correctOrigIdx;
+
+        // Determine blank pill content & styling
+        let fillText = null;
+        let fillState = null;
+        if (isAnswered) {
+          fillText = rawOptions[chosenOrigIdx];
+          fillState = isCorrect ? "correct" : "wrong";
+        } else if (studyMode) {
+          fillText = rawOptions[correctOrigIdx];
+          fillState = "study";
+        }
+
+        const card = document.createElement("article");
+        card.id = `q-card-${qIdx}`;
+        card.className = "bg-white rounded-2xl border border-stone-200/90 shadow-2xs p-5 sm:p-6 transition-all";
+
+        // Build options HTML
+        let optionsHtml = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4">`;
+        perm.forEach((origIdx, displayPos) => {
+          const optText = rawOptions[origIdx];
+          const label = labels[displayPos];
+
+          let btnClass =
+            "option-btn w-full text-left px-4 py-3 rounded-xl border font-medium text-base jp-text flex items-center gap-3 cursor-pointer ";
+
+          if (isAnswered) {
+            if (origIdx === correctOrigIdx) {
+              btnClass += "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold ring-1 ring-emerald-500/30";
+            } else if (origIdx === chosenOrigIdx) {
+              btnClass += "bg-red-50 border-red-400 text-red-950 line-through decoration-red-400/70";
+            } else {
+              btnClass += "bg-stone-50/60 border-stone-200 text-stone-400 opacity-75";
+            }
+          } else if (studyMode && origIdx === correctOrigIdx) {
+            btnClass += "bg-indigo-50 border-indigo-400 text-indigo-950 font-bold ring-1 ring-indigo-400/30";
+          } else {
+            btnClass += "bg-stone-50/70 hover:bg-red-50/50 border-stone-200 hover:border-red-300 text-stone-800";
+          }
+
+          const badgeClass =
+            isAnswered && origIdx === correctOrigIdx
+              ? "bg-emerald-600 text-white"
+              : isAnswered && origIdx === chosenOrigIdx
+              ? "bg-red-600 text-white"
+              : studyMode && origIdx === correctOrigIdx
+              ? "bg-indigo-600 text-white"
+              : "bg-white border border-stone-300 text-stone-600";
+
+          optionsHtml += `
+            <button
+              type="button"
+              data-qidx="${qIdx}"
+              data-origidx="${origIdx}"
+              class="${btnClass}"
+              ${isAnswered ? "disabled" : ""}
+            >
+              <span class="w-6 h-6 rounded-lg ${badgeClass} text-xs font-bold flex items-center justify-center shrink-0 uppercase">
+                ${label}
+              </span>
+              <span class="truncate">${escapeHtml(optText)}</span>
+            </button>
+          `;
+        });
+        optionsHtml += `</div>`;
+
+        // Feedback Banner
+        let feedbackHtml = "";
+        if (isAnswered) {
+          if (isCorrect) {
+            feedbackHtml = `
+              <div class="mt-3.5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium flex items-center gap-2">
+                <span class="font-bold text-emerald-700">✓ Correct!</span>
+                <span class="jp-text font-bold">${escapeHtml(rawOptions[correctOrigIdx])}</span>
+              </div>
+            `;
+          } else {
+            feedbackHtml = `
+              <div class="mt-3.5 px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs sm:text-sm font-medium flex flex-wrap items-center gap-2">
+                <span class="font-bold text-red-700">✕ Incorrect.</span>
+                <span>Correct answer:</span>
+                <span class="jp-text font-bold px-2 py-0.5 rounded bg-white border border-red-200 text-emerald-800">${escapeHtml(rawOptions[correctOrigIdx])}</span>
+              </div>
+            `;
+          }
+        } else if (studyMode) {
+          feedbackHtml = `
+            <div class="mt-3.5 px-4 py-2 rounded-xl bg-indigo-50/80 border border-indigo-200 text-indigo-900 text-xs sm:text-sm font-medium flex items-center gap-2">
+              <span class="font-bold text-indigo-700">Study Mode:</span>
+              <span class="jp-text font-bold">${escapeHtml(rawOptions[correctOrigIdx])}</span>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="shrink-0 w-8 h-8 rounded-xl bg-stone-100 border border-stone-200 text-stone-700 font-bold text-xs sm:text-sm flex items-center justify-center mt-0.5">
+              ${qIdx + 1}
+            </span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs sm:text-sm font-medium text-stone-500 mb-1.5">
+                ${formatEnglishPrompt(enTranslation)}
+              </p>
+              <p class="text-lg sm:text-xl font-bold text-stone-900 jp-text leading-relaxed">
+                ${formatJapaneseSentence(jpSentence, qIdx, fillText, fillState)}
+              </p>
+            </div>
+          </div>
+          ${optionsHtml}
+          ${feedbackHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      // Attach option click handlers via delegation
+      container.onclick = (e) => {
+        const btn = e.target.closest("button[data-qidx]");
+        if (!btn || btn.disabled) return;
+        const qIdx = Number(btn.dataset.qidx);
+        const origIdx = Number(btn.dataset.origidx);
+        handleSelectOption(set, qIdx, origIdx);
+      };
+    }
+
+    function handleSelectOption(set, qIdx, chosenOrigIdx) {
+      const sState = appState.sets[set.id];
+      if (sState.answers[qIdx] !== undefined) return;
+
+      sState.answers[qIdx] = chosenOrigIdx;
+
+      // Update best score if improved
+      const st = getSetStats(set);
+      if (st.correct > (sState.bestScore || 0)) {
+        sState.bestScore = st.correct;
+      }
+
+      saveState();
+      renderExerciseHeaderAndNav(set);
+      renderQuestions(set);
+    }
+
+    // ==================== ROUTING & VIEW SWITCHING ====================
+    function routeFromHash() {
+      const hash = window.location.hash.replace(/^#/, "").trim();
+      const targetSet = PRACTICE_SETS.find((s) => s.slug === hash);
+
+      if (targetSet) {
+        currentSetId = targetSet.id;
+        ensureSetState(targetSet.id, targetSet.items.length, false);
+        document.getElementById("frontPage").classList.add("hidden");
+        document.getElementById("exercisePage").classList.remove("hidden");
+        renderExerciseHeaderAndNav(targetSet);
+        renderQuestions(targetSet);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        currentSetId = null;
+        document.getElementById("exercisePage").classList.add("hidden");
+        document.getElementById("frontPage").classList.remove("hidden");
+        renderFrontPage();
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+
+      // Front page dropdown immediate routing
+      document.getElementById("setDropdown").addEventListener("change", (e) => {
+        if (e.target.value) {
+          window.location.hash = `#${e.target.value}`;
+        }
+      });
+
+      // Start / Resume button
+      document.getElementById("startResumeBtn").addEventListener("click", (e) => {
+        const slug = e.currentTarget.dataset.targetSlug || "practice-51";
+        window.location.hash = `#${slug}`;
+      });
+
+      // Reset All Progress
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        openConfirmModal(
+          "Reset All Progress?",
+          "This will clear your answers and best scores across all 10 sets (710 questions) and reshuffle all choices.",
+          () => {
+            PRACTICE_SETS.forEach((set) => {
+              appState.sets[set.id] = {
+                answers: {},
+                shuffles: {},
+                bestScore: 0
+              };
+              ensureSetState(set.id, set.items.length, true);
+            });
+            saveState();
+            renderFrontPage();
+          }
+        );
+      });
+
+      // Back to Front Page buttons
+      const goHome = () => {
+        window.location.hash = "";
+      };
+      document.getElementById("backToFrontBtn").addEventListener("click", goHome);
+      document.getElementById("bottomBackBtn").addEventListener("click", goHome);
+
+      // Quick Dropdown Switcher in Exercise Navbar
+      document.getElementById("navSetSelect").addEventListener("change", (e) => {
+        if (e.target.value) {
+          window.location.hash = `#${e.target.value}`;
+        }
+      });
+
+      // Study Mode Toggle
+      document.getElementById("studyModeBtn").addEventListener("click", () => {
+        studyMode = !studyMode;
+        const set = PRACTICE_SETS.find((s) => s.id === currentSetId);
+        if (set) {
+          renderExerciseHeaderAndNav(set);
+          renderQuestions(set);
+        }
+      });
+
+      // Reset & Reshuffle current set
+      document.getElementById("resetSetBtn").addEventListener("click", () => {
+        const set = PRACTICE_SETS.find((s) => s.id === currentSetId);
+        if (!set) return;
+        openConfirmModal(
+          `Reset Set ${set.id}?`,
+          "This will clear your current answers for this set and reshuffle the multiple-choice options.",
+          () => {
+            const prevBest = appState.sets[set.id]?.bestScore || 0;
+            appState.sets[set.id] = {
+              answers: {},
+              shuffles: {},
+              bestScore: prevBest
+            };
+            ensureSetState(set.id, set.items.length, true);
+            saveState();
+            renderExerciseHeaderAndNav(set);
+            renderQuestions(set);
+          }
+        );
+      });
+
+      // Next Set buttons
+      const goNextSet = () => {
+        const idx = PRACTICE_SETS.findIndex((s) => s.id === currentSetId);
+        const nextSet = PRACTICE_SETS[(idx + 1) % PRACTICE_SETS.length];
+        window.location.hash = `#${nextSet.slug}`;
+      };
+      document.getElementById("nextSetBtn").addEventListener("click", goNextSet);
+      document.getElementById("bottomNextSetBtn").addEventListener("click", goNextSet);
+
+      // Scroll to top
+      document.getElementById("scrollTopBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Modal events
+      document.getElementById("modalCancelBtn").addEventListener("click", closeConfirmModal);
+      document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+        if (typeof pendingModalAction === "function") {
+          pendingModalAction();
+        }
+        closeConfirmModal();
+      });
+      document.getElementById("confirmModal").addEventListener("click", (e) => {
+        if (e.target.id === "confirmModal") closeConfirmModal();
+      });
+
+      // Hash routing listener
+      window.addEventListener("hashchange", routeFromHash);
+
+      // Initial render
+      routeFromHash();
+    });
+  </script>
+</body>
+</html>
